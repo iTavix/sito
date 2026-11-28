@@ -29,7 +29,8 @@ https://claude.ai/artifact/NDDxWbXxkmyKw31NFoVWuF
 
 ## Post della galleria
 `dati/contenuti.json`, un post per riga: `id` unico, `tipo` (Post | LEGO Ideas | MOC | Strumento), `img` (obbligatoria:
-`post/` per i post IG, `img/` per il resto, JPEG q80), `fit:'contain'` per foto orizzontali, `link` facoltativo, testi `it`/`en` (`t`, `d`, `tag`).
+`post/` per i post IG, `img/` per il resto, JPEG q80), `fit:'contain'` per foto orizzontali, `imgs` facoltativo (tutte le slide di un carosello: la scheda mostra 1/N e il foglio
+le fa sfogliare; `img` resta la copertina), `link` facoltativo, testi `it`/`en` (`t`, `d`, `tag`).
 Niente immagini segnaposto: ogni scheda usa l'immagine vera del progetto. Il sito legge il file con `?v=` per saltare la cache di Pages.
 
 ## Area riservata (modifica dal sito)
@@ -47,3 +48,8 @@ I visitatori senza token non vedono nulla di tutto questo e non possono scrivere
 
 ## Da fare
 - Post Mini Poinsettias: numero di pezzi da verificare (252 nel post, 232 sulla scatola)
+
+## Pubblicazione dall'app caroselli
+L'app itavix.github.io/instagram_carousell_creator (repo iTavix/instagram_carousell_creator) carica `pubblica-sito.js`:
+nella finestra "Slide Pronte!" il pulsante "Pubblica sul sito iTavix" fa UN commit (Git Data API) con le slide in
+`galleria/<data-titolo>/NN.jpg` (JPEG 1080, q .82) e la scheda in cima a `dati/contenuti.json` (stesso token dell'Area riservata).
