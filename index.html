@@ -32,7 +32,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
+html{scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
 body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
   background:radial-gradient(40% 35% at 12% 8%,rgb(227 0 11/.22),transparent 70%),radial-gradient(38% 34% at 92% 18%,rgb(255 205 3/.26),transparent 70%),radial-gradient(45% 40% at 70% 85%,rgb(0 108 183/.22),transparent 70%),radial-gradient(35% 30% at 8% 75%,rgb(0 175 77/.14),transparent 70%)}
@@ -138,6 +138,25 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:13px;display:
   .sheet .thumb{min-height:0;max-height:48vh}.sheet .thumb img{max-height:48vh}.info{overflow:visible}.x{position:fixed;top:calc(6vh + 16px)}
   .lb.on .sheet{animation:up .35s cubic-bezier(.3,1.1,.5,1)}}
 @keyframes up{from{transform:translateY(40%)}}
+/* pagine che si aprono al clic */
+main{min-height:calc(100vh - 220px)}
+.page{display:none}.page.on{display:block;animation:pagein .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes pagein{from{opacity:0;transform:translateY(18px);filter:blur(8px)}}
+nav a[aria-current=page]{background:var(--fill)}
+.tabs a[aria-current=page]{color:var(--tint)}
+.home-tiles{padding-top:0}
+.hero{min-height:0}.hero .fig img{max-height:42vh;max-width:100%;width:auto;height:auto;margin:0 auto}@media(max-width:600px){.hero .fig{order:-1}.hero .fig img{max-height:26vh}}h1{font-size:clamp(36px,5vw,56px)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tile{position:relative;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;text-decoration:none;color:inherit;padding:8px;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.tile:hover{transform:translateY(-4px) scale(1.015)}.tile:active{transform:scale(.97)}
+.tile .ph{aspect-ratio:4/3;border-radius:23px;overflow:hidden;background:#fff}.tile .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.tile:hover .ph img{transform:scale(1.06)}
+.tile .tx{padding:14px 10px 8px;display:flex;align-items:end;justify-content:space-between;gap:10px}
+.tile h3{margin:0 0 2px;font-size:20px;letter-spacing:-.02em}.tile p{margin:0;color:var(--mute);font-size:14px}
+.tile .ar{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--fill);font-size:16px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--tint);text-decoration:none;font-weight:600;font-size:15px;min-height:44px;margin-bottom:6px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.tile{border-radius:24px;padding:6px}.tile .ph{border-radius:18px}.tile h3{font-size:16px}.tile p{display:none}.tile .ar{display:none}}
+@media(prefers-reduced-motion:reduce){.page.on{animation:none}}
 /* motion stile Apple */
 body::before{animation:drift 26s ease-in-out infinite alternate}
 @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3%,-2%,0) scale(1.06) rotate(2deg)}100%{transform:translate3d(-3%,2%,0) scale(1.02) rotate(-2deg)}}
@@ -154,26 +173,32 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
 <body>
 <header>
   <div class="bar glass">
-    <a class="logo" href="#top" aria-label="iTavix"><img src="logo-sm.png" alt="iTavix" width="85" height="48"></a>
-    <nav class="top" aria-label="Sezioni"><a href="#galleria" data-t="n1"></a><a href="#lego-ideas" data-t="n4"></a><a href="#rebrickable" data-t="n5"></a><a href="#chi-sono" data-t="n2"></a><a href="#contatti" data-t="n3"></a></nav>
+    <a class="logo" href="#home" aria-label="iTavix"><img src="logo-sm.png" alt="iTavix" width="85" height="48"></a>
+    <nav class="top" aria-label="Sezioni"><a href="#home" data-t="n0"></a><a href="#galleria" data-t="n1"></a><a href="#lego-ideas" data-t="n4"></a><a href="#rebrickable" data-t="n5"></a><a href="#chi-sono" data-t="n2"></a></nav>
     <div class="seg" role="group" aria-label="Lingua / Language"><button data-l="it" aria-pressed="true">IT</button><button data-l="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
 
 <main id="top">
+  <div class="page" data-page="home">
   <section class="band">
     <div class="wrap hero">
       <div>
         <h1 data-t="h1"></h1>
         <p data-t="hp"></p>
-        <div class="btns"><a class="btn p" href="#galleria" data-t="b1"></a><a class="btn" href="#chi-sono" data-t="b2"></a></div>
+        <div class="btns"><a class="btn p" href="#galleria" data-t="b1"></a><a class="btn" href="#lego-ideas" data-t="b2"></a></div>
       </div>
       <div class="fig"><img class="drop" src="logo.png" alt="iTavix — news, MOC" width="1200" height="678"></div>
     </div>
   </section>
+  <section class="band home-tiles">
+    <div class="wrap tiles" id="tiles"></div>
+  </section>
+  </div>
 
-  <section class="band" id="galleria">
+  <section class="band page" data-page="galleria">
     <div class="wrap">
+      <a class="back" href="#home" data-t="bk"></a>
       <h2 data-t="gt"></h2>
       <p class="lead" data-t="gl"></p>
       <div class="chips glass" role="group" id="chips"></div>
@@ -181,9 +206,10 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
     </div>
   </section>
 
-  <section class="band" id="lego-ideas">
+  <section class="band page" data-page="lego-ideas">
     <div class="wrap prof">
       <div>
+        <a class="back" href="#home" data-t="bk"></a>
         <h2 data-t="it1"></h2>
         <p class="lead" data-t="il"></p>
         <a class="btn p" href="https://ideas.lego.com/profile/iTavix/entries?query=&amp;sort=top" rel="noopener" data-t="ib"></a>
@@ -192,9 +218,10 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
     </div>
   </section>
 
-  <section class="band" id="rebrickable">
+  <section class="band page" data-page="rebrickable">
     <div class="wrap prof">
       <div>
+        <a class="back" href="#home" data-t="bk"></a>
         <h2 data-t="rt"></h2>
         <p class="lead" data-t="rl"></p>
         <a class="btn p" href="https://rebrickable.com/users/iTavix/mocs/" rel="noopener" data-t="rb"></a>
@@ -203,9 +230,11 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
     </div>
   </section>
 
-  <section class="band" id="chi-sono">
+  <div class="page" data-page="chi-sono">
+  <section class="band">
     <div class="wrap about">
       <div>
+        <a class="back" href="#home" data-t="bk"></a>
         <h2 data-t="at"></h2>
         <p class="lead" data-t="al"></p>
       </div>
@@ -213,13 +242,14 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
     </div>
   </section>
 
-  <section class="band" id="contatti">
+  <section class="band">
     <div class="wrap cta">
       <h2 data-t="ct"></h2>
       <p data-t="cp"></p>
       <a class="btn" href="https://www.instagram.com/itavix_bricks/" rel="noopener" data-t="cb"></a>
     </div>
   </section>
+  </div>
 </main>
 
 <footer><span>© 2026 iTavix</span><span data-t="lg"></span><button type="button" class="flink" id="admBtn"></button></footer>
@@ -238,11 +268,11 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
 </div>
 
 <nav class="tabs glass" aria-label="Sezioni">
+  <a href="#home"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M12 1.5 1.5 10h3v10.5h6v-6.5h3v6.5h6V10h3z"/></svg><span data-t="n0"></span></a>
   <a href="#galleria"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="9" height="9" rx="2.5"/><rect x="13" y="1" width="9" height="9" rx="2.5"/><rect x="2" y="12" width="9" height="9" rx="2.5"/><rect x="13" y="12" width="9" height="9" rx="2.5"/></svg><span data-t="n1"></span></a>
   <a href="#lego-ideas"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M12 1a7 7 0 0 0-4 12.7V16h8v-2.3A7 7 0 0 0 12 1z"/><rect x="8.5" y="17.5" width="7" height="3.5" rx="1.5"/></svg><span data-t="n4"></span></a>
   <a href="#rebrickable"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><rect x="5" y="2" width="5" height="4" rx="1"/><rect x="14" y="2" width="5" height="4" rx="1"/><rect x="2" y="6" width="20" height="14" rx="3"/></svg><span data-t="n5"></span></a>
   <a href="#chi-sono"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><circle cx="12" cy="6" r="5"/><path d="M2 21c0-5 4.5-8 10-8s10 3 10 8z"/></svg><span data-t="n2"></span></a>
-  <a href="#contatti"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M12 1C5.9 1 1 5.1 1 10.2c0 2.9 1.6 5.5 4.1 7.2L4 21l4.3-2.2c1.2.3 2.4.5 3.7.5 6.1 0 11-4.1 11-9.1S18.1 1 12 1z"/></svg><span data-t="n3"></span></a>
 </nav>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbt">
@@ -305,11 +335,12 @@ const PROFILI = {
 
 /* ================= TESTI DELLA PAGINA ================= */
 const T = {
-  it:{n1:'Galleria',n2:'Chi sono',n3:'Contatti',n4:'LEGO Ideas',n5:'Rebrickable',
+  it:{n0:'Home',bk:'‹ Home',n1:'Galleria',n2:'Chi sono',n3:'Contatti',
+    tiles:[['galleria','Galleria','Post, progetti e strumenti','post/harry-potter.jpg'],['lego-ideas','LEGO Ideas','Le mie proposte e i contest','img/ideas-batmobile.jpg'],['rebrickable','Rebrickable','I miei MOC con istruzioni','img/moc-steam-train.jpg'],['chi-sono','Chi sono','Chi c\'è dietro iTavix e contatti','post/dune.jpg']],n4:'LEGO Ideas',n5:'Rebrickable',
     it1:'I miei progetti su LEGO Ideas',il:'Product idea e proposte per le challenge della community. Ogni voto aiuta un progetto ad avvicinarsi alla revisione di LEGO.',ib:'Il mio profilo LEGO Ideas ↗',
     rt:'I miei MOC su Rebrickable',rl:'Le mie creazioni originali con le istruzioni passo passo e l\'elenco dei pezzi, pronte da costruire.',rb:'Il mio profilo Rebrickable ↗',h1:'Costruisco idee, un mattoncino alla volta.',
     hp:'Sono iTavix: creo contenuti sul mondo LEGO, progetto MOC per LEGO Ideas e sviluppo strumenti per chi colleziona e rivende.',
-    b1:'Esplora la galleria',b2:'Chi sono',gt:'Galleria',gl:'Post Instagram, progetti LEGO Ideas e strumenti nati dalla community. Tocca un elemento per aprirlo.',
+    b1:'Esplora la galleria',b2:'I miei progetti Ideas',gt:'Galleria',gl:'Post Instagram, progetti LEGO Ideas e strumenti nati dalla community. Tocca un elemento per aprirlo.',
     at:'Sviluppatore, creator, appassionato di LEGO.',al:'Lavoro come sviluppatore freelance e creo contenuti per le community LEGO e Vinted. Ogni progetto nasce da un bisogno reale: un set da monitorare, un carosello da impaginare, un\'idea da proporre a LEGO.',
     ct:'Costruiamo qualcosa insieme',cp:'Collaborazioni, idee per un MOC o uno strumento su misura: scrivimi su Instagram.',cb:'Seguimi su Instagram',
     lg:'LEGO® è un marchio del Gruppo LEGO, che non sponsorizza questo sito.',
@@ -318,11 +349,12 @@ const T = {
     empty:'Nessun contenuto in questa categoria, per ora.',open:'Apri il progetto ↗',of:'di',close:'Chiudi',filt:'Filtra contenuti',
     adm:'Area riservata',admOn:'Modalità modifica',out:'Esci',lgP:'Accesso solo per il proprietario del sito. Incolla il token GitHub del repository: resta salvato solo su questo dispositivo.',lgL:'Token GitHub',lgB:'Accedi',lgW:'Verifica in corso…',lgE:'Token non valido o senza accesso al repository del sito.',
     fe:'Modifica',fdel:'Elimina',fs:'Salva',fx:'Annulla',saving:'Salvataggio…',saved:'Salvato. Online per tutti entro 1–2 minuti.',deleted:'Post eliminato. Sparisce per tutti entro 1–2 minuti.',err:'Non sono riuscita a salvare. Riprova.',conf:'Il file è stato cambiato altrove: ricarica la pagina e riprova.',noT:'Il titolo (IT ed EN) non può essere vuoto.',badL:'Il link deve iniziare con https://',delQ:'Eliminare il post «%s»? Non si può annullare.'},
-  en:{n1:'Gallery',n2:'About',n3:'Contact',n4:'LEGO Ideas',n5:'Rebrickable',
+  en:{n0:'Home',bk:'‹ Home',n1:'Gallery',n2:'About',n3:'Contact',
+    tiles:[['galleria','Gallery','Posts, projects and tools','post/harry-potter.jpg'],['lego-ideas','LEGO Ideas','My ideas and contest entries','img/ideas-batmobile.jpg'],['rebrickable','Rebrickable','My MOCs with instructions','img/moc-steam-train.jpg'],['chi-sono','About','Who is behind iTavix, and contact','post/dune.jpg']],n4:'LEGO Ideas',n5:'Rebrickable',
     it1:'My projects on LEGO Ideas',il:'Product ideas and entries for community challenges. Every vote brings a project closer to LEGO review.',ib:'My LEGO Ideas profile ↗',
     rt:'My MOCs on Rebrickable',rl:'My original creations with step-by-step instructions and parts lists, ready to build.',rb:'My Rebrickable profile ↗',h1:'Building ideas, one brick at a time.',
     hp:'I\'m iTavix: I create content about the LEGO world, design MOCs for LEGO Ideas and build tools for collectors and resellers.',
-    b1:'Explore the gallery',b2:'About me',gt:'Gallery',gl:'Instagram posts, LEGO Ideas projects and tools born from the community. Tap an item to open it.',
+    b1:'Explore the gallery',b2:'My Ideas projects',gt:'Gallery',gl:'Instagram posts, LEGO Ideas projects and tools born from the community. Tap an item to open it.',
     at:'Developer, creator, LEGO fan.',al:'I work as a freelance developer and create content for the LEGO and Vinted communities. Every project starts from a real need: a set to track, a carousel to lay out, an idea to pitch to LEGO.',
     ct:'Let\'s build something together',cp:'Collaborations, MOC ideas or a custom tool: message me on Instagram.',cb:'Follow me on Instagram',
     lg:'LEGO® is a trademark of the LEGO Group, which does not sponsor this site.',
@@ -353,6 +385,7 @@ let applyT = () => {
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
   $('lbx').setAttribute('aria-label', t.close);
   $('chips').setAttribute('aria-label', t.filt);
+  $('tiles').innerHTML = t.tiles.map(x => `<a class="tile glass" href="#${x[0]}"><div class="ph"><img src="${x[3]}" alt="" loading="lazy"></div><div class="tx"><div><h3>${x[1]}</h3><p>${x[2]}</p></div><span class="ar" aria-hidden="true">›</span></div></a>`).join('');
   $('pillars').innerHTML = t.pil.map((p,i) => `<div class="pil"><img src="${PIL_IMG[i]}" alt="" loading="lazy"><div><h3>${p[0]}</h3><p>${p[1]}</p></div></div>`).join('');
   Object.entries(PROFILI).forEach(([box, list]) => {
     $(box).innerHTML = list.map(p => `<a href="${esc(p.u)}" rel="noopener"><img src="${esc(p.img)}" alt="" loading="lazy"><div><h3>${esc(p[L].t)}</h3><p>${esc(p[L].d)}</p></div><span class="ar" aria-hidden="true">↗</span></a>`).join('');
@@ -526,7 +559,7 @@ $('lbdel').addEventListener('click', async () => {
    - logo dell'hero che si allontana scorrendo, riquadro contatti che si avvicina
    Tutto spento con "Riduci movimento".                                        */
 const FERMO = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const RV_SEL = 'main h2, main .lead, .chips, .prof .btn, .plist a, .pil, .cta, .card';
+const RV_SEL = 'main h2, main .lead, .chips, .prof .btn, .plist a, .pil, .cta, .card, .tile';
 const io = FERMO ? null : new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   e.target.classList.add('in'); io.unobserve(e.target);
@@ -568,9 +601,25 @@ const applyT0 = applyT, render0 = render;
 applyT = () => { applyT0(); parole(); anima(); };
 render = () => { render0(); anima(); };
 
+/* ================= PAGINE =================
+   Ogni sezione è una pagina (data-page) che si apre al clic; l'indirizzo usa #nome,
+   così funzionano Indietro, i preferiti e i link diretti (es. itavix.github.io/sito/#rebrickable). */
+const PAGINE = [...document.querySelectorAll('.page')].map(p => p.dataset.page);
+const vai = () => {
+  let h = decodeURIComponent(location.hash.slice(1)) || 'home';
+  if (!PAGINE.includes(h)) h = 'home';
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.dataset.page === h));
+  document.querySelectorAll('nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + h ? 'page' : 'false'));
+  if (lb.classList.contains('on')) close();
+  window.scrollTo(0, 0);
+  dispatchEvent(new Event('scroll'));
+};
+addEventListener('hashchange', vai);
+
 applyT();
 aggiornaFooter();
 render();
+vai();
 carica().then(() => { render(); aggiornaFooter(); });
 
 }

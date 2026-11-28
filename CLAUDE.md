@@ -19,7 +19,10 @@ https://claude.ai/artifact/NDDxWbXxkmyKw31NFoVWuF
 - Motion stile Apple (blocco MOTION nello script): titolo parola per parola, entrate a cascata con IntersectionObserver
   (classe `.rv` → `.in`, tolta dopo 2 s), logo hero che si allontana e riquadro contatti che si avvicina allo scroll.
   Nel pannello di anteprima di Claude la pagina risulta `hidden` e le transizioni restano ferme: verificare con i valori calcolati
-- Su mobile (<700px) il menu diventa una tab bar in vetro in basso; i post si aprono come foglio dal basso
+- Struttura a pagine (richiesta dell'utente: sito con sezioni che si aprono al clic, non landing che scorre): ogni sezione è
+  un `.page[data-page]` (home, galleria, lego-ideas, rebrickable, chi-sono) mostrato in base a `location.hash` (funzione `vai`);
+  la Home ha intestazione compatta + 4 riquadri (`T.tiles`). Link diretti tipo `itavix.github.io/sito/#rebrickable`
+- Su mobile (<700px) il menu diventa una tab bar in vetro in basso (Home, Galleria, LEGO Ideas, Rebrickable, Chi sono); i post si aprono come foglio dal basso
 - Modifiche mirate: non toccare ciò che non è stato chiesto
 
 ## Post della galleria
