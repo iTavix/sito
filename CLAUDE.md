@@ -8,7 +8,6 @@ https://claude.ai/artifact/NDDxWbXxkmyKw31NFoVWuF
 - `logo.png` (hero) e `logo-sm.png` (barra in alto) — logo iTavix, sfondo trasparente
 - `post/*.jpg` — immagini dei post Instagram (1080×1350, JPEG q80)
 - Icone: logo iTavix dell'ebook (`logo-emblema.png`, copia di `ebook/copertina/logo_itavix.png`) impaginato in `icon-sorgente.html` su fondo scuro. `icon-512.png` = render Chrome headless 512×512, poi `sips -z` per `icon-192.png` e `apple-touch-icon.png` (180); le favicon 16/32 vengono da `icon-sorgente.html#mini` (solo i quattro quadrati). `manifest.webmanifest` per la schermata Home
-- Sezioni `#lego-ideas` e `#rebrickable`: i progetti sono nell'oggetto `PROFILI` (URL + testi it/en)
 
 ## Convenzioni
 - Vanilla JS, nessun framework, nessun build step; font di sistema Apple con fallback Inter (Google Fonts)
@@ -20,13 +19,16 @@ https://claude.ai/artifact/NDDxWbXxkmyKw31NFoVWuF
   (classe `.rv` → `.in`, tolta dopo 2 s), logo hero che si allontana e riquadro contatti che si avvicina allo scroll.
   Nel pannello di anteprima di Claude la pagina risulta `hidden` e le transizioni restano ferme: verificare con i valori calcolati
 - Struttura a pagine (richiesta dell'utente: sito con sezioni che si aprono al clic, non landing che scorre): ogni sezione è
-  un `.page[data-page]` (home, galleria, lego-ideas, rebrickable, chi-sono) mostrato in base a `location.hash` (funzione `vai`);
-  la Home ha intestazione compatta + 4 riquadri (`T.tiles`). Link diretti tipo `itavix.github.io/sito/#rebrickable`
-- Su mobile (<700px) il menu diventa una tab bar in vetro in basso (Home, Galleria, LEGO Ideas, Rebrickable, Chi sono); i post si aprono come foglio dal basso
+  un `.page[data-page]` (home, galleria, lego-ideas, rebrickable, strumenti, chi-sono) mostrato in base a `location.hash` (funzione `vai`);
+  la Home ha intestazione compatta + 5 riquadri (`T.tiles`, quinto campo 1 = immagine intera).
+  Tutte le sezioni sono UNIFORMI (richiesta dell'utente): stessa testata `.phead` e stessa griglia di schede
+  `.grid[data-tipo]` (Post | LEGO Ideas | MOC | Strumento) riempita da `render()` con i post di quel tipo.
+  Il logo e ogni link interno riaprono la pagina anche se è già quella aperta. Link diretti tipo `itavix.github.io/sito/#rebrickable`
+- Su mobile (<700px) il menu diventa una tab bar in vetro in basso (Home, Galleria, Ideas, MOC, Strumenti, Chi sono); i post si aprono come foglio dal basso
 - Modifiche mirate: non toccare ciò che non è stato chiesto
 
 ## Post della galleria
-`dati/contenuti.json`, un post per riga: `id` unico, `tipo` (Post | LEGO Ideas | Strumento), `img` (obbligatoria:
+`dati/contenuti.json`, un post per riga: `id` unico, `tipo` (Post | LEGO Ideas | MOC | Strumento), `img` (obbligatoria:
 `post/` per i post IG, `img/` per il resto, JPEG q80), `fit:'contain'` per foto orizzontali, `link` facoltativo, testi `it`/`en` (`t`, `d`, `tag`).
 Niente immagini segnaposto: ogni scheda usa l'immagine vera del progetto. Il sito legge il file con `?v=` per saltare la cache di Pages.
 
@@ -34,7 +36,7 @@ Niente immagini segnaposto: ogni scheda usa l'immagine vera del progetto. Il sit
 Link "Area riservata" nel footer → si incolla un token GitHub fine-grained (solo repo iTavix/sito, Contents: read/write),
 salvato in `localStorage` (`itavix-sito-token`) solo su quel dispositivo. Con il token il foglio del post mostra Modifica/Elimina:
 ogni azione è un commit via API contents su `dati/contenuti.json` (con `sha`: se il file è cambiato altrove → errore, ricaricare).
-Eliminando un post si cancella anche la sua immagine, se non è usata altrove (PIL_IMG, PROFILI, altri post).
+Eliminando un post si cancella anche la sua immagine, se non è usata altrove (PIL_IMG, riquadri della Home, altri post).
 I visitatori senza token non vedono nulla di tutto questo e non possono scrivere: lo impedisce GitHub.
 
 ## Immagini dei progetti
