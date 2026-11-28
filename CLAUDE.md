@@ -51,6 +51,8 @@ I visitatori senza token non vedono nulla di tutto questo e non possono scrivere
 - Post Mini Poinsettias: numero di pezzi da verificare (252 nel post, 232 sulla scatola)
 
 ## Pubblicazione dall'app caroselli
+Le immagini nuove arrivano su Pages 1–2 minuti dopo il commit: `ripiega()` (onerror delle immagini) le prende intanto da
+`raw.githubusercontent.com/iTavix/sito/main/…`, così il post appena creato si vede subito completo.
 L'app itavix.github.io/instagram_carousell_creator (repo iTavix/instagram_carousell_creator) carica `pubblica-sito.js`:
 nella finestra "Slide Pronte!" il pulsante "Pubblica sul sito iTavix" fa UN commit (Git Data API) con le slide in
 `galleria/<data-titolo>/NN.jpg` (JPEG 1080, q .82) e la scheda in cima a `dati/contenuti.json` (stesso token dell'Area riservata).

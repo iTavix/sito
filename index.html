@@ -374,7 +374,14 @@ let L = 'it';
 try { L = localStorage.getItem('itavix-lang') || ((navigator.language || 'it').startsWith('it') ? 'it' : 'en'); } catch (e) {}
 if (L !== 'it' && L !== 'en') L = 'it';
 
-const thumb = c => `<img src="${esc(c.__anteprime ? (c.__anteprime[(c.imgs && c.imgs.length ? c.imgs : [c.img]).indexOf(c.img)] || c.img) : c.img)}" alt="" loading="lazy"${c.fit==='contain'?' class="contain"':''}>`;
+/* Un'immagine appena pubblicata arriva su GitHub Pages dopo 1–2 minuti: nel frattempo (o se il browser
+   ha memorizzato il "non trovato") la si prende direttamente dal repository, dove c'è da subito. */
+window.ripiega = im => {
+  const p = (im.getAttribute('src') || '').split('?')[0];
+  if (im.dataset.rf || !/^(galleria|img|post)\//.test(p)) return;
+  im.dataset.rf = 1; im.src = 'https://raw.githubusercontent.com/iTavix/sito/main/' + p;
+};
+const thumb = c => `<img onerror="ripiega(this)" src="${esc(c.__anteprime ? (c.__anteprime[(c.imgs && c.imgs.length ? c.imgs : [c.img]).indexOf(c.img)] || c.img) : c.img)}" alt="" loading="lazy"${c.fit==='contain'?' class="contain"':''}>`;
 
 let visibili = [], idx = 0, tipoAperto = 'Post';
 const diTipo = tp => CONTENUTI.filter(c => c.tipo === tp);
@@ -652,7 +659,7 @@ const eroe = () => {
   const ideas = diTipo('LEGO Ideas'); if (!ideas.length) return;
   const c = (eroeScelto && ideas.find(x => x.id === eroeScelto.id)) || ideas[Math.floor(Math.random() * ideas.length)];
   const im = $('heroImg'), cambia = eroeScelto !== c; eroeScelto = c;
-  if (cambia) { im.classList.remove('on'); im.onload = () => { im.classList.add('on'); $('heroCap').textContent = 'LEGO Ideas · ' + txt(c).t; }; im.src = c.__anteprime ? c.__anteprime[0] : c.img; }
+  if (cambia) { im.classList.remove('on'); delete im.dataset.rf; im.onerror = () => ripiega(im); im.onload = () => { im.classList.add('on'); $('heroCap').textContent = 'LEGO Ideas · ' + txt(c).t; }; im.src = c.__anteprime ? c.__anteprime[0] : c.img; }
   else if (im.complete) $('heroCap').textContent = 'LEGO Ideas · ' + txt(c).t;
   im.alt = txt(c).t;
 };
