@@ -30,7 +30,8 @@ https://claude.ai/artifact/NDDxWbXxkmyKw31NFoVWuF
 ## Post della galleria
 `dati/contenuti.json`, un post per riga: `id` unico, `tipo` (Post | LEGO Ideas | MOC | Strumento), `img` (obbligatoria:
 `post/` per i post IG, `img/` per il resto, JPEG q80), `fit:'contain'` per foto orizzontali, `imgs` facoltativo (tutte le slide di un carosello: la scheda mostra 1/N e il foglio
-le fa sfogliare; `img` resta la copertina), `link` facoltativo, testi `it`/`en` (`t`, `d`, `tag`).
+le fa sfogliare; `img` resta la copertina), `link` facoltativo, `premio` facoltativo (nastro viola in angolo, es. "Grand Prize": su scheda, foglio e Home),
+`video` facoltativo (`galleria/<id>/video-*.mp4|mov|webm`, caricato dal modulo Modifica: ultima slide del foglio, ▶ sulla scheda), testi `it`/`en` (`t`, `d`, `tag`).
 Niente immagini segnaposto: ogni scheda usa l'immagine vera del progetto. Il sito legge il file con `?v=` per saltare la cache di Pages.
 
 ## Area riservata (modifica dal sito)

@@ -59,8 +59,8 @@ h1{font-size:clamp(40px,6vw,64px);line-height:1.03;letter-spacing:-.04em;margin:
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font:600 17px var(--f);text-decoration:none;border:1px solid var(--rim);cursor:pointer;color:var(--ink);background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 0 var(--hl),0 4px 16px rgb(0 0 0/.08);transition:transform .2s}
 .btn:active{transform:scale(.96)}
 .btn.p{background:linear-gradient(180deg,#ff2d38,var(--red));color:#fff;border-color:rgb(255 255 255/.35)}
-.fig{position:relative;display:block;width:max-content;max-width:100%;justify-self:center;text-decoration:none;color:inherit}
-.fig img{display:block;border-radius:28px;box-shadow:0 24px 50px rgb(0 0 0/.18);background:#fff;opacity:0;transform:scale(.96);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}.fig img.on{opacity:1;transform:none}
+.fig{position:relative;display:block;width:max-content;max-width:100%;justify-self:center;text-decoration:none;color:inherit;border-radius:28px;overflow:hidden;box-shadow:0 24px 50px rgb(0 0 0/.18)}
+.fig img{display:block;background:#fff;opacity:0;transform:scale(.96);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}.fig img.on{opacity:1;transform:none}
 .hcap{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px);font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.hcap:empty{display:none}
 .drop{animation:drop 1s cubic-bezier(.3,1.35,.5,1) .3s both}
 @keyframes drop{from{transform:translateY(-60px) scale(.96);opacity:0}to{transform:none;opacity:1}}
@@ -108,11 +108,17 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:13px;display:
 .x{position:absolute;top:18px;right:18px;z-index:5;width:44px;padding:0;font-size:18px;background:rgb(0 0 0/.55)!important;color:#fff!important;box-shadow:0 0 0 1.5px rgb(255 255 255/.7)}
 .sheet{position:relative}
 .sheet .thumb{position:relative}
+.sheet .thumb video{display:block;width:100%;max-height:calc(100vh - 48px);background:#000}
+@media(max-width:600px){.sheet .thumb video{max-height:48vh}}
+.premio{position:absolute;top:0;right:0;width:118px;height:118px;overflow:hidden;pointer-events:none;z-index:2}
+.premio span{position:absolute;top:24px;right:-40px;width:170px;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(180deg,#8a4fd8,#5b2a99);color:#fff;font:800 10.5px/1 var(--f);letter-spacing:.07em;text-transform:uppercase;padding:7px 0;box-shadow:0 2px 10px rgb(0 0 0/.3)}
+.premio svg{width:12px;height:12px;flex:none}
+#evid{font:15px var(--f);color:var(--ink)}.vstato{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .sl{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgb(0 0 0/.45);color:#fff;font:600 20px var(--f);cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .sl.p{left:12px}.sl.n{right:12px}
 .dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .dots i{width:7px;height:7px;border-radius:50%;background:rgb(255 255 255/.5);box-shadow:0 0 0 1px rgb(0 0 0/.15)}.dots i.on{background:#fff}
-.multi{position:absolute;top:10px;right:10px;padding:5px 9px;border-radius:999px;background:rgb(0 0 0/.45);color:#fff;font-size:12px;font-weight:700}
+.multi{position:absolute;bottom:10px;right:10px;padding:5px 9px;border-radius:999px;background:rgb(0 0 0/.45);color:#fff;font-size:12px;font-weight:700}
 .adm{display:flex;gap:8px;flex-wrap:wrap}.adm[hidden]{display:none}.cb.del{color:var(--tint)}
 #ed{display:grid;gap:8px}#ed[hidden]{display:none}#ed label,#lgf label{font-size:14px;font-weight:600}
 .ed2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}@media(max-width:600px){.ed2{grid-template-columns:minmax(0,1fr)}}
@@ -194,7 +200,7 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
         <p data-t="hp"></p>
         <div class="btns"><a class="btn p" href="#galleria" data-t="b1"></a><a class="btn" href="#lego-ideas" data-t="b2"></a></div>
       </div>
-      <a class="fig" id="heroFig" href="#lego-ideas"><img id="heroImg" alt=""><span class="hcap glass" id="heroCap"></span></a>
+      <a class="fig" id="heroFig" href="#lego-ideas"><img id="heroImg" alt=""><span id="heroPremio"></span><span class="hcap glass" id="heroCap"></span></a>
     </div>
   </section>
   <section class="band home-tiles">
@@ -313,6 +319,9 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
         <div class="ed2"><div><label for="e_d_it">Testo · IT</label><textarea id="e_d_it" rows="6" maxlength="3000"></textarea></div><div><label for="e_d_en">Text · EN</label><textarea id="e_d_en" rows="6" maxlength="3000"></textarea></div></div>
         <div class="ed2"><div><label for="e_g_it">Tag · IT</label><input id="e_g_it" placeholder="News, Botanicals"></div><div><label for="e_g_en">Tags · EN</label><input id="e_g_en" placeholder="News, Botanicals"></div></div>
         <label for="e_link">Link</label><input id="e_link" type="url" inputmode="url" placeholder="https://">
+        <label for="e_premio" data-t="fPrem"></label><input id="e_premio" maxlength="40" placeholder="Grand Prize">
+        <label for="evid" data-t="fVid"></label><input id="evid" type="file" accept="video/mp4,video/quicktime,video/webm,video/*">
+        <div class="vstato" id="vstato" hidden><span data-t="fVidHas"></span><label><input type="checkbox" id="evrm"> <span data-t="fVidRm"></span></label></div>
         <div class="edb"><button type="submit" class="cb sv" data-t="fs"></button><button type="button" class="cb" id="edx" data-t="fx"></button></div>
         <p class="msg" id="edm" role="status"></p>
       </form>
@@ -348,6 +357,7 @@ const T = {
     adm:'Area riservata',admOn:'Modalità modifica',out:'Esci',lgP:'Accesso solo per il proprietario del sito. Incolla il token GitHub del repository: resta salvato solo su questo dispositivo.',lgL:'Token GitHub',lgB:'Accedi',lgW:'Verifica in corso…',lgE:'Token non valido o senza accesso al repository del sito.',
     fe:'Modifica',fdel:'Elimina',fs:'Salva',fx:'Annulla',saving:'Salvataggio…',saved:'Salvato. Online per tutti entro 1–2 minuti.',deleted:'Post eliminato. Sparisce per tutti entro 1–2 minuti.',err:'Non sono riuscita a salvare. Riprova.',conf:'Il file è stato cambiato altrove: ricarica la pagina e riprova.',noT:'Il titolo (IT ed EN) non può essere vuoto.',badL:'Il link deve iniziare con https://',delQ:'Eliminare il post «%s»? Non si può annullare.',
     npN:'＋ Nuovo post',npS:'Sezione',npI:'Immagini (la prima è la copertina; puoi aggiungerne altre)',npB:'Pubblica',npW:'Preparo le immagini…',npP:'Pubblico sul sito…',npOk:'Pubblicato! Online per tutti entro 1–2 minuti.',npE1:'Scegli almeno un\'immagine.',npRm:'Togli immagine',npCov:'Copertina',
+    fPrem:'Premio (facoltativo, es. Grand Prize)',fVid:'Video (dal telefono o dal computer)',fVidHas:'Questo post ha già un video.',fVidRm:'Togli il video',vidUp:'Carico il video (%s MB)…',vidBig:'Il video è troppo grande (massimo 95 MB): accorcialo o esportalo in qualità più bassa.',
     npSez:{Post:'Galleria (post Instagram)','LEGO Ideas':'LEGO Ideas',MOC:'Rebrickable (MOC)',Strumento:'Strumenti'}},
   en:{n6:'Tools',tn4:'Ideas',tn5:'MOCs',st:'Tools',sl:'Free web apps I built for LEGO collectors and fans.',gb:'My Instagram ↗',n0:'Home',bk:'‹ Home',n1:'Gallery',n2:'About',n3:'Contact',
     tiles:[['galleria','Gallery','Instagram posts','post/harry-potter.jpg'],['lego-ideas','LEGO Ideas','My ideas and contest entries','img/ideas-batmobile.jpg'],['rebrickable','Rebrickable','My MOCs with instructions','img/moc-steam-train.jpg'],['strumenti','Tools','Web apps for collectors','img/tool-bdp-cart-links.jpg'],['chi-sono','About','Who is behind iTavix, and contact','logo.png',1]],n4:'LEGO Ideas',n5:'Rebrickable',
@@ -364,6 +374,7 @@ const T = {
     adm:'Private area',admOn:'Edit mode',out:'Sign out',lgP:'Owner access only. Paste the GitHub token for the site repository: it stays on this device only.',lgL:'GitHub token',lgB:'Sign in',lgW:'Checking…',lgE:'Invalid token or no access to the site repository.',
     fe:'Edit',fdel:'Delete',fs:'Save',fx:'Cancel',saving:'Saving…',saved:'Saved. Live for everyone within 1–2 minutes.',deleted:'Post deleted. It disappears for everyone within 1–2 minutes.',err:'Couldn\'t save. Please try again.',conf:'The file changed elsewhere: reload the page and try again.',noT:'The title (IT and EN) can\'t be empty.',badL:'The link must start with https://',delQ:'Delete the post “%s”? This can\'t be undone.',
     npN:'＋ New post',npS:'Section',npI:'Images (the first is the cover; you can add more)',npB:'Publish',npW:'Preparing images…',npP:'Publishing…',npOk:'Published! Live for everyone within 1–2 minutes.',npE1:'Choose at least one image.',npRm:'Remove image',npCov:'Cover',
+    fPrem:'Award (optional, e.g. Grand Prize)',fVid:'Video (from your phone or computer)',fVidHas:'This post already has a video.',fVidRm:'Remove the video',vidUp:'Uploading the video (%s MB)…',vidBig:'The video is too large (95 MB max): trim it or export it at a lower quality.',
     npSez:{Post:'Gallery (Instagram posts)','LEGO Ideas':'LEGO Ideas',MOC:'Rebrickable (MOCs)',Strumento:'Tools'}}
 };
 const PIL_IMG = ['post/dune.jpg','img/ideas-batmobile.jpg','img/tool-brick-grid-f1.jpg'];
@@ -376,6 +387,9 @@ if (L !== 'it' && L !== 'en') L = 'it';
 
 /* Un'immagine appena pubblicata arriva su GitHub Pages dopo 1–2 minuti: nel frattempo (o se il browser
    ha memorizzato il "non trovato") la si prende direttamente dal repository, dove c'è da subito. */
+const TROFEO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10v2h4v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V19h4v3H7v-3h4v-3.1A5 5 0 0 1 7.6 12 5 5 0 0 1 3 7V4h4zm-2 4v1a3 3 0 0 0 2 2.8V6zm14 0h-2v3.8A3 3 0 0 0 19 7z"/></svg>';
+const nastro = c => c.premio ? `<span class="premio"><span>${TROFEO}${esc(c.premio)}</span></span>` : '';
+const isVideo = p => /\.(mp4|mov|m4v|webm)(\?|$)/i.test(p || '');
 window.ripiega = im => {
   const p = (im.getAttribute('src') || '').split('?')[0];
   if (im.dataset.rf || !/^(galleria|img|post)\//.test(p)) return;
@@ -401,7 +415,7 @@ let render = () => {
   const t = T[L];
   document.querySelectorAll('.grid[data-tipo]').forEach(g => {
     const lista = diTipo(g.dataset.tipo);
-    g.innerHTML = lista.length ? lista.map(c => { const x = txt(c); return `<button class="card glass" data-id="${esc(c.id)}"><div class="thumb">${thumb(c)}${c.imgs && c.imgs.length > 1 ? `<span class="multi">1/${c.imgs.length}</span>` : ''}</div><div class="meta"><h3>${esc(x.t)}</h3><p>${esc(x.tag.join(' · '))}</p></div></button>`; }).join('') : `<p class="empty">${t.empty}</p>`;
+    g.innerHTML = lista.length ? lista.map(c => { const x = txt(c); return `<button class="card glass" data-id="${esc(c.id)}"><div class="thumb">${thumb(c)}${nastro(c)}${slides(c).length > 1 ? `<span class="multi">${c.video ? '▶ ' : ''}1/${slides(c).length}</span>` : ''}</div><div class="meta"><h3>${esc(x.t)}</h3><p>${esc(x.tag.join(' · '))}</p></div></button>`; }).join('') : `<p class="empty">${t.empty}</p>`;
   });
   visibili = diTipo(tipoAperto);
 };
@@ -409,11 +423,12 @@ let render = () => {
 const lb = $('lb');
 let lastFocus = null;
 let si = 0;
-const slides = c => (c.imgs && c.imgs.length ? c.imgs : [c.img]);
+const slides = c => [...(c.imgs && c.imgs.length ? c.imgs : [c.img]), ...(c.video ? [c.video] : [])];
 const mostraSlide = i => {
   const c = visibili[idx], sl = slides(c);
   si = (i + sl.length) % sl.length;
-  $('lbimg').innerHTML = thumb(Object.assign({}, c, {img: sl[si]})) + (sl.length > 1 ? `<button class="sl p" type="button" aria-label="‹">‹</button><button class="sl n" type="button" aria-label="›">›</button><div class="dots">${sl.map((_, k) => `<i class="${k === si ? 'on' : ''}"></i>`).join('')}</div>` : '');
+  const p = sl[si];
+  $('lbimg').innerHTML = (isVideo(p) ? `<video src="${esc(c.__vlocal || p)}" poster="${esc(c.img)}" controls playsinline preload="metadata"></video>` : thumb(Object.assign({}, c, {img: p}))) + nastro(c) + (sl.length > 1 ? `<button class="sl p" type="button" aria-label="‹">‹</button><button class="sl n" type="button" aria-label="›">›</button><div class="dots">${sl.map((_, k) => `<i class="${k === si ? 'on' : ''}"></i>`).join('')}</div>` : '');
 };
 $('lbimg').addEventListener('click', e => { const b = e.target.closest('.sl'); if (b) { e.stopPropagation(); mostraSlide(si + (b.classList.contains('n') ? 1 : -1)); } });
 const show = () => {
@@ -466,7 +481,7 @@ try { tok = localStorage.getItem(TK); } catch (e) {}
 const gh = (path, opt = {}) => fetch(API + path, Object.assign({}, opt, {cache: 'no-store', headers: {'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + tok}}));
 const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
 const b64e = s => { const b = new TextEncoder().encode(s); let r = ''; for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(r); };
-const serializza = a => '[\n' + a.map(c => '  ' + JSON.stringify(c, (k, v) => k === '__anteprime' ? undefined : v)).join(',\n') + '\n]\n';
+const serializza = a => '[\n' + a.map(c => '  ' + JSON.stringify(c, (k, v) => k.startsWith('__') ? undefined : v)).join(',\n') + '\n]\n';
 
 const carica = async () => {
   if (tok) {
@@ -490,7 +505,7 @@ const scrivi = async (nuovi, messaggio) => {
 
 /* immagine non più usata da nessuna parte del sito → la toglie dal repository (best effort) */
 const togliImmagine = async img => {
-  const usate = new Set([...PIL_IMG, ...T.it.tiles.map(x => x[3]), ...CONTENUTI.map(c => c.img)]);
+  const usate = new Set([...PIL_IMG, ...T.it.tiles.map(x => x[3]), ...CONTENUTI.flatMap(c => [c.img, ...(c.imgs || []), c.video].filter(Boolean))]);
   if (!img || usate.has(img) || !/^(post|img|galleria)\//.test(img)) return;
   try {
     const r = await gh('/contents/' + img + '?ref=main'); if (!r.ok) return;
@@ -536,6 +551,7 @@ $('lbe').addEventListener('click', () => {
   $('e_t_it').value = c.it.t; $('e_d_it').value = c.it.d; $('e_g_it').value = c.it.tag.join(', ');
   $('e_t_en').value = c.en.t; $('e_d_en').value = c.en.d; $('e_g_en').value = c.en.tag.join(', ');
   $('e_link').value = c.link || ''; $('edm').textContent = '';
+  $('e_premio').value = c.premio || ''; $('evid').value = ''; $('evrm').checked = false; $('vstato').hidden = !c.video;
   ['lbt','lbd','lbtags','lblink','lbadm'].forEach(id => $(id).hidden = true);
   $('ed').hidden = false; $('e_t_it').focus();
 });
@@ -549,9 +565,33 @@ $('ed').addEventListener('submit', async e => {
   if (link && !/^https:\/\/\S+$/.test(link)) { $('edm').textContent = t.badL; return; }
   const nuovo = Object.assign({}, c, {it: {t: v('e_t_it'), d: v('e_d_it'), tag: tags('e_g_it')}, en: {t: v('e_t_en'), d: v('e_d_en'), tag: tags('e_g_en')}});
   if (link) nuovo.link = link; else delete nuovo.link;
+  const premio = v('e_premio'); if (premio) nuovo.premio = premio; else delete nuovo.premio;
+  const vf = $('evid').files[0], vecchioVideo = c.video;
+  if (vf && vf.size > 95 * 1024 * 1024) { $('edm').textContent = t.vidBig; return; }
+  if ($('evrm').checked && !vf) delete nuovo.video;
   $('edm').textContent = t.saving;
   try {
-    await scrivi(CONTENUTI.map(x => x.id === c.id ? nuovo : x), 'Modifica post: ' + nuovo.it.t);
+    if (vf) {
+      $('edm').textContent = t.vidUp.replace('%s', (vf.size / 1048576).toFixed(1));
+      const ext = ((vf.name.match(/\.(mp4|mov|m4v|webm)$/i) || [])[1] || (/quicktime/.test(vf.type) ? 'mov' : /webm/.test(vf.type) ? 'webm' : 'mp4')).toLowerCase();
+      const path = 'galleria/' + c.id + '/video-' + Date.now().toString(36) + '.' + ext;
+      nuovo.video = path;
+      const ref = await ghJ('/git/ref/heads/main');
+      const base = await ghJ('/git/commits/' + ref.object.sha);
+      const f = await ghJ('/contents/' + FILE + '?ref=main');
+      const lista = JSON.parse(b64d(f.content)).map(x => x.id === c.id ? nuovo : x);
+      const bl = await ghJ('/git/blobs', {method: 'POST', body: JSON.stringify({content: await blob64(vf), encoding: 'base64'})});
+      const tr = await ghJ('/git/trees', {method: 'POST', body: JSON.stringify({base_tree: base.tree.sha, tree: [{path, mode: '100644', type: 'blob', sha: bl.sha}, {path: FILE, mode: '100644', type: 'blob', content: serializza(lista)}]})});
+      const cm = await ghJ('/git/commits', {method: 'POST', body: JSON.stringify({message: 'Video per il post: ' + nuovo.it.t, tree: tr.sha, parents: [ref.object.sha]})});
+      const r = await gh('/git/refs/heads/main', {method: 'PATCH', body: JSON.stringify({sha: cm.sha, force: false})});
+      if (!r.ok) throw new Error(r.status === 422 ? 'conflitto' : 'GitHub ' + r.status);
+      nuovo.__vlocal = URL.createObjectURL(vf);
+      CONTENUTI = lista.map(x => x.id === c.id ? nuovo : x);
+      try { const f2 = await ghJ('/contents/' + FILE + '?ref=main'); sha = f2.sha; } catch (er) {}
+    } else {
+      await scrivi(CONTENUTI.map(x => x.id === c.id ? nuovo : x), 'Modifica post: ' + nuovo.it.t);
+    }
+    if (vecchioVideo && vecchioVideo !== nuovo.video) await togliImmagine(vecchioVideo);
     render(); idx = Math.max(0, visibili.findIndex(x => x.id === c.id));
     show(); $('lbm').textContent = t.saved;
   } catch (err) { $('edm').textContent = err.message === 'conflitto' ? t.conf : t.err; }
@@ -562,7 +602,7 @@ $('lbdel').addEventListener('click', async () => {
   $('lbm').textContent = t.saving;
   try {
     await scrivi(CONTENUTI.filter(x => x.id !== c.id), 'Elimina post: ' + c.it.t);
-    for (const im of new Set([c.img, ...(c.imgs || [])])) await togliImmagine(im);
+    for (const im of new Set([c.img, ...(c.imgs || []), c.video].filter(Boolean))) await togliImmagine(im);
     render();
     if (!visibili.length) { close(); return; }
     idx = Math.min(idx, visibili.length - 1); show(); $('lbm').textContent = t.deleted;
@@ -662,6 +702,7 @@ const eroe = () => {
   if (cambia) { im.classList.remove('on'); delete im.dataset.rf; im.onerror = () => ripiega(im); im.onload = () => { im.classList.add('on'); $('heroCap').textContent = 'LEGO Ideas · ' + txt(c).t; }; im.src = c.__anteprime ? c.__anteprime[0] : c.img; }
   else if (im.complete) $('heroCap').textContent = 'LEGO Ideas · ' + txt(c).t;
   im.alt = txt(c).t;
+  $('heroPremio').innerHTML = nastro(c);
 };
 $('heroFig').addEventListener('click', e => { e.preventDefault(); if (eroeScelto) open('LEGO Ideas', eroeScelto.id); });
 
