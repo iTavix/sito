@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<!-- Sorgente delle icone: logo iTavix dell'ebook (logo-emblema.png, 592×220: quadrati 0–220, scritta ~280–592).
+     icon-sorgente.html        → icona completa (quadrati + scritta) per Home iPhone/Android
+     icon-sorgente.html#mini   → solo i quattro quadrati, per le favicon 16/32
+     Render: Chrome headless --screenshot --window-size=512,512                              -->
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:512px;height:512px;overflow:hidden}
+body{background:radial-gradient(120% 90% at 50% 0%,#2c2c2e,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.q,.t{background:url(logo-emblema.png) no-repeat}
+.q{width:214px;height:214px;background-size:576px 214px;background-position:0 0}
+.t{width:250px;height:88px;background-size:473px 176px;background-position:-224px -44px}
+body.mini{gap:0}body.mini .t{display:none}body.mini .q{width:440px;height:440px;background-size:1184px 440px}
+</style></head><body>
+<div class="q"></div><div class="t"></div>
+<script>if(location.hash==='#mini')document.body.className='mini'</script>
+</body></html>

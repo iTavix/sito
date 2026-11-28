@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>iTavix · Galleria</title>
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="iTavix">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -61,7 +71,8 @@ h2{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.035em;marg
 .card{border-radius:30px;overflow:hidden;cursor:pointer;text-align:left;padding:8px;color:inherit;font:inherit;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
 .card:hover{transform:translateY(-4px) scale(1.01)}.card:active{transform:scale(.97)}
 .thumb{aspect-ratio:4/5;position:relative;overflow:hidden;border-radius:23px}
-.thumb svg,.thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.thumb img.contain{object-fit:contain;background:#fff}
 .badge{position:absolute;top:10px;left:10px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;color:var(--ink)}
 .meta{padding:14px 10px 10px}
 .meta h3{margin:0 0 3px;font-size:18px;line-height:1.25;letter-spacing:-.02em}
@@ -70,10 +81,19 @@ h2{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.035em;marg
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:48px 0}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
 .pillars{border-radius:28px;overflow:hidden;padding:4px 0}
-.pil{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:18px 22px;align-items:center}
+.pil{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:18px 22px;align-items:center}
 .pil+.pil{border-top:1px solid var(--fill)}
-.pil svg{width:48px;height:38px}
+.pil img{width:64px;height:64px;border-radius:14px;object-fit:cover;display:block}
 .pil h3{margin:0 0 2px;font-size:18px;letter-spacing:-.02em}.pil p{margin:0;color:var(--mute);font-size:15px}
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.prof .lead{margin-bottom:22px}
+.plist{border-radius:28px;overflow:hidden;padding:4px 0}
+.plist a{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;padding:16px 22px;align-items:center;text-decoration:none;min-height:64px}
+.plist a+a{border-top:1px solid var(--fill)}
+.plist a:hover{background:var(--fill)}
+.plist img{width:72px;height:72px;border-radius:14px;object-fit:cover;display:block;background:#fff}
+.plist h3{margin:0 0 2px;font-size:17px;line-height:1.25;letter-spacing:-.02em}.plist p{margin:0;color:var(--mute);font-size:14px}
+.plist .ar{color:var(--mute);font-size:18px}
 .cta{text-align:center;border-radius:36px;padding:clamp(36px,6vw,72px) 24px;background:linear-gradient(160deg,#ff3b45,#c8000a);color:#fff;box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 20px 50px rgb(227 0 11/.28)}
 .cta h2{color:#fff}.cta p{opacity:.92;font-size:19px;margin:0 auto 26px;max-width:32em}
 .cta .btn{background:rgb(255 255 255/.92);color:#c8000a}
@@ -84,7 +104,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:13px;display:
 @keyframes fade{from{opacity:0}}
 .sheet{border-radius:34px;overflow:hidden;width:min(940px,100%);max-height:calc(100vh - 32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:8px;gap:8px;background:var(--glass2)}
 .sheet .thumb{aspect-ratio:auto;min-height:320px;display:flex;align-items:center;justify-content:center;background:var(--fill)}
-.sheet .thumb svg,.sheet .thumb img{max-height:calc(100vh - 48px);object-fit:contain}
+.sheet .thumb img{max-height:calc(100vh - 48px);object-fit:contain}
 .info{padding:22px 18px 14px;overflow:auto;display:flex;flex-direction:column;gap:12px}
 .info .k{font-size:14px;font-weight:700;color:var(--tint)}
 .info h3{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.03em;padding-right:44px}
@@ -92,26 +112,20 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:13px;display:
 .tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{font-size:13px;font-weight:600;background:var(--fill);padding:5px 11px;border-radius:999px}
 .nav2{margin-top:auto;display:flex;gap:8px;padding-top:12px;align-items:center}
 .cb{min-width:44px;min-height:44px;border-radius:999px;border:0;background:var(--fill);color:var(--ink);font:600 15px var(--f);cursor:pointer;padding:0 16px}
-#lbe{margin-left:auto;background:var(--ink);color:var(--bg)}
 .x{position:absolute;top:18px;right:18px;z-index:5;width:44px;padding:0;font-size:18px;background:rgb(0 0 0/.55)!important;color:#fff!important;box-shadow:0 0 0 1.5px rgb(255 255 255/.7)}
 .sheet{position:relative}
-#ed{display:grid;gap:8px}#ed[hidden]{display:none}#ed label{font-size:14px;font-weight:600}
-.hint{font-size:13px;color:var(--mute);margin:0}
-#ed input,#ed textarea{font:16px/1.5 var(--f);color:var(--ink);background:var(--fill);border:0;border-radius:14px;padding:12px 14px;width:100%;resize:vertical}
-.edb{display:flex;gap:8px;flex-wrap:wrap}.sv{background:var(--tint)!important;color:#fff!important}
-.msg{font-size:14px;color:var(--mute);margin:0;min-height:1em}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about,.prof{grid-template-columns:minmax(0,1fr)}nav a{padding:10px 9px;font-size:14px}}
 @media(max-width:700px){
   nav.top{display:none}
   body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .tabs{display:flex;position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));border-radius:999px;padding:5px;gap:2px}
-  .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px;padding:7px 10px 6px;border-radius:999px;text-decoration:none;font-size:11px;font-weight:600}
+  .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:58px;white-space:nowrap;padding:7px 8px 6px;border-radius:999px;text-decoration:none;font-size:11px;font-weight:600}
   .tabs a:active{background:var(--fill)}
   .tabs svg{width:24px;height:22px}
 }
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.grid{grid-template-columns:minmax(0,1fr)}
   .lb{align-items:flex-end;padding:0}.sheet{grid-template-columns:minmax(0,1fr);border-radius:34px 34px 0 0;max-height:94vh;overflow:auto;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-  .sheet .thumb{min-height:0;max-height:48vh}.sheet .thumb svg,.sheet .thumb img{max-height:48vh}.info{overflow:visible}.x{position:fixed;top:calc(6vh + 16px)}
+  .sheet .thumb{min-height:0;max-height:48vh}.sheet .thumb img{max-height:48vh}.info{overflow:visible}.x{position:fixed;top:calc(6vh + 16px)}
   .lb.on .sheet{animation:up .35s cubic-bezier(.3,1.1,.5,1)}}
 @keyframes up{from{transform:translateY(40%)}}
 </style>
@@ -120,7 +134,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:13px;display:
 <header>
   <div class="bar glass">
     <a class="logo" href="#top" aria-label="iTavix"><img src="logo-sm.png" alt="iTavix" width="85" height="48"></a>
-    <nav class="top" aria-label="Sezioni"><a href="#galleria" data-t="n1"></a><a href="#chi-sono" data-t="n2"></a><a href="#contatti" data-t="n3"></a></nav>
+    <nav class="top" aria-label="Sezioni"><a href="#galleria" data-t="n1"></a><a href="#lego-ideas" data-t="n4"></a><a href="#rebrickable" data-t="n5"></a><a href="#chi-sono" data-t="n2"></a><a href="#contatti" data-t="n3"></a></nav>
     <div class="seg" role="group" aria-label="Lingua / Language"><button data-l="it" aria-pressed="true">IT</button><button data-l="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
@@ -143,7 +157,28 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:13px;display:
       <p class="lead" data-t="gl"></p>
       <div class="chips glass" role="group" id="chips"></div>
       <div class="grid" id="grid"></div>
-      <p class="note" id="note" hidden data-t="nt"></p>
+    </div>
+  </section>
+
+  <section class="band" id="lego-ideas">
+    <div class="wrap prof">
+      <div>
+        <h2 data-t="it1"></h2>
+        <p class="lead" data-t="il"></p>
+        <a class="btn p" href="https://ideas.lego.com/profile/iTavix/entries?query=&amp;sort=top" rel="noopener" data-t="ib"></a>
+      </div>
+      <div class="plist glass" id="plIdeas"></div>
+    </div>
+  </section>
+
+  <section class="band" id="rebrickable">
+    <div class="wrap prof">
+      <div>
+        <h2 data-t="rt"></h2>
+        <p class="lead" data-t="rl"></p>
+        <a class="btn p" href="https://rebrickable.com/users/iTavix/mocs/" rel="noopener" data-t="rb"></a>
+      </div>
+      <div class="plist glass" id="plRb"></div>
     </div>
   </section>
 
@@ -170,6 +205,8 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:13px;display:
 
 <nav class="tabs glass" aria-label="Sezioni">
   <a href="#galleria"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="9" height="9" rx="2.5"/><rect x="13" y="1" width="9" height="9" rx="2.5"/><rect x="2" y="12" width="9" height="9" rx="2.5"/><rect x="13" y="12" width="9" height="9" rx="2.5"/></svg><span data-t="n1"></span></a>
+  <a href="#lego-ideas"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M12 1a7 7 0 0 0-4 12.7V16h8v-2.3A7 7 0 0 0 12 1z"/><rect x="8.5" y="17.5" width="7" height="3.5" rx="1.5"/></svg><span data-t="n4"></span></a>
+  <a href="#rebrickable"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><rect x="5" y="2" width="5" height="4" rx="1"/><rect x="14" y="2" width="5" height="4" rx="1"/><rect x="2" y="6" width="20" height="14" rx="3"/></svg><span data-t="n5"></span></a>
   <a href="#chi-sono"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><circle cx="12" cy="6" r="5"/><path d="M2 21c0-5 4.5-8 10-8s10 3 10 8z"/></svg><span data-t="n2"></span></a>
   <a href="#contatti"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M12 1C5.9 1 1 5.1 1 10.2c0 2.9 1.6 5.5 4.1 7.2L4 21l4.3-2.2c1.2.3 2.4.5 3.7.5 6.1 0 11-4.1 11-9.1S18.1 1 12 1z"/></svg><span data-t="n3"></span></a>
 </nav>
@@ -182,17 +219,9 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:13px;display:
       <span class="k" id="lbk"></span>
       <h3 id="lbt"></h3>
       <p id="lbd"></p>
-      <form id="ed" hidden>
-        <p class="hint" id="edh"></p>
-        <label for="edt" data-t="ft"></label><input id="edt" maxlength="120">
-        <label for="edd" data-t="fd"></label><textarea id="edd" rows="7" maxlength="2000"></textarea>
-        <div class="edb"><button type="submit" class="cb sv" data-t="fs"></button><button type="button" class="cb" id="edx" data-t="fx"></button><button type="button" class="cb" id="edr" data-t="fr"></button></div>
-        <p class="msg" id="edm" role="status"></p>
-      </form>
       <div class="tags" id="lbtags"></div>
       <div id="lblink"></div>
-      <p class="msg" id="lbm" role="status"></p>
-      <div class="nav2"><button class="cb" id="lbp" aria-label="←">←</button><button class="cb" id="lbn" aria-label="→">→</button><span id="lbc" style="color:var(--mute);font-size:14px;margin:0 6px"></span><button class="cb" id="lbe" hidden data-t="fe"></button></div>
+      <div class="nav2"><button class="cb" id="lbp" aria-label="←">←</button><button class="cb" id="lbn" aria-label="→">→</button><span id="lbc" style="color:var(--mute);font-size:14px;margin:0 6px"></span></div>
     </div>
   </div>
 </div>
@@ -202,7 +231,8 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:13px;display:
 /* ================= CONTENUTI =================
    id:    nome unico, serve a salvare le modifiche ai testi
    tipo:  Post | LEGO Ideas | Strumento | Articolo
-   img:   percorso dell'immagine (es. post/nome.jpg); senza img viene disegnata un'anteprima con i colori indicati
+   img:   percorso dell'immagine (es. post/nome.jpg), obbligatorio
+   fit:   facoltativo, 'contain' per mostrare l'immagine intera (foto orizzontali, copertine)
    it/en: titolo (t), descrizione (d) e tag nelle due lingue
    link:  facoltativo (URL completo)                                                    */
 const CONTENUTI = [
@@ -221,58 +251,84 @@ const CONTENUTI = [
   {id:'dune', tipo:'Post', img:'post/dune.jpg',
    it:{t:'LEGO Icons 11392: il verme della sabbia di Dune', d:'Uno sketch basato sulla prima immagine trapelata: 1837 pezzi, $140, uscita a gennaio 2027 e una minifigure di Paul Atreides. Il set finale potrebbe cambiare.', tag:['News','Icons']},
    en:{t:'LEGO Icons 11392: the Dune sandworm', d:'A sketch based on the first leaked image: 1,837 pieces, $140, releasing January 2027, with a Paul Atreides minifigure. The final set may change.', tag:['News','Icons']}},
-  {id:'luke-spiderman', tipo:'LEGO Ideas', colori:['#ffe1e1','#e3000b','#1d1d1f','#006cb7'],
-   it:{t:'Luke × Spider-Man', d:'La mia proposta per la challenge "Hope Assembles – Character Fusion": due eroi fusi in un unico personaggio.', tag:['Challenge','MOC']},
-   en:{t:'Luke × Spider-Man', d:'My entry for the "Hope Assembles – Character Fusion" challenge: two heroes fused into a single character.', tag:['Challenge','MOC']}},
-  {id:'monitor-2026', tipo:'Strumento', colori:['#e4f7ea','#00af4d','#ffcd03','#006cb7'],
-   it:{t:'Monitor set LEGO 2026', d:'Una PWA per seguire i set di circa 14 temi: filtri, watchlist, storico prezzi e tema chiaro/scuro.', tag:['PWA','Prezzi']},
-   en:{t:'LEGO 2026 set monitor', d:'A PWA to follow sets from about 14 themes: filters, watchlist, price history and light/dark mode.', tag:['PWA','Prices']}},
-  {id:'villa-addams', tipo:'LEGO Ideas', colori:['#e9e9ee','#1d1d1f','#00af4d','#6e6e73'],
-   it:{t:'Il giardino della villa Addams, 1991', d:'Un concept ispirato al film del 1991: il giardino gotico e la facciata della villa, mattoncino per mattoncino.', tag:['Concept','Architettura']},
-   en:{t:'The Addams mansion garden, 1991', d:'A concept inspired by the 1991 film: the gothic garden and the mansion\'s facade, brick by brick.', tag:['Concept','Architecture']}},
-  {id:'brickmind', tipo:'Strumento', colori:['#fff0e0','#e3000b','#ffcd03','#1d1d1f'], link:'https://itavix.github.io/Brickmind-App/',
-   it:{t:'Dashboard vendite BrickMind', d:'Il cruscotto che raccoglie le vendite delle istruzioni MOC da Rebrickable in un colpo d\'occhio.', tag:['Web app','MOC']},
-   en:{t:'BrickMind sales dashboard', d:'The dashboard that gathers MOC instruction sales from Rebrickable at a glance.', tag:['Web app','MOC']}},
-  {id:'storia-lego', tipo:'Articolo', colori:['#ffe9b8','#e3000b','#ffcd03','#006cb7'],
-   it:{t:'La storia di LEGO in una presentazione', d:'Dalla falegnameria di Billund ai giorni nostri, con grafici interattivi e illustrazioni nei colori del brand.', tag:['Storia','Interattivo']},
-   en:{t:'LEGO history in one presentation', d:'From the Billund carpentry workshop to today, with interactive charts and illustrations in the brand\'s colours.', tag:['History','Interactive']}},
-  {id:'pokemon-tcg', tipo:'LEGO Ideas', colori:['#fff7c2','#ffcd03','#e3000b','#1d1d1f'],
-   it:{t:'LEGO × Pokémon TCG', d:'La mia proposta per il contest che univa mattoncini e carte collezionabili.', tag:['Contest','Concept']},
-   en:{t:'LEGO × Pokémon TCG', d:'My entry for the contest that brought bricks and trading cards together.', tag:['Contest','Concept']}},
-  {id:'mercato', tipo:'Articolo', colori:['#eaeaf0','#006cb7','#e3000b','#00af4d'],
-   it:{t:'Il mercato dei mattoncini', d:'LEGO, COBI, Mattel e Best-Lock a confronto: quote, punti di forza e strategie in Italia e negli USA.', tag:['Analisi','Mercato']},
-   en:{t:'The brick market', d:'LEGO, COBI, Mattel and Best-Lock compared: market share, strengths and strategies in Italy and the US.', tag:['Analysis','Market']}}
+  {id:'addams', tipo:'LEGO Ideas', img:'img/ideas-addams.jpg', fit:'contain', link:'https://ideas.lego.com/product-ideas/99640f39-ab9d-4760-b9d1-b27caccfc64d',
+   it:{t:'The Addams Family', d:'La villa gotica degli Addams con tutta la famiglia in minifigure. È una product idea su LEGO Ideas: sostienila con il tuo voto.', tag:['Product idea','Vota']},
+   en:{t:'The Addams Family', d:'The Addams\' gothic mansion with the whole family as minifigures. It\'s a product idea on LEGO Ideas: support it with your vote.', tag:['Product idea','Vote']}},
+  {id:'batmobile', tipo:'LEGO Ideas', img:'img/ideas-batmobile.jpg', fit:'contain', link:'https://ideas.lego.com/challenges/67646a10-fa86-4ab2-9f48-377fc60010ae/entries/c180492d-cb13-4717-9251-f33e7fb1e304',
+   it:{t:'The Black Knight Batmobile: A 1930s Legacy', d:'Una Batmobile in stile anni \'30: il progetto ha vinto il Grand Prize della challenge LEGO Batman su LEGO Ideas.', tag:['Grand Prize','Challenge']},
+   en:{t:'The Black Knight Batmobile: A 1930s Legacy', d:'A 1930s-style Batmobile: the project won the Grand Prize in the LEGO Batman challenge on LEGO Ideas.', tag:['Grand Prize','Challenge']}},
+  {id:'dark-power', tipo:'LEGO Ideas', img:'img/ideas-dark-power.jpg', link:'https://ideas.lego.com/challenges/32d56ff6-93ee-41ea-85d4-9beebcebd2a6/entries/691da025-ca67-4f31-9a2d-55781a70d3f2',
+   it:{t:'An Alliance of Dark Power', d:'L\'assedio alla Avengers Star: la mia proposta per la challenge Hope Assembles: Scene Fusion.', tag:['Challenge','Scene Fusion']},
+   en:{t:'An Alliance of Dark Power', d:'The siege of the Avengers Star: my entry for the Hope Assembles: Scene Fusion challenge.', tag:['Challenge','Scene Fusion']}},
+  {id:'for-luck-tiger', tipo:'LEGO Ideas', img:'img/ideas-for-luck-tiger.jpg', link:'https://ideas.lego.com/challenges/32d56ff6-93ee-41ea-85d4-9beebcebd2a6/entries/9ad25f82-7081-4a4c-9769-79a33fb4a104',
+   it:{t:'"For luck, Tiger"', d:'Il salto nel vuoto della Avengers Star, con Spidey e MJ: la mia proposta per la challenge Hope Assembles: Scene Fusion.', tag:['Challenge','Scene Fusion']},
+   en:{t:'"For luck, Tiger"', d:'The Chasm Swing of the Avengers Star, with Spidey and MJ: my entry for the Hope Assembles: Scene Fusion challenge.', tag:['Challenge','Scene Fusion']}},
+  {id:'latverian-crawler', tipo:'LEGO Ideas', img:'img/ideas-latverian-crawler.jpg', link:'https://ideas.lego.com/challenges/341d70fb-3dbd-44ae-a4e0-f74a7274a943/entries/6394687a-9f58-4051-b739-5409fb305506',
+   it:{t:'The Latverian Crawler', d:'Il Sandcrawler incontra il castello del Dottor Destino: la mia proposta per la challenge Hope Assembles: Vehicle Fusion.', tag:['Challenge','Vehicle Fusion']},
+   en:{t:'The Latverian Crawler', d:'The Sandcrawler meets Doctor Doom\'s castle: my entry for the Hope Assembles: Vehicle Fusion challenge.', tag:['Challenge','Vehicle Fusion']}},
+  {id:'brick-grid-f1', tipo:'Strumento', img:'img/tool-brick-grid-f1.jpg', link:'https://itavix.github.io/brick-grid-f1/',
+   it:{t:'Brick Grid F1', d:'Il Mondiale di Formula 1 2026 raccontato con le auto e le minifigure LEGO: gare, classifiche e piste.', tag:['Web app','F1']},
+   en:{t:'Brick Grid F1', d:'The 2026 Formula 1 season told through LEGO cars and minifigures: races, standings and tracks.', tag:['Web app','F1']}},
+  {id:'lego-eol', tipo:'Strumento', img:'img/tool-lego-eol.jpg', link:'https://itavix.github.io/lego-eol/',
+   it:{t:'Set LEGO in ritiro', d:'Tutti i set LEGO che escono di produzione, con data prevista, prezzo e conto alla rovescia.', tag:['Web app','Collezionismo']},
+   en:{t:'Retiring LEGO sets', d:'Every LEGO set leaving production, with expected date, price and countdown.', tag:['Web app','Collecting']}},
+  {id:'human-in-the-loop', tipo:'Articolo', img:'img/ebook-human-in-the-loop.jpg', fit:'contain', link:'https://itavix.github.io/human-in-the-loop/',
+   it:{t:'Human in the Loop', d:'Il mio ebook: la guida pratica per usare l\'intelligenza artificiale senza perdere il controllo, con un quiz online per ogni capitolo.', tag:['Ebook','AI']},
+   en:{t:'Human in the Loop', d:'My ebook: a practical guide to using artificial intelligence without losing control, with an online quiz for every chapter.', tag:['Ebook','AI']}}
 ];
+
+/* ================= PROGETTI SU LEGO IDEAS E REBRICKABLE =================
+   u: URL completo; img: miniatura in img/; it/en: titolo (t) e riga sotto (d)                          */
+const PROFILI = {
+  plIdeas: [
+    {u:'https://ideas.lego.com/product-ideas/99640f39-ab9d-4760-b9d1-b27caccfc64d', img:'img/ideas-addams.jpg',
+     it:{t:'The Addams Family', d:'Product idea · sostienila con il tuo voto'}, en:{t:'The Addams Family', d:'Product idea · support it with your vote'}},
+    {u:'https://ideas.lego.com/challenges/32d56ff6-93ee-41ea-85d4-9beebcebd2a6/entries/691da025-ca67-4f31-9a2d-55781a70d3f2', img:'img/ideas-dark-power.jpg',
+     it:{t:'An Alliance of Dark Power', d:'Challenge Hope Assembles: Scene Fusion'}, en:{t:'An Alliance of Dark Power', d:'Hope Assembles: Scene Fusion challenge'}},
+    {u:'https://ideas.lego.com/challenges/32d56ff6-93ee-41ea-85d4-9beebcebd2a6/entries/9ad25f82-7081-4a4c-9769-79a33fb4a104', img:'img/ideas-for-luck-tiger.jpg',
+     it:{t:'"For luck, Tiger"', d:'Challenge Hope Assembles: Scene Fusion'}, en:{t:'"For luck, Tiger"', d:'Hope Assembles: Scene Fusion challenge'}},
+    {u:'https://ideas.lego.com/challenges/341d70fb-3dbd-44ae-a4e0-f74a7274a943/entries/6394687a-9f58-4051-b739-5409fb305506', img:'img/ideas-latverian-crawler.jpg',
+     it:{t:'The Latverian Crawler', d:'Challenge Hope Assembles: Vehicle Fusion'}, en:{t:'The Latverian Crawler', d:'Hope Assembles: Vehicle Fusion challenge'}},
+    {u:'https://ideas.lego.com/challenges/67646a10-fa86-4ab2-9f48-377fc60010ae/entries/c180492d-cb13-4717-9251-f33e7fb1e304', img:'img/ideas-batmobile.jpg',
+     it:{t:'The Black Knight Batmobile', d:'Grand Prize · challenge LEGO Batman'}, en:{t:'The Black Knight Batmobile', d:'Grand Prize · LEGO Batman challenge'}}
+  ],
+  plRb: [
+    {u:'https://rebrickable.com/mocs/MOC-272041/iTavix/60511-vintage-steam-train-winter-edition/', img:'img/moc-steam-train.jpg',
+     it:{t:'Vintage Steam Train Winter Edition', d:'MOC-272041 · versione invernale del 60511'}, en:{t:'Vintage Steam Train Winter Edition', d:'MOC-272041 · a winter take on 60511'}},
+    {u:'https://rebrickable.com/mocs/MOC-231155/iTavix/pp-apartment/', img:'img/moc-pp-apartment.jpg',
+     it:{t:'P.P. Apartment', d:'MOC-231155'}, en:{t:'P.P. Apartment', d:'MOC-231155'}},
+    {u:'https://rebrickable.com/mocs/MOC-200542/iTavix/santas-post-office-roller-coaster/', img:'img/moc-santas-post-office.jpg',
+     it:{t:'Santa\'s Post Office Roller Coaster', d:'MOC-200542'}, en:{t:'Santa\'s Post Office Roller Coaster', d:'MOC-200542'}}
+  ]
+};
 
 /* ================= TESTI DELLA PAGINA ================= */
 const T = {
-  it:{n1:'Galleria',n2:'Chi sono',n3:'Contatti',h1:'Costruisco idee, un mattoncino alla volta.',
+  it:{n1:'Galleria',n2:'Chi sono',n3:'Contatti',n4:'LEGO Ideas',n5:'Rebrickable',
+    it1:'I miei progetti su LEGO Ideas',il:'Product idea e proposte per le challenge della community. Ogni voto aiuta un progetto ad avvicinarsi alla revisione di LEGO.',ib:'Il mio profilo LEGO Ideas ↗',
+    rt:'I miei MOC su Rebrickable',rl:'Le mie creazioni originali con le istruzioni passo passo e l\'elenco dei pezzi, pronte da costruire.',rb:'Il mio profilo Rebrickable ↗',h1:'Costruisco idee, un mattoncino alla volta.',
     hp:'Sono iTavix: creo contenuti sul mondo LEGO, progetto MOC per LEGO Ideas e sviluppo strumenti per chi colleziona e rivende.',
     b1:'Esplora la galleria',b2:'Chi sono',gt:'Galleria',gl:'Post Instagram, progetti LEGO Ideas e strumenti nati dalla community. Tocca un elemento per aprirlo.',
-    nt:'Nota visibile solo a te: progetti, strumenti e articoli hanno ancora testi e anteprime di esempio.',
     at:'Sviluppatore, creator, appassionato di LEGO.',al:'Lavoro come sviluppatore freelance e creo contenuti per le community LEGO e Vinted. Ogni progetto nasce da un bisogno reale: un set da monitorare, un carosello da impaginare, un\'idea da proporre a LEGO.',
     ct:'Costruiamo qualcosa insieme',cp:'Collaborazioni, idee per un MOC o uno strumento su misura: scrivimi su Instagram.',cb:'Seguimi su Instagram',
     lg:'LEGO® è un marchio del Gruppo LEGO, che non sponsorizza questo sito.',
-    f:['Tutto','Instagram','LEGO Ideas','Strumenti','Articoli'],tipi:{Post:'Post','LEGO Ideas':'LEGO Ideas',Strumento:'Strumento',Articolo:'Articolo'},
+    f:['Tutto','Instagram','LEGO Ideas','Strumenti','Ebook'],tipi:{Post:'Post','LEGO Ideas':'LEGO Ideas',Strumento:'Strumento',Articolo:'Ebook'},
     pil:[['Contenuti Instagram','Caroselli, stories e reel su novità, build e collezionismo.'],['Progetti LEGO Ideas','MOC e concept originali proposti alle challenge della community.'],['Strumenti per la community','Web app ed estensioni per collezionisti e venditori, gratuite e leggere.']],
-    empty:'Nessun contenuto in questa categoria, per ora.',open:'Apri il progetto ↗',of:'di',close:'Chiudi',filt:'Filtra contenuti',
-    fe:'Modifica',ft:'Titolo',fd:'Descrizione',fs:'Salva',fx:'Annulla',fr:'Ripristina originale',edh:'Stai modificando la versione italiana.',
-    saving:'Salvataggio…',saved:'Modifiche salvate.',err:'Non sono riuscita a salvare. Riprova.',noT:'Il titolo non può essere vuoto.'},
-  en:{n1:'Gallery',n2:'About',n3:'Contact',h1:'Building ideas, one brick at a time.',
+    empty:'Nessun contenuto in questa categoria, per ora.',open:'Apri il progetto ↗',of:'di',close:'Chiudi',filt:'Filtra contenuti',},
+  en:{n1:'Gallery',n2:'About',n3:'Contact',n4:'LEGO Ideas',n5:'Rebrickable',
+    it1:'My projects on LEGO Ideas',il:'Product ideas and entries for community challenges. Every vote brings a project closer to LEGO review.',ib:'My LEGO Ideas profile ↗',
+    rt:'My MOCs on Rebrickable',rl:'My original creations with step-by-step instructions and parts lists, ready to build.',rb:'My Rebrickable profile ↗',h1:'Building ideas, one brick at a time.',
     hp:'I\'m iTavix: I create content about the LEGO world, design MOCs for LEGO Ideas and build tools for collectors and resellers.',
     b1:'Explore the gallery',b2:'About me',gt:'Gallery',gl:'Instagram posts, LEGO Ideas projects and tools born from the community. Tap an item to open it.',
-    nt:'Only you can see this note: projects, tools and articles still have sample text and previews.',
     at:'Developer, creator, LEGO fan.',al:'I work as a freelance developer and create content for the LEGO and Vinted communities. Every project starts from a real need: a set to track, a carousel to lay out, an idea to pitch to LEGO.',
     ct:'Let\'s build something together',cp:'Collaborations, MOC ideas or a custom tool: message me on Instagram.',cb:'Follow me on Instagram',
     lg:'LEGO® is a trademark of the LEGO Group, which does not sponsor this site.',
-    f:['All','Instagram','LEGO Ideas','Tools','Articles'],tipi:{Post:'Post','LEGO Ideas':'LEGO Ideas',Strumento:'Tool',Articolo:'Article'},
+    f:['All','Instagram','LEGO Ideas','Tools','Ebook'],tipi:{Post:'Post','LEGO Ideas':'LEGO Ideas',Strumento:'Tool',Articolo:'Ebook'},
     pil:[['Instagram content','Carousels, stories and reels on new releases, builds and collecting.'],['LEGO Ideas projects','Original MOCs and concepts submitted to community challenges.'],['Tools for the community','Free, lightweight web apps and extensions for collectors and sellers.']],
-    empty:'Nothing in this category yet.',open:'Open project ↗',of:'of',close:'Close',filt:'Filter content',
-    fe:'Edit',ft:'Title',fd:'Description',fs:'Save',fx:'Cancel',fr:'Restore original',edh:'You\'re editing the English version.',
-    saving:'Saving…',saved:'Changes saved.',err:'Couldn\'t save. Please try again.',noT:'The title can\'t be empty.'}
+    empty:'Nothing in this category yet.',open:'Open project ↗',of:'of',close:'Close',filt:'Filter content',}
 };
 const FILTRI = [()=>true, c=>c.tipo==='Post', c=>c.tipo==='LEGO Ideas', c=>c.tipo==='Strumento', c=>c.tipo==='Articolo'];
-const PCOL = ['#e3000b','#ffcd03','#006cb7'];
+const PIL_IMG = ['post/dune.jpg','img/ideas-batmobile.jpg','img/tool-brick-grid-f1.jpg'];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -280,23 +336,10 @@ let L = 'it';
 try { L = localStorage.getItem('itavix-lang') || ((navigator.language || 'it').startsWith('it') ? 'it' : 'en'); } catch (e) {}
 if (L !== 'it' && L !== 'en') L = 'it';
 
-const brick = (x,y,w,c) => {
-  let s = `<rect x="${x}" y="${y}" width="${w}" height="48" rx="5" fill="${c}"/><rect x="${x}" y="${y}" width="${w}" height="6" rx="3" fill="#fff" opacity=".28"/><rect x="${x}" y="${y+40}" width="${w}" height="8" rx="3" fill="#000" opacity=".14"/>`;
-  for (let i = 0; i < Math.round(w/40); i++) {
-    const sx = x + 8 + i*40;
-    s += `<rect x="${sx}" y="${y-9}" width="24" height="11" rx="2.5" fill="${c}"/><rect x="${sx}" y="${y-9}" width="24" height="3.5" rx="1.5" fill="#fff" opacity=".35"/>`;
-  }
-  return s;
-};
-const thumb = (c, big) => {
-  if (c.img) return `<img src="${esc(c.img)}" alt="" loading="lazy" width="1080" height="1350">`;
-  const [bg,a,b,d] = c.colori, W = 200, H = 250, cx = W/2, by = H/2 + 34;
-  const parts = [[cx-80,by,80,a],[cx,by,80,b],[cx-60,by-48,120,d],[cx-20,by-96,40,a]];
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid ${big?'meet':'slice'}" aria-hidden="true"><rect width="${W}" height="${H}" fill="${bg}"/><ellipse cx="${cx}" cy="${by+54}" rx="92" ry="7" fill="#000" opacity=".1"/>${parts.map(p=>brick(...p)).join('')}</svg>`;
-};
+const thumb = c => `<img src="${esc(c.img)}" alt="" loading="lazy"${c.fit==='contain'?' class="contain"':''}>`;
 
-let filtro = 0, visibili = [], idx = 0, mod = {}, db = null, puoi = false;
-const txt = c => { const m = mod[c.id] && mod[c.id][L]; return {t: (m && m.t) || c[L].t, d: (m && m.d) || c[L].d, tag: c[L].tag}; };
+let filtro = 0, visibili = [], idx = 0;
+const txt = c => c[L];
 
 const applyT = () => {
   const t = T[L];
@@ -305,8 +348,10 @@ const applyT = () => {
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
   $('lbx').setAttribute('aria-label', t.close);
   $('chips').setAttribute('aria-label', t.filt);
-  $('pillars').innerHTML = t.pil.map((p,i) => `<div class="pil"><svg viewBox="0 -12 88 60" aria-hidden="true">${brick(4,0,80,PCOL[i])}</svg><div><h3>${p[0]}</h3><p>${p[1]}</p></div></div>`).join('');
-  $('note').hidden = !puoi;
+  $('pillars').innerHTML = t.pil.map((p,i) => `<div class="pil"><img src="${PIL_IMG[i]}" alt="" loading="lazy"><div><h3>${p[0]}</h3><p>${p[1]}</p></div></div>`).join('');
+  Object.entries(PROFILI).forEach(([box, list]) => {
+    $(box).innerHTML = list.map(p => `<a href="${esc(p.u)}" rel="noopener"><img src="${esc(p.img)}" alt="" loading="lazy"><div><h3>${esc(p[L].t)}</h3><p>${esc(p[L].d)}</p></div><span class="ar" aria-hidden="true">↗</span></a>`).join('');
+  });
 };
 
 const render = () => {
@@ -318,19 +363,15 @@ const render = () => {
 
 const lb = $('lb');
 let lastFocus = null;
-const chiudiEd = () => { $('ed').hidden = true; $('lbt').hidden = false; $('lbd').hidden = false; $('edm').textContent = ''; };
 const show = () => {
   const c = visibili[idx], x = txt(c), t = T[L];
-  chiudiEd();
-  $('lbimg').innerHTML = thumb(c, true);
+  $('lbimg').innerHTML = thumb(c);
   $('lbk').textContent = t.tipi[c.tipo];
   $('lbt').textContent = x.t;
   $('lbd').textContent = x.d;
   $('lbtags').innerHTML = x.tag.map(g => `<span>${esc(g)}</span>`).join('');
   $('lblink').innerHTML = c.link ? `<a class="btn p" href="${esc(c.link)}" rel="noopener">${t.open}</a>` : '';
   $('lbc').textContent = `${idx+1} ${t.of} ${visibili.length}`;
-  $('lbe').hidden = !puoi;
-  $('lbm').textContent = '';
 };
 const open = i => { idx = i; lastFocus = document.activeElement; show(); lb.classList.add('on'); document.body.style.overflow = 'hidden'; $('lbx').focus(); };
 const close = () => { lb.classList.remove('on'); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
@@ -350,63 +391,17 @@ $('lbn').addEventListener('click', () => step(1));
 lb.addEventListener('click', e => { if (e.target === lb) close(); });
 document.addEventListener('keydown', e => {
   if (!lb.classList.contains('on')) return;
-  if (!$('ed').hidden) { if (e.key === 'Escape') chiudiEd(); return; }
   if (e.key === 'Escape') close();
   if (e.key === 'ArrowLeft') step(-1);
   if (e.key === 'ArrowRight') step(1);
 });
 let tx = null;
 lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
-lb.addEventListener('touchend', e => { if (tx === null || !$('ed').hidden) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 60) step(dx < 0 ? 1 : -1); tx = null; });
-
-/* ---- Modifica dei testi (solo proprietario), salvata nel database dell'artifact ---- */
-const toDoc = m => ({titolo:(m.it&&m.it.t)||'', testo:(m.it&&m.it.d)||'', titolo_en:(m.en&&m.en.t)||'', testo_en:(m.en&&m.en.d)||''});
-const fromDoc = v => ({it: v.titolo ? {t:String(v.titolo), d:String(v.testo||'')} : null, en: v.titolo_en ? {t:String(v.titolo_en), d:String(v.testo_en||'')} : null});
-$('lbe').addEventListener('click', () => {
-  const c = visibili[idx], x = txt(c);
-  $('edh').textContent = T[L].edh;
-  $('edt').value = x.t; $('edd').value = x.d; $('edr').hidden = !(mod[c.id] && mod[c.id][L]);
-  $('lbt').hidden = true; $('lbd').hidden = true; $('ed').hidden = false; $('edt').focus();
-});
-$('edx').addEventListener('click', chiudiEd);
-const salva = async nuovo => {
-  const c = visibili[idx], t = T[L];
-  const m = Object.assign({}, mod[c.id] || {});
-  if (nuovo) m[L] = nuovo; else m[L] = null;
-  $('edm').textContent = t.saving;
-  try {
-    const ref = db.doc('testi/' + c.id);
-    if (!m.it && !m.en) await ref.delete(); else await ref.set(toDoc(m));
-    mod[c.id] = m; render(); show(); $('lbm').textContent = t.saved;
-  } catch (e) { $('edm').textContent = t.err; }
-};
-$('ed').addEventListener('submit', e => {
-  e.preventDefault();
-  const tt = $('edt').value.trim(), dd = $('edd').value.trim();
-  if (!tt) { $('edm').textContent = T[L].noT; return; }
-  salva({t: tt, d: dd});
-});
-$('edr').addEventListener('click', () => salva(null));
+lb.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 60) step(dx < 0 ? 1 : -1); tx = null; });
 
 applyT();
 render();
 
-(async () => {
-  try {
-    db = await claude.use('db');
-    const user = await claude.use('user');
-    puoi = !!(db && ((user ? await user.canEdit() : false) ?? false));
-    $('note').hidden = !puoi;
-    if (lb.classList.contains('on')) $('lbe').hidden = !puoi;
-    if (!db) return;
-    db.collection('testi').onSnapshot(snap => {
-      const n = {};
-      snap.forEach(d => { const v = d.data(); if (v) n[d.id] = fromDoc(v); });
-      mod = n; render();
-      if (lb.classList.contains('on') && $('ed').hidden) show();
-    }, () => {});
-  } catch (e) {}
-})();
 }
 </script>
 </body>
