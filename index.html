@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iTavix · Galleria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: iOS 27 — calmo, luminoso, tattile; vetro liquido sopra una luce colorata.
+   IDEA: la pagina è un'app iPhone: barra in vetro fluttuante, schede in vetro, tab bar in basso su mobile.
+   PICTURE: il logo iTavix fatto di mattoncini, grande, che scende e si appoggia al caricamento.
+   COLOUR and TYPE: luce di fondo nei colori LEGO (rosso, giallo, blu) sfumata; vetro bianco / grafite; SF Pro, ripiego Inter.
+   LAYOUT: barra fluttuante, hero, galleria a schede in vetro, chi sono, contatti, footer; foglio modale in stile iOS. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f2f2f7,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#98989f);
+  --glass:light-dark(rgb(255 255 255/.58),rgb(44 44 48/.52));--glass2:light-dark(rgb(255 255 255/.78),rgb(36 36 40/.78));
+  --rim:light-dark(rgb(255 255 255/.85),rgb(255 255 255/.14));--hl:light-dark(rgb(255 255 255/.9),rgb(255 255 255/.18));
+  --sh:light-dark(0 10px 34px rgb(0 0 0/.10),0 10px 34px rgb(0 0 0/.5));--fill:light-dark(rgb(120 120 128/.14),rgb(120 120 128/.28));
+  --red:#e3000b;--tint:light-dark(#d70015,#ff453a);--blue:#0a84ff;
+  --f:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 35% at 12% 8%,rgb(227 0 11/.22),transparent 70%),radial-gradient(38% 34% at 92% 18%,rgb(255 205 3/.26),transparent 70%),radial-gradient(45% 40% at 70% 85%,rgb(0 108 183/.22),transparent 70%),radial-gradient(35% 30% at 8% 75%,rgb(0 175 77/.14),transparent 70%)}
+a{color:inherit}
+.glass{background:var(--glass);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);border:1px solid var(--rim);box-shadow:inset 0 1px 0 var(--hl),var(--sh)}
+@media(prefers-reduced-transparency:reduce){.glass{background:var(--glass2);backdrop-filter:none;-webkit-backdrop-filter:none}}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+header{position:sticky;top:0;z-index:20;padding:max(10px,env(safe-area-inset-top)) max(4vw,12px) 0}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;height:60px;padding:0 8px 0 16px;border-radius:999px}
+.logo{display:flex;text-decoration:none;margin-right:auto}
+.logo img{height:42px;width:auto;display:block}
+nav{display:flex;gap:2px}
+nav a{text-decoration:none;font-size:15px;font-weight:600;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:var(--fill)}
+.seg{display:flex;padding:3px;border-radius:999px;background:var(--fill)}
+.seg button{min-width:44px;min-height:38px;border:0;border-radius:999px;background:none;color:var(--ink);font:600 14px var(--f);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--glass2);box-shadow:0 2px 8px rgb(0 0 0/.12),inset 0 1px 0 var(--hl)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(76vh,620px)}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.03;letter-spacing:-.04em;margin:0 0 18px;text-wrap:balance;font-weight:800}
+.hero p{font-size:clamp(17px,1.6vw,21px);color:var(--mute);max-width:30em;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font:600 17px var(--f);text-decoration:none;border:1px solid var(--rim);cursor:pointer;color:var(--ink);background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 0 var(--hl),0 4px 16px rgb(0 0 0/.08);transition:transform .2s}
+.btn:active{transform:scale(.96)}
+.btn.p{background:linear-gradient(180deg,#ff2d38,var(--red));color:#fff;border-color:rgb(255 255 255/.35)}
+.fig img{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 30px rgb(0 0 0/.14))}
+.drop{animation:drop 1s cubic-bezier(.3,1.35,.5,1) .3s both}
+@keyframes drop{from{transform:translateY(-60px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.drop{animation:none}html{scroll-behavior:auto}.card,.btn{transition:none}}
+h2{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.035em;margin:0 0 10px;text-wrap:balance;font-weight:800}
+.lead{color:var(--mute);font-size:19px;margin:0 0 26px;max-width:38em}
+.chips{display:flex;gap:4px;padding:4px;border-radius:999px;margin-bottom:28px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:none;color:var(--ink);font:600 15px var(--f);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{border-radius:30px;overflow:hidden;cursor:pointer;text-align:left;padding:8px;color:inherit;font:inherit;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+.card:hover{transform:translateY(-4px) scale(1.01)}.card:active{transform:scale(.97)}
+.thumb{aspect-ratio:4/5;position:relative;overflow:hidden;border-radius:23px}
+.thumb svg,.thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.badge{position:absolute;top:10px;left:10px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;color:var(--ink)}
+.meta{padding:14px 10px 10px}
+.meta h3{margin:0 0 3px;font-size:18px;line-height:1.25;letter-spacing:-.02em}
+.meta p{margin:0;color:var(--mute);font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:48px 0}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.pillars{border-radius:28px;overflow:hidden;padding:4px 0}
+.pil{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:18px 22px;align-items:center}
+.pil+.pil{border-top:1px solid var(--fill)}
+.pil svg{width:48px;height:38px}
+.pil h3{margin:0 0 2px;font-size:18px;letter-spacing:-.02em}.pil p{margin:0;color:var(--mute);font-size:15px}
+.cta{text-align:center;border-radius:36px;padding:clamp(36px,6vw,72px) 24px;background:linear-gradient(160deg,#ff3b45,#c8000a);color:#fff;box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 20px 50px rgb(227 0 11/.28)}
+.cta h2{color:#fff}.cta p{opacity:.92;font-size:19px;margin:0 auto 26px;max-width:32em}
+.cta .btn{background:rgb(255 255 255/.92);color:#c8000a}
+footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.tabs{display:none}
+.lb{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}}
+.sheet{border-radius:34px;overflow:hidden;width:min(940px,100%);max-height:calc(100vh - 32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:8px;gap:8px;background:var(--glass2)}
+.sheet .thumb{aspect-ratio:auto;min-height:320px;display:flex;align-items:center;justify-content:center;background:var(--fill)}
+.sheet .thumb svg,.sheet .thumb img{max-height:calc(100vh - 48px);object-fit:contain}
+.info{padding:22px 18px 14px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.info .k{font-size:14px;font-weight:700;color:var(--tint)}
+.info h3{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.03em;padding-right:44px}
+.info>p{margin:0;color:var(--mute)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{font-size:13px;font-weight:600;background:var(--fill);padding:5px 11px;border-radius:999px}
+.nav2{margin-top:auto;display:flex;gap:8px;padding-top:12px;align-items:center}
+.cb{min-width:44px;min-height:44px;border-radius:999px;border:0;background:var(--fill);color:var(--ink);font:600 15px var(--f);cursor:pointer;padding:0 16px}
+#lbe{margin-left:auto;background:var(--ink);color:var(--bg)}
+.x{position:absolute;top:18px;right:18px;z-index:5;width:44px;padding:0;font-size:18px;background:rgb(0 0 0/.55)!important;color:#fff!important;box-shadow:0 0 0 1.5px rgb(255 255 255/.7)}
+.sheet{position:relative}
+#ed{display:grid;gap:8px}#ed[hidden]{display:none}#ed label{font-size:14px;font-weight:600}
+.hint{font-size:13px;color:var(--mute);margin:0}
+#ed input,#ed textarea{font:16px/1.5 var(--f);color:var(--ink);background:var(--fill);border:0;border-radius:14px;padding:12px 14px;width:100%;resize:vertical}
+.edb{display:flex;gap:8px;flex-wrap:wrap}.sv{background:var(--tint)!important;color:#fff!important}
+.msg{font-size:14px;color:var(--mute);margin:0;min-height:1em}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+  nav.top{display:none}
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .tabs{display:flex;position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));border-radius:999px;padding:5px;gap:2px}
+  .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px;padding:7px 10px 6px;border-radius:999px;text-decoration:none;font-size:11px;font-weight:600}
+  .tabs a:active{background:var(--fill)}
+  .tabs svg{width:24px;height:22px}
+}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.grid{grid-template-columns:minmax(0,1fr)}
+  .lb{align-items:flex-end;padding:0}.sheet{grid-template-columns:minmax(0,1fr);border-radius:34px 34px 0 0;max-height:94vh;overflow:auto;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .sheet .thumb{min-height:0;max-height:48vh}.sheet .thumb svg,.sheet .thumb img{max-height:48vh}.info{overflow:visible}.x{position:fixed;top:calc(6vh + 16px)}
+  .lb.on .sheet{animation:up .35s cubic-bezier(.3,1.1,.5,1)}}
+@keyframes up{from{transform:translateY(40%)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar glass">
+    <a class="logo" href="#top" aria-label="iTavix"><img src="logo-sm.png" alt="iTavix" width="85" height="48"></a>
+    <nav class="top" aria-label="Sezioni"><a href="#galleria" data-t="n1"></a><a href="#chi-sono" data-t="n2"></a><a href="#contatti" data-t="n3"></a></nav>
+    <div class="seg" role="group" aria-label="Lingua / Language"><button data-l="it" aria-pressed="true">IT</button><button data-l="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band">
+    <div class="wrap hero">
+      <div>
+        <h1 data-t="h1"></h1>
+        <p data-t="hp"></p>
+        <div class="btns"><a class="btn p" href="#galleria" data-t="b1"></a><a class="btn" href="#chi-sono" data-t="b2"></a></div>
+      </div>
+      <div class="fig"><img class="drop" src="logo.png" alt="iTavix — news, MOC" width="1200" height="678"></div>
+    </div>
+  </section>
+
+  <section class="band" id="galleria">
+    <div class="wrap">
+      <h2 data-t="gt"></h2>
+      <p class="lead" data-t="gl"></p>
+      <div class="chips glass" role="group" id="chips"></div>
+      <div class="grid" id="grid"></div>
+      <p class="note" id="note" hidden data-t="nt"></p>
+    </div>
+  </section>
+
+  <section class="band" id="chi-sono">
+    <div class="wrap about">
+      <div>
+        <h2 data-t="at"></h2>
+        <p class="lead" data-t="al"></p>
+      </div>
+      <div class="pillars glass" id="pillars"></div>
+    </div>
+  </section>
+
+  <section class="band" id="contatti">
+    <div class="wrap cta">
+      <h2 data-t="ct"></h2>
+      <p data-t="cp"></p>
+      <a class="btn" href="https://www.instagram.com/itavix_bricks/" rel="noopener" data-t="cb"></a>
+    </div>
+  </section>
+</main>
+
+<footer><span>© 2026 iTavix</span><span data-t="lg"></span></footer>
+
+<nav class="tabs glass" aria-label="Sezioni">
+  <a href="#galleria"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="9" height="9" rx="2.5"/><rect x="13" y="1" width="9" height="9" rx="2.5"/><rect x="2" y="12" width="9" height="9" rx="2.5"/><rect x="13" y="12" width="9" height="9" rx="2.5"/></svg><span data-t="n1"></span></a>
+  <a href="#chi-sono"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><circle cx="12" cy="6" r="5"/><path d="M2 21c0-5 4.5-8 10-8s10 3 10 8z"/></svg><span data-t="n2"></span></a>
+  <a href="#contatti"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M12 1C5.9 1 1 5.1 1 10.2c0 2.9 1.6 5.5 4.1 7.2L4 21l4.3-2.2c1.2.3 2.4.5 3.7.5 6.1 0 11-4.1 11-9.1S18.1 1 12 1z"/></svg><span data-t="n3"></span></a>
+</nav>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbt">
+  <div class="sheet glass">
+    <button class="cb x glass" id="lbx" aria-label="Chiudi">✕</button>
+    <div class="thumb" id="lbimg"></div>
+    <div class="info">
+      <span class="k" id="lbk"></span>
+      <h3 id="lbt"></h3>
+      <p id="lbd"></p>
+      <form id="ed" hidden>
+        <p class="hint" id="edh"></p>
+        <label for="edt" data-t="ft"></label><input id="edt" maxlength="120">
+        <label for="edd" data-t="fd"></label><textarea id="edd" rows="7" maxlength="2000"></textarea>
+        <div class="edb"><button type="submit" class="cb sv" data-t="fs"></button><button type="button" class="cb" id="edx" data-t="fx"></button><button type="button" class="cb" id="edr" data-t="fr"></button></div>
+        <p class="msg" id="edm" role="status"></p>
+      </form>
+      <div class="tags" id="lbtags"></div>
+      <div id="lblink"></div>
+      <p class="msg" id="lbm" role="status"></p>
+      <div class="nav2"><button class="cb" id="lbp" aria-label="←">←</button><button class="cb" id="lbn" aria-label="→">→</button><span id="lbc" style="color:var(--mute);font-size:14px;margin:0 6px"></span><button class="cb" id="lbe" hidden data-t="fe"></button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+/* ================= CONTENUTI =================
+   id:    nome unico, serve a salvare le modifiche ai testi
+   tipo:  Post | LEGO Ideas | Strumento | Articolo
+   img:   percorso dell'immagine (es. post/nome.jpg); senza img viene disegnata un'anteprima con i colori indicati
+   it/en: titolo (t), descrizione (d) e tag nelle due lingue
+   link:  facoltativo (URL completo)                                                    */
+const CONTENUTI = [
+  {id:'harry-potter', tipo:'Post', img:'post/harry-potter.jpg',
+   it:{t:'Quattro nuovi set LEGO Harry Potter', d:'76481 Privet Drive (545 pezzi, $59,99), 76482 Sala comune di Grifondoro (738 pezzi, $89,99), 76487 Hogwarts Express e binario 9¾ (771 pezzi, $99,99) e 40992 figure di Harry, Draco e Hagrid (380 pezzi, $24,99).', tag:['News','Harry Potter']},
+   en:{t:'Four new LEGO Harry Potter sets', d:'76481 Privet Drive (545 pieces, $59.99), 76482 Gryffindor Common Room (738 pieces, $89.99), 76487 Hogwarts Express & Platform 9¾ (771 pieces, $99.99) and 40992 Harry, Draco and Hagrid Figures (380 pieces, $24.99).', tag:['News','Harry Potter']}},
+  {id:'lovely-plants', tipo:'Post', img:'post/lovely-plants.jpg',
+   it:{t:'LEGO Botanicals 11518 Lovely Plants', d:'Prima immagine ufficiale: 274 pezzi, 19,99 €, in arrivo a gennaio 2027.', tag:['News','Botanicals']},
+   en:{t:'LEGO Botanicals 11518 Lovely Plants', d:'First official look: 274 pieces, €19.99, coming January 2027.', tag:['News','Botanicals']}},
+  {id:'godzilla', tipo:'Post', img:'post/godzilla.jpg',
+   it:{t:'Godzilla: aspettative e realtà', d:'Il MOC che sognavo (di jayfa_mocs) contro il set LEGO ufficiale.', tag:['Meme','MOC']},
+   en:{t:'Godzilla: expectations vs reality', d:'The MOC I dreamed of (by jayfa_mocs) versus the official LEGO set.', tag:['Meme','MOC']}},
+  {id:'poinsettias', tipo:'Post', img:'post/poinsettias.jpg',
+   it:{t:'40903 Mini Poinsettias in omaggio', d:'Il nuovo regalo con acquisto LEGO Insiders della linea Botanicals, disponibile dal 3 all\'8 dicembre.', tag:['News','Insiders']},
+   en:{t:'40903 Mini Poinsettias gift with purchase', d:'The new LEGO Insiders gift with purchase from the Botanicals line, available December 3–8.', tag:['News','Insiders']}},
+  {id:'dune', tipo:'Post', img:'post/dune.jpg',
+   it:{t:'LEGO Icons 11392: il verme della sabbia di Dune', d:'Uno sketch basato sulla prima immagine trapelata: 1837 pezzi, $140, uscita a gennaio 2027 e una minifigure di Paul Atreides. Il set finale potrebbe cambiare.', tag:['News','Icons']},
+   en:{t:'LEGO Icons 11392: the Dune sandworm', d:'A sketch based on the first leaked image: 1,837 pieces, $140, releasing January 2027, with a Paul Atreides minifigure. The final set may change.', tag:['News','Icons']}},
+  {id:'luke-spiderman', tipo:'LEGO Ideas', colori:['#ffe1e1','#e3000b','#1d1d1f','#006cb7'],
+   it:{t:'Luke × Spider-Man', d:'La mia proposta per la challenge "Hope Assembles – Character Fusion": due eroi fusi in un unico personaggio.', tag:['Challenge','MOC']},
+   en:{t:'Luke × Spider-Man', d:'My entry for the "Hope Assembles – Character Fusion" challenge: two heroes fused into a single character.', tag:['Challenge','MOC']}},
+  {id:'monitor-2026', tipo:'Strumento', colori:['#e4f7ea','#00af4d','#ffcd03','#006cb7'],
+   it:{t:'Monitor set LEGO 2026', d:'Una PWA per seguire i set di circa 14 temi: filtri, watchlist, storico prezzi e tema chiaro/scuro.', tag:['PWA','Prezzi']},
+   en:{t:'LEGO 2026 set monitor', d:'A PWA to follow sets from about 14 themes: filters, watchlist, price history and light/dark mode.', tag:['PWA','Prices']}},
+  {id:'villa-addams', tipo:'LEGO Ideas', colori:['#e9e9ee','#1d1d1f','#00af4d','#6e6e73'],
+   it:{t:'Il giardino della villa Addams, 1991', d:'Un concept ispirato al film del 1991: il giardino gotico e la facciata della villa, mattoncino per mattoncino.', tag:['Concept','Architettura']},
+   en:{t:'The Addams mansion garden, 1991', d:'A concept inspired by the 1991 film: the gothic garden and the mansion\'s facade, brick by brick.', tag:['Concept','Architecture']}},
+  {id:'brickmind', tipo:'Strumento', colori:['#fff0e0','#e3000b','#ffcd03','#1d1d1f'], link:'https://itavix.github.io/Brickmind-App/',
+   it:{t:'Dashboard vendite BrickMind', d:'Il cruscotto che raccoglie le vendite delle istruzioni MOC da Rebrickable in un colpo d\'occhio.', tag:['Web app','MOC']},
+   en:{t:'BrickMind sales dashboard', d:'The dashboard that gathers MOC instruction sales from Rebrickable at a glance.', tag:['Web app','MOC']}},
+  {id:'storia-lego', tipo:'Articolo', colori:['#ffe9b8','#e3000b','#ffcd03','#006cb7'],
+   it:{t:'La storia di LEGO in una presentazione', d:'Dalla falegnameria di Billund ai giorni nostri, con grafici interattivi e illustrazioni nei colori del brand.', tag:['Storia','Interattivo']},
+   en:{t:'LEGO history in one presentation', d:'From the Billund carpentry workshop to today, with interactive charts and illustrations in the brand\'s colours.', tag:['History','Interactive']}},
+  {id:'pokemon-tcg', tipo:'LEGO Ideas', colori:['#fff7c2','#ffcd03','#e3000b','#1d1d1f'],
+   it:{t:'LEGO × Pokémon TCG', d:'La mia proposta per il contest che univa mattoncini e carte collezionabili.', tag:['Contest','Concept']},
+   en:{t:'LEGO × Pokémon TCG', d:'My entry for the contest that brought bricks and trading cards together.', tag:['Contest','Concept']}},
+  {id:'mercato', tipo:'Articolo', colori:['#eaeaf0','#006cb7','#e3000b','#00af4d'],
+   it:{t:'Il mercato dei mattoncini', d:'LEGO, COBI, Mattel e Best-Lock a confronto: quote, punti di forza e strategie in Italia e negli USA.', tag:['Analisi','Mercato']},
+   en:{t:'The brick market', d:'LEGO, COBI, Mattel and Best-Lock compared: market share, strengths and strategies in Italy and the US.', tag:['Analysis','Market']}}
+];
+
+/* ================= TESTI DELLA PAGINA ================= */
+const T = {
+  it:{n1:'Galleria',n2:'Chi sono',n3:'Contatti',h1:'Costruisco idee, un mattoncino alla volta.',
+    hp:'Sono iTavix: creo contenuti sul mondo LEGO, progetto MOC per LEGO Ideas e sviluppo strumenti per chi colleziona e rivende.',
+    b1:'Esplora la galleria',b2:'Chi sono',gt:'Galleria',gl:'Post Instagram, progetti LEGO Ideas e strumenti nati dalla community. Tocca un elemento per aprirlo.',
+    nt:'Nota visibile solo a te: progetti, strumenti e articoli hanno ancora testi e anteprime di esempio.',
+    at:'Sviluppatore, creator, appassionato di LEGO.',al:'Lavoro come sviluppatore freelance e creo contenuti per le community LEGO e Vinted. Ogni progetto nasce da un bisogno reale: un set da monitorare, un carosello da impaginare, un\'idea da proporre a LEGO.',
+    ct:'Costruiamo qualcosa insieme',cp:'Collaborazioni, idee per un MOC o uno strumento su misura: scrivimi su Instagram.',cb:'Seguimi su Instagram',
+    lg:'LEGO® è un marchio del Gruppo LEGO, che non sponsorizza questo sito.',
+    f:['Tutto','Instagram','LEGO Ideas','Strumenti','Articoli'],tipi:{Post:'Post','LEGO Ideas':'LEGO Ideas',Strumento:'Strumento',Articolo:'Articolo'},
+    pil:[['Contenuti Instagram','Caroselli, stories e reel su novità, build e collezionismo.'],['Progetti LEGO Ideas','MOC e concept originali proposti alle challenge della community.'],['Strumenti per la community','Web app ed estensioni per collezionisti e venditori, gratuite e leggere.']],
+    empty:'Nessun contenuto in questa categoria, per ora.',open:'Apri il progetto ↗',of:'di',close:'Chiudi',filt:'Filtra contenuti',
+    fe:'Modifica',ft:'Titolo',fd:'Descrizione',fs:'Salva',fx:'Annulla',fr:'Ripristina originale',edh:'Stai modificando la versione italiana.',
+    saving:'Salvataggio…',saved:'Modifiche salvate.',err:'Non sono riuscita a salvare. Riprova.',noT:'Il titolo non può essere vuoto.'},
+  en:{n1:'Gallery',n2:'About',n3:'Contact',h1:'Building ideas, one brick at a time.',
+    hp:'I\'m iTavix: I create content about the LEGO world, design MOCs for LEGO Ideas and build tools for collectors and resellers.',
+    b1:'Explore the gallery',b2:'About me',gt:'Gallery',gl:'Instagram posts, LEGO Ideas projects and tools born from the community. Tap an item to open it.',
+    nt:'Only you can see this note: projects, tools and articles still have sample text and previews.',
+    at:'Developer, creator, LEGO fan.',al:'I work as a freelance developer and create content for the LEGO and Vinted communities. Every project starts from a real need: a set to track, a carousel to lay out, an idea to pitch to LEGO.',
+    ct:'Let\'s build something together',cp:'Collaborations, MOC ideas or a custom tool: message me on Instagram.',cb:'Follow me on Instagram',
+    lg:'LEGO® is a trademark of the LEGO Group, which does not sponsor this site.',
+    f:['All','Instagram','LEGO Ideas','Tools','Articles'],tipi:{Post:'Post','LEGO Ideas':'LEGO Ideas',Strumento:'Tool',Articolo:'Article'},
+    pil:[['Instagram content','Carousels, stories and reels on new releases, builds and collecting.'],['LEGO Ideas projects','Original MOCs and concepts submitted to community challenges.'],['Tools for the community','Free, lightweight web apps and extensions for collectors and sellers.']],
+    empty:'Nothing in this category yet.',open:'Open project ↗',of:'of',close:'Close',filt:'Filter content',
+    fe:'Edit',ft:'Title',fd:'Description',fs:'Save',fx:'Cancel',fr:'Restore original',edh:'You\'re editing the English version.',
+    saving:'Saving…',saved:'Changes saved.',err:'Couldn\'t save. Please try again.',noT:'The title can\'t be empty.'}
+};
+const FILTRI = [()=>true, c=>c.tipo==='Post', c=>c.tipo==='LEGO Ideas', c=>c.tipo==='Strumento', c=>c.tipo==='Articolo'];
+const PCOL = ['#e3000b','#ffcd03','#006cb7'];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let L = 'it';
+try { L = localStorage.getItem('itavix-lang') || ((navigator.language || 'it').startsWith('it') ? 'it' : 'en'); } catch (e) {}
+if (L !== 'it' && L !== 'en') L = 'it';
+
+const brick = (x,y,w,c) => {
+  let s = `<rect x="${x}" y="${y}" width="${w}" height="48" rx="5" fill="${c}"/><rect x="${x}" y="${y}" width="${w}" height="6" rx="3" fill="#fff" opacity=".28"/><rect x="${x}" y="${y+40}" width="${w}" height="8" rx="3" fill="#000" opacity=".14"/>`;
+  for (let i = 0; i < Math.round(w/40); i++) {
+    const sx = x + 8 + i*40;
+    s += `<rect x="${sx}" y="${y-9}" width="24" height="11" rx="2.5" fill="${c}"/><rect x="${sx}" y="${y-9}" width="24" height="3.5" rx="1.5" fill="#fff" opacity=".35"/>`;
+  }
+  return s;
+};
+const thumb = (c, big) => {
+  if (c.img) return `<img src="${esc(c.img)}" alt="" loading="lazy" width="1080" height="1350">`;
+  const [bg,a,b,d] = c.colori, W = 200, H = 250, cx = W/2, by = H/2 + 34;
+  const parts = [[cx-80,by,80,a],[cx,by,80,b],[cx-60,by-48,120,d],[cx-20,by-96,40,a]];
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid ${big?'meet':'slice'}" aria-hidden="true"><rect width="${W}" height="${H}" fill="${bg}"/><ellipse cx="${cx}" cy="${by+54}" rx="92" ry="7" fill="#000" opacity=".1"/>${parts.map(p=>brick(...p)).join('')}</svg>`;
+};
+
+let filtro = 0, visibili = [], idx = 0, mod = {}, db = null, puoi = false;
+const txt = c => { const m = mod[c.id] && mod[c.id][L]; return {t: (m && m.t) || c[L].t, d: (m && m.d) || c[L].d, tag: c[L].tag}; };
+
+const applyT = () => {
+  const t = T[L];
+  document.documentElement.lang = L;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
+  $('lbx').setAttribute('aria-label', t.close);
+  $('chips').setAttribute('aria-label', t.filt);
+  $('pillars').innerHTML = t.pil.map((p,i) => `<div class="pil"><svg viewBox="0 -12 88 60" aria-hidden="true">${brick(4,0,80,PCOL[i])}</svg><div><h3>${p[0]}</h3><p>${p[1]}</p></div></div>`).join('');
+  $('note').hidden = !puoi;
+};
+
+const render = () => {
+  const t = T[L];
+  visibili = CONTENUTI.filter(FILTRI[filtro]);
+  $('chips').innerHTML = t.f.map((f,i) => `<button class="chip" data-f="${i}" aria-pressed="${i===filtro}">${f}</button>`).join('');
+  $('grid').innerHTML = visibili.length ? visibili.map((c,i) => { const x = txt(c); return `<button class="card glass" data-i="${i}"><div class="thumb">${thumb(c)}<span class="badge glass">${esc(t.tipi[c.tipo])}</span></div><div class="meta"><h3>${esc(x.t)}</h3><p>${esc(x.tag.join(' · '))}</p></div></button>`; }).join('') : `<p class="empty">${t.empty}</p>`;
+};
+
+const lb = $('lb');
+let lastFocus = null;
+const chiudiEd = () => { $('ed').hidden = true; $('lbt').hidden = false; $('lbd').hidden = false; $('edm').textContent = ''; };
+const show = () => {
+  const c = visibili[idx], x = txt(c), t = T[L];
+  chiudiEd();
+  $('lbimg').innerHTML = thumb(c, true);
+  $('lbk').textContent = t.tipi[c.tipo];
+  $('lbt').textContent = x.t;
+  $('lbd').textContent = x.d;
+  $('lbtags').innerHTML = x.tag.map(g => `<span>${esc(g)}</span>`).join('');
+  $('lblink').innerHTML = c.link ? `<a class="btn p" href="${esc(c.link)}" rel="noopener">${t.open}</a>` : '';
+  $('lbc').textContent = `${idx+1} ${t.of} ${visibili.length}`;
+  $('lbe').hidden = !puoi;
+  $('lbm').textContent = '';
+};
+const open = i => { idx = i; lastFocus = document.activeElement; show(); lb.classList.add('on'); document.body.style.overflow = 'hidden'; $('lbx').focus(); };
+const close = () => { lb.classList.remove('on'); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
+const step = d => { idx = (idx + d + visibili.length) % visibili.length; show(); };
+
+document.querySelector('.seg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.l === L) return;
+  L = b.dataset.l;
+  try { localStorage.setItem('itavix-lang', L); } catch (err) {}
+  applyT(); render(); if (lb.classList.contains('on')) show();
+});
+$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { filtro = +b.dataset.f; render(); } });
+$('grid').addEventListener('click', e => { const b = e.target.closest('.card'); if (b) open(+b.dataset.i); });
+$('lbx').addEventListener('click', close);
+$('lbp').addEventListener('click', () => step(-1));
+$('lbn').addEventListener('click', () => step(1));
+lb.addEventListener('click', e => { if (e.target === lb) close(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('on')) return;
+  if (!$('ed').hidden) { if (e.key === 'Escape') chiudiEd(); return; }
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
+let tx = null;
+lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+lb.addEventListener('touchend', e => { if (tx === null || !$('ed').hidden) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 60) step(dx < 0 ? 1 : -1); tx = null; });
+
+/* ---- Modifica dei testi (solo proprietario), salvata nel database dell'artifact ---- */
+const toDoc = m => ({titolo:(m.it&&m.it.t)||'', testo:(m.it&&m.it.d)||'', titolo_en:(m.en&&m.en.t)||'', testo_en:(m.en&&m.en.d)||''});
+const fromDoc = v => ({it: v.titolo ? {t:String(v.titolo), d:String(v.testo||'')} : null, en: v.titolo_en ? {t:String(v.titolo_en), d:String(v.testo_en||'')} : null});
+$('lbe').addEventListener('click', () => {
+  const c = visibili[idx], x = txt(c);
+  $('edh').textContent = T[L].edh;
+  $('edt').value = x.t; $('edd').value = x.d; $('edr').hidden = !(mod[c.id] && mod[c.id][L]);
+  $('lbt').hidden = true; $('lbd').hidden = true; $('ed').hidden = false; $('edt').focus();
+});
+$('edx').addEventListener('click', chiudiEd);
+const salva = async nuovo => {
+  const c = visibili[idx], t = T[L];
+  const m = Object.assign({}, mod[c.id] || {});
+  if (nuovo) m[L] = nuovo; else m[L] = null;
+  $('edm').textContent = t.saving;
+  try {
+    const ref = db.doc('testi/' + c.id);
+    if (!m.it && !m.en) await ref.delete(); else await ref.set(toDoc(m));
+    mod[c.id] = m; render(); show(); $('lbm').textContent = t.saved;
+  } catch (e) { $('edm').textContent = t.err; }
+};
+$('ed').addEventListener('submit', e => {
+  e.preventDefault();
+  const tt = $('edt').value.trim(), dd = $('edd').value.trim();
+  if (!tt) { $('edm').textContent = T[L].noT; return; }
+  salva({t: tt, d: dd});
+});
+$('edr').addEventListener('click', () => salva(null));
+
+applyT();
+render();
+
+(async () => {
+  try {
+    db = await claude.use('db');
+    const user = await claude.use('user');
+    puoi = !!(db && ((user ? await user.canEdit() : false) ?? false));
+    $('note').hidden = !puoi;
+    if (lb.classList.contains('on')) $('lbe').hidden = !puoi;
+    if (!db) return;
+    db.collection('testi').onSnapshot(snap => {
+      const n = {};
+      snap.forEach(d => { const v = d.data(); if (v) n[d.id] = fromDoc(v); });
+      mod = n; render();
+      if (lb.classList.contains('on') && $('ed').hidden) show();
+    }, () => {});
+  } catch (e) {}
+})();
+}
+</script>
+</body>
+</html>
