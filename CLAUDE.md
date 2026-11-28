@@ -5,7 +5,7 @@ https://claude.ai/artifact/NDDxWbXxkmyKw31NFoVWuF
 
 ## Struttura
 - `index.html` — tutto il sito: HTML, CSS e JS in un unico file, niente build step
-- `logo.png` (hero) e `logo-sm.png` (barra in alto) — logo iTavix, sfondo trasparente
+- Home: immagine casuale tra i progetti `LEGO Ideas` (funzione `eroe`, toccandola si apre il progetto); `logo.png` resta nel riquadro Chi sono, `logo-sm.png` nella barra in alto — logo iTavix, sfondo trasparente
 - `post/*.jpg` — immagini dei post Instagram (1080×1350, JPEG q80)
 - Icone: logo iTavix dell'ebook (`logo-emblema.png`, copia di `ebook/copertina/logo_itavix.png`) impaginato in `icon-sorgente.html` su fondo scuro. `icon-512.png` = render Chrome headless 512×512, poi `sips -z` per `icon-192.png` e `apple-touch-icon.png` (180); le favicon 16/32 vengono da `icon-sorgente.html#mini` (solo i quattro quadrati). `manifest.webmanifest` per la schermata Home
 
@@ -35,7 +35,8 @@ Niente immagini segnaposto: ogni scheda usa l'immagine vera del progetto. Il sit
 
 ## Area riservata (modifica dal sito)
 Link "Area riservata" nel footer → si incolla un token GitHub fine-grained (solo repo iTavix/sito, Contents: read/write),
-salvato in `localStorage` (`itavix-sito-token`) solo su quel dispositivo. Con il token il foglio del post mostra Modifica/Elimina:
+salvato in `localStorage` (`itavix-sito-token`) solo su quel dispositivo. Con il token ogni sezione mostra "＋ Nuovo post" (immagini dal dispositivo → JPEG 1080 → un commit Git Data API con
+`galleria/<data-titolo>/NN.jpg` + scheda in cima a `dati/contenuti.json`, come l'app caroselli) e il foglio del post mostra Modifica/Elimina:
 ogni azione è un commit via API contents su `dati/contenuti.json` (con `sha`: se il file è cambiato altrove → errore, ricaricare).
 Eliminando un post si cancella anche la sua immagine, se non è usata altrove (PIL_IMG, riquadri della Home, altri post).
 I visitatori senza token non vedono nulla di tutto questo e non possono scrivere: lo impedisce GitHub.

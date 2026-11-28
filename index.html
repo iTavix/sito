@@ -59,7 +59,9 @@ h1{font-size:clamp(40px,6vw,64px);line-height:1.03;letter-spacing:-.04em;margin:
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font:600 17px var(--f);text-decoration:none;border:1px solid var(--rim);cursor:pointer;color:var(--ink);background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 0 var(--hl),0 4px 16px rgb(0 0 0/.08);transition:transform .2s}
 .btn:active{transform:scale(.96)}
 .btn.p{background:linear-gradient(180deg,#ff2d38,var(--red));color:#fff;border-color:rgb(255 255 255/.35)}
-.fig img{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 30px rgb(0 0 0/.14))}
+.fig{position:relative;display:block;width:max-content;max-width:100%;justify-self:center;text-decoration:none;color:inherit}
+.fig img{display:block;border-radius:28px;box-shadow:0 24px 50px rgb(0 0 0/.18);background:#fff;opacity:0;transform:scale(.96);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}.fig img.on{opacity:1;transform:none}
+.hcap{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px);font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.hcap:empty{display:none}
 .drop{animation:drop 1s cubic-bezier(.3,1.35,.5,1) .3s both}
 @keyframes drop{from{transform:translateY(-60px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.drop{animation:none}html{scroll-behavior:auto}.card,.btn{transition:none}}
@@ -120,6 +122,14 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:13px;display:
 .flink{background:none;border:0;color:var(--mute);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;min-height:44px}
 #lg .sheet{display:block;width:min(460px,100%);padding:26px 22px}#lg h3{margin:0 0 8px;font-size:26px;letter-spacing:-.03em}#lg p{color:var(--mute);margin:0 0 14px;font-size:15px}
 #lgf{display:grid;gap:10px}
+#np .sheet{display:block;width:min(680px,100%);padding:24px 22px;overflow:auto;max-height:calc(100vh - 32px)}#np h3{margin:0 0 12px;font-size:26px;letter-spacing:-.03em}
+#npf{display:grid;gap:8px}#npf label{font-size:14px;font-weight:600}
+#npf input:not([type=file]),#npf textarea,#npf select{font:16px/1.5 var(--f);color:var(--ink);background:var(--fill);border:0;border-radius:14px;padding:12px 14px;width:100%;resize:vertical}
+#np_files{font:15px var(--f);color:var(--ink)}
+.npth{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.npth:empty{display:none}.npth figure{position:relative;margin:0;flex:none}.npth img{height:110px;border-radius:12px;display:block}
+.npth .cb{position:absolute;top:4px;right:4px;min-width:30px;min-height:30px;width:30px;padding:0;font-size:13px;background:rgb(0 0 0/.55);color:#fff}
+.npth span{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:700;background:#fff;color:#1d1d1f;padding:3px 7px;border-radius:999px}
+.npb{flex:none}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:minmax(0,1fr)}nav a{padding:10px 7px;font-size:13.5px}}
 @media(max-width:700px){
   nav.top{display:none}
@@ -163,7 +173,7 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
 .rv{opacity:0;transform:translateY(44px) scale(.97);filter:blur(12px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0s),filter .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .rv.in{opacity:1;transform:none;filter:blur(0)}
 .cta.rv{transform:translateY(44px)}
-@media(prefers-reduced-motion:reduce){body::before{animation:none}.w,.hero p,.hero .btns{animation:none;opacity:1;transform:none;filter:none}.rv{opacity:1;transform:none;filter:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.fig img{transition:none}body::before{animation:none}.w,.hero p,.hero .btns{animation:none;opacity:1;transform:none;filter:none}.rv{opacity:1;transform:none;filter:none;transition:none}}
 </style>
 </head>
 <body>
@@ -184,7 +194,7 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
         <p data-t="hp"></p>
         <div class="btns"><a class="btn p" href="#galleria" data-t="b1"></a><a class="btn" href="#lego-ideas" data-t="b2"></a></div>
       </div>
-      <div class="fig"><img class="drop" src="logo.png" alt="iTavix — news, MOC" width="1200" height="678"></div>
+      <a class="fig" id="heroFig" href="#lego-ideas"><img id="heroImg" alt=""><span class="hcap glass" id="heroCap"></span></a>
     </div>
   </section>
   <section class="band home-tiles">
@@ -195,7 +205,7 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
   <section class="band page" data-page="galleria">
     <div class="wrap">
       <a class="back" href="#home" data-t="bk"></a>
-      <div class="phead"><div><h2 data-t="gt"></h2><p class="lead" data-t="gl"></p></div><a class="btn p" href="https://www.instagram.com/itavix_bricks/" rel="noopener" data-t="gb"></a></div>
+      <div class="phead"><div><h2 data-t="gt"></h2><p class="lead" data-t="gl"></p></div><a class="btn p" href="https://www.instagram.com/itavix_bricks/" rel="noopener" data-t="gb"></a><button type="button" class="cb sv npb" data-tipo="Post" hidden data-t="npN"></button></div>
       <div class="grid" data-tipo="Post"></div>
     </div>
   </section>
@@ -203,7 +213,7 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
   <section class="band page" data-page="lego-ideas">
     <div class="wrap">
       <a class="back" href="#home" data-t="bk"></a>
-      <div class="phead"><div><h2 data-t="it1"></h2><p class="lead" data-t="il"></p></div><a class="btn p" href="https://ideas.lego.com/profile/iTavix/entries?query=&amp;sort=top" rel="noopener" data-t="ib"></a></div>
+      <div class="phead"><div><h2 data-t="it1"></h2><p class="lead" data-t="il"></p></div><a class="btn p" href="https://ideas.lego.com/profile/iTavix/entries?query=&amp;sort=top" rel="noopener" data-t="ib"></a><button type="button" class="cb sv npb" data-tipo="LEGO Ideas" hidden data-t="npN"></button></div>
       <div class="grid" data-tipo="LEGO Ideas"></div>
     </div>
   </section>
@@ -211,7 +221,7 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
   <section class="band page" data-page="rebrickable">
     <div class="wrap">
       <a class="back" href="#home" data-t="bk"></a>
-      <div class="phead"><div><h2 data-t="rt"></h2><p class="lead" data-t="rl"></p></div><a class="btn p" href="https://rebrickable.com/users/iTavix/mocs/" rel="noopener" data-t="rb"></a></div>
+      <div class="phead"><div><h2 data-t="rt"></h2><p class="lead" data-t="rl"></p></div><a class="btn p" href="https://rebrickable.com/users/iTavix/mocs/" rel="noopener" data-t="rb"></a><button type="button" class="cb sv npb" data-tipo="MOC" hidden data-t="npN"></button></div>
       <div class="grid" data-tipo="MOC"></div>
     </div>
   </section>
@@ -219,7 +229,7 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
   <section class="band page" data-page="strumenti">
     <div class="wrap">
       <a class="back" href="#home" data-t="bk"></a>
-      <div class="phead"><div><h2 data-t="st"></h2><p class="lead" data-t="sl"></p></div></div>
+      <div class="phead"><div><h2 data-t="st"></h2><p class="lead" data-t="sl"></p></div><button type="button" class="cb sv npb" data-tipo="Strumento" hidden data-t="npN"></button></div>
       <div class="grid" data-tipo="Strumento"></div>
     </div>
   </section>
@@ -247,6 +257,23 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
 </main>
 
 <footer><span>© 2026 iTavix</span><span data-t="lg"></span><button type="button" class="flink" id="admBtn"></button></footer>
+
+<div class="lb" id="np" role="dialog" aria-modal="true" aria-labelledby="npt">
+  <div class="sheet glass">
+    <h3 id="npt" data-t="npN"></h3>
+    <form id="npf" autocomplete="off">
+      <label for="np_tipo" data-t="npS"></label><select id="np_tipo"></select>
+      <label for="np_files" data-t="npI"></label><input id="np_files" type="file" accept="image/*" multiple>
+      <div class="npth" id="npth"></div>
+      <div class="ed2"><div><label for="np_t_it">Titolo · IT</label><input id="np_t_it" maxlength="140"></div><div><label for="np_t_en">Title · EN</label><input id="np_t_en" maxlength="140"></div></div>
+      <div class="ed2"><div><label for="np_d_it">Testo · IT</label><textarea id="np_d_it" rows="5" maxlength="3000"></textarea></div><div><label for="np_d_en">Text · EN</label><textarea id="np_d_en" rows="5" maxlength="3000"></textarea></div></div>
+      <div class="ed2"><div><label for="np_g_it">Tag · IT</label><input id="np_g_it" placeholder="News, Icons"></div><div><label for="np_g_en">Tags · EN</label><input id="np_g_en" placeholder="News, Icons"></div></div>
+      <label for="np_link">Link</label><input id="np_link" type="url" inputmode="url" placeholder="https://">
+      <div class="edb"><button type="submit" class="cb sv" id="npok" data-t="npB"></button><button type="button" class="cb" id="npx" data-t="fx"></button></div>
+      <p class="msg" id="npm" role="status"></p>
+    </form>
+  </div>
+</div>
 
 <div class="lb" id="lg" role="dialog" aria-modal="true" aria-labelledby="lgt">
   <div class="sheet glass">
@@ -319,7 +346,9 @@ const T = {
     pil:[['Contenuti Instagram','Caroselli, stories e reel su novità, build e collezionismo.'],['Progetti LEGO Ideas','MOC e concept originali proposti alle challenge della community.'],['Strumenti per la community','Web app ed estensioni per collezionisti e venditori, gratuite e leggere.']],
     empty:'Nessun contenuto in questa categoria, per ora.',open:'Apri il progetto ↗',of:'di',close:'Chiudi',filt:'Filtra contenuti',
     adm:'Area riservata',admOn:'Modalità modifica',out:'Esci',lgP:'Accesso solo per il proprietario del sito. Incolla il token GitHub del repository: resta salvato solo su questo dispositivo.',lgL:'Token GitHub',lgB:'Accedi',lgW:'Verifica in corso…',lgE:'Token non valido o senza accesso al repository del sito.',
-    fe:'Modifica',fdel:'Elimina',fs:'Salva',fx:'Annulla',saving:'Salvataggio…',saved:'Salvato. Online per tutti entro 1–2 minuti.',deleted:'Post eliminato. Sparisce per tutti entro 1–2 minuti.',err:'Non sono riuscita a salvare. Riprova.',conf:'Il file è stato cambiato altrove: ricarica la pagina e riprova.',noT:'Il titolo (IT ed EN) non può essere vuoto.',badL:'Il link deve iniziare con https://',delQ:'Eliminare il post «%s»? Non si può annullare.'},
+    fe:'Modifica',fdel:'Elimina',fs:'Salva',fx:'Annulla',saving:'Salvataggio…',saved:'Salvato. Online per tutti entro 1–2 minuti.',deleted:'Post eliminato. Sparisce per tutti entro 1–2 minuti.',err:'Non sono riuscita a salvare. Riprova.',conf:'Il file è stato cambiato altrove: ricarica la pagina e riprova.',noT:'Il titolo (IT ed EN) non può essere vuoto.',badL:'Il link deve iniziare con https://',delQ:'Eliminare il post «%s»? Non si può annullare.',
+    npN:'＋ Nuovo post',npS:'Sezione',npI:'Immagini (la prima è la copertina; puoi aggiungerne altre)',npB:'Pubblica',npW:'Preparo le immagini…',npP:'Pubblico sul sito…',npOk:'Pubblicato! Online per tutti entro 1–2 minuti.',npE1:'Scegli almeno un\'immagine.',npRm:'Togli immagine',npCov:'Copertina',
+    npSez:{Post:'Galleria (post Instagram)','LEGO Ideas':'LEGO Ideas',MOC:'Rebrickable (MOC)',Strumento:'Strumenti'}},
   en:{n6:'Tools',tn4:'Ideas',tn5:'MOCs',st:'Tools',sl:'Free web apps I built for LEGO collectors and fans.',gb:'My Instagram ↗',n0:'Home',bk:'‹ Home',n1:'Gallery',n2:'About',n3:'Contact',
     tiles:[['galleria','Gallery','Instagram posts','post/harry-potter.jpg'],['lego-ideas','LEGO Ideas','My ideas and contest entries','img/ideas-batmobile.jpg'],['rebrickable','Rebrickable','My MOCs with instructions','img/moc-steam-train.jpg'],['strumenti','Tools','Web apps for collectors','img/tool-bdp-cart-links.jpg'],['chi-sono','About','Who is behind iTavix, and contact','logo.png',1]],n4:'LEGO Ideas',n5:'Rebrickable',
     it1:'My projects on LEGO Ideas',il:'Product ideas and entries for community challenges. Every vote brings a project closer to LEGO review.',ib:'My LEGO Ideas profile ↗',
@@ -333,7 +362,9 @@ const T = {
     pil:[['Instagram content','Carousels, stories and reels on new releases, builds and collecting.'],['LEGO Ideas projects','Original MOCs and concepts submitted to community challenges.'],['Tools for the community','Free, lightweight web apps and extensions for collectors and sellers.']],
     empty:'Nothing in this category yet.',open:'Open project ↗',of:'of',close:'Close',filt:'Filter content',
     adm:'Private area',admOn:'Edit mode',out:'Sign out',lgP:'Owner access only. Paste the GitHub token for the site repository: it stays on this device only.',lgL:'GitHub token',lgB:'Sign in',lgW:'Checking…',lgE:'Invalid token or no access to the site repository.',
-    fe:'Edit',fdel:'Delete',fs:'Save',fx:'Cancel',saving:'Saving…',saved:'Saved. Live for everyone within 1–2 minutes.',deleted:'Post deleted. It disappears for everyone within 1–2 minutes.',err:'Couldn\'t save. Please try again.',conf:'The file changed elsewhere: reload the page and try again.',noT:'The title (IT and EN) can\'t be empty.',badL:'The link must start with https://',delQ:'Delete the post “%s”? This can\'t be undone.'}
+    fe:'Edit',fdel:'Delete',fs:'Save',fx:'Cancel',saving:'Saving…',saved:'Saved. Live for everyone within 1–2 minutes.',deleted:'Post deleted. It disappears for everyone within 1–2 minutes.',err:'Couldn\'t save. Please try again.',conf:'The file changed elsewhere: reload the page and try again.',noT:'The title (IT and EN) can\'t be empty.',badL:'The link must start with https://',delQ:'Delete the post “%s”? This can\'t be undone.',
+    npN:'＋ New post',npS:'Section',npI:'Images (the first is the cover; you can add more)',npB:'Publish',npW:'Preparing images…',npP:'Publishing…',npOk:'Published! Live for everyone within 1–2 minutes.',npE1:'Choose at least one image.',npRm:'Remove image',npCov:'Cover',
+    npSez:{Post:'Gallery (Instagram posts)','LEGO Ideas':'LEGO Ideas',MOC:'Rebrickable (MOCs)',Strumento:'Tools'}}
 };
 const PIL_IMG = ['post/dune.jpg','img/ideas-batmobile.jpg','img/tool-brick-grid-f1.jpg'];
 
@@ -343,7 +374,7 @@ let L = 'it';
 try { L = localStorage.getItem('itavix-lang') || ((navigator.language || 'it').startsWith('it') ? 'it' : 'en'); } catch (e) {}
 if (L !== 'it' && L !== 'en') L = 'it';
 
-const thumb = c => `<img src="${esc(c.img)}" alt="" loading="lazy"${c.fit==='contain'?' class="contain"':''}>`;
+const thumb = c => `<img src="${esc(c.__anteprime ? (c.__anteprime[(c.imgs && c.imgs.length ? c.imgs : [c.img]).indexOf(c.img)] || c.img) : c.img)}" alt="" loading="lazy"${c.fit==='contain'?' class="contain"':''}>`;
 
 let visibili = [], idx = 0, tipoAperto = 'Post';
 const diTipo = tp => CONTENUTI.filter(c => c.tipo === tp);
@@ -428,7 +459,7 @@ try { tok = localStorage.getItem(TK); } catch (e) {}
 const gh = (path, opt = {}) => fetch(API + path, Object.assign({}, opt, {cache: 'no-store', headers: {'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + tok}}));
 const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
 const b64e = s => { const b = new TextEncoder().encode(s); let r = ''; for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(r); };
-const serializza = a => '[\n' + a.map(c => '  ' + JSON.stringify(c)).join(',\n') + '\n]\n';
+const serializza = a => '[\n' + a.map(c => '  ' + JSON.stringify(c, (k, v) => k === '__anteprime' ? undefined : v)).join(',\n') + '\n]\n';
 
 const carica = async () => {
   if (tok) {
@@ -465,6 +496,7 @@ const admin = () => !!(tok && sha);
 const aggiornaFooter = () => {
   const t = T[L];
   $('admBtn').textContent = admin() ? t.admOn + ' · ' + t.out : t.adm;
+  document.querySelectorAll('.npb').forEach(b => b.hidden = !admin());
 };
 const esci = () => { tok = null; sha = null; try { localStorage.removeItem(TK); } catch (e) {} };
 
@@ -530,6 +562,102 @@ $('lbdel').addEventListener('click', async () => {
   } catch (err) { $('lbm').textContent = err.message === 'conflitto' ? t.conf : t.err; }
 });
 
+/* ---- Nuovo post dal sito (Area riservata) ----
+   Immagini scelte dal dispositivo → JPEG 1080 px → un solo commit con immagini e scheda,
+   come fa l'app caroselli (galleria/<data-titolo>/NN.jpg + dati/contenuti.json).            */
+const PAG_DI = {Post: 'galleria', 'LEGO Ideas': 'lego-ideas', MOC: 'rebrickable', Strumento: 'strumenti'};
+const np = $('np');
+let npFiles = [], npUrls = [];
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40).replace(/-$/, '') || 'post';
+const blob64 = b => new Promise((ok, ko) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1]); fr.onerror = ko; fr.readAsDataURL(b); });
+const comeJpeg = async f => {
+  const bmp = await createImageBitmap(f);
+  const k = Math.min(1, 1080 / bmp.width), w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(bmp, 0, 0, w, h);
+  const b = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', .82));
+  return {b64: await blob64(b), w, h};
+};
+const ghJ = async (path, opt) => { const r = await gh(path, opt); if (!r.ok) { const e = new Error('GitHub ' + r.status); e.status = r.status; throw e; } return r.json(); };
+const npThumbs = () => {
+  npUrls.forEach(u => URL.revokeObjectURL(u)); npUrls = npFiles.map(f => URL.createObjectURL(f));
+  $('npth').innerHTML = npUrls.map((u, i) => `<figure><img src="${u}" alt=""><button type="button" class="cb" data-rm="${i}" aria-label="${T[L].npRm}">✕</button>${i === 0 ? `<span>${T[L].npCov}</span>` : ''}</figure>`).join('');
+};
+const apriNuovo = tipo => {
+  $('npf').reset(); npFiles = []; npThumbs(); $('npm').textContent = '';
+  $('np_tipo').innerHTML = Object.keys(PAG_DI).map(k => `<option value="${k}">${esc(T[L].npSez[k])}</option>`).join('');
+  $('np_tipo').value = tipo || 'Post'; $('npok').disabled = false;
+  np.classList.add('on'); $('np_files').focus();
+};
+document.querySelectorAll('.npb').forEach(b => b.addEventListener('click', () => apriNuovo(b.dataset.tipo)));
+$('npx').addEventListener('click', () => np.classList.remove('on'));
+np.addEventListener('click', e => { if (e.target === np) np.classList.remove('on'); });
+$('np_files').addEventListener('change', e => { npFiles = npFiles.concat([...e.target.files].filter(f => /^image\//.test(f.type))); e.target.value = ''; npThumbs(); });
+$('npth').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { npFiles.splice(+b.dataset.rm, 1); npThumbs(); } });
+$('npf').addEventListener('submit', async e => {
+  e.preventDefault();
+  const t = T[L], v = id => $(id).value.trim(), tags = id => v(id).split(',').map(s => s.trim()).filter(Boolean), m = $('npm');
+  const link = v('np_link'), tipo = $('np_tipo').value;
+  if (!npFiles.length) { m.textContent = t.npE1; return; }
+  if (!v('np_t_it') || !v('np_t_en')) { m.textContent = t.noT; return; }
+  if (link && !/^https:\/\/\S+$/.test(link)) { m.textContent = t.badL; return; }
+  $('npok').disabled = true;
+  try {
+    m.textContent = t.npW;
+    const files = [];
+    for (let i = 0; i < npFiles.length; i++) files.push(Object.assign(await comeJpeg(npFiles[i]), {nome: String(i + 1).padStart(2, '0') + '.jpg'}));
+    m.textContent = t.npP;
+    const post = {id: new Date().toISOString().slice(0, 10) + '-' + slug(v('np_t_it')), tipo,
+      it: {t: v('np_t_it'), d: v('np_d_it'), tag: tags('np_g_it')}, en: {t: v('np_t_en'), d: v('np_d_en'), tag: tags('np_g_en')}};
+    if (Math.abs(files[0].w / files[0].h - .8) > .05) post.fit = 'contain';
+    if (link) post.link = link;
+    let fatto = null;
+    for (let tentativo = 0; tentativo < 2 && !fatto; tentativo++) {
+      const ref = await ghJ('/git/ref/heads/main');
+      const base = await ghJ('/git/commits/' + ref.object.sha);
+      const f = await ghJ('/contents/' + FILE + '?ref=main');
+      const lista = JSON.parse(b64d(f.content));
+      let id = post.id, k = 2; while (lista.some(c => c.id === id)) id = post.id + '-' + k++;
+      const dir = 'galleria/' + id + '/';
+      const scheda = Object.assign({}, post, {id, img: dir + files[0].nome});
+      if (files.length > 1) scheda.imgs = files.map(x => dir + x.nome);
+      const tree = [];
+      for (const x of files) {
+        const b = await ghJ('/git/blobs', {method: 'POST', body: JSON.stringify({content: x.b64, encoding: 'base64'})});
+        tree.push({path: dir + x.nome, mode: '100644', type: 'blob', sha: b.sha});
+      }
+      tree.push({path: FILE, mode: '100644', type: 'blob', content: serializza([scheda, ...lista])});
+      const tr = await ghJ('/git/trees', {method: 'POST', body: JSON.stringify({base_tree: base.tree.sha, tree})});
+      const cm = await ghJ('/git/commits', {method: 'POST', body: JSON.stringify({message: 'Nuovo post dal sito: ' + scheda.it.t, tree: tr.sha, parents: [ref.object.sha]})});
+      const r = await gh('/git/refs/heads/main', {method: 'PATCH', body: JSON.stringify({sha: cm.sha, force: false})});
+      if (r.ok) fatto = scheda; else if (r.status !== 422) throw new Error('GitHub ' + r.status);
+    }
+    if (!fatto) throw new Error('conflitto');
+    /* le immagini nuove arrivano su Pages dopo 1–2 minuti: intanto il sito usa le copie locali */
+    fatto.__anteprime = npUrls.slice(); npUrls = [];
+    CONTENUTI = [fatto, ...CONTENUTI.filter(c => c.id !== fatto.id)];
+    try { const f = await ghJ('/contents/' + FILE + '?ref=main'); sha = f.sha; } catch (er) {}
+    np.classList.remove('on');
+    history.pushState(null, '', '#' + PAG_DI[tipo]); vai();
+    render(); open(tipo, fatto.id); $('lbm').textContent = t.npOk;
+  } catch (err) {
+    $('npok').disabled = false;
+    m.textContent = err.message === 'conflitto' ? t.conf : t.err + (err.message ? ' (' + err.message + ')' : '');
+  }
+});
+
+/* ---- Home: un progetto LEGO Ideas scelto a caso ---- */
+let eroeScelto = null;
+const eroe = () => {
+  const ideas = diTipo('LEGO Ideas'); if (!ideas.length) return;
+  const c = (eroeScelto && ideas.find(x => x.id === eroeScelto.id)) || ideas[Math.floor(Math.random() * ideas.length)];
+  const im = $('heroImg'), cambia = eroeScelto !== c; eroeScelto = c;
+  if (cambia) { im.classList.remove('on'); im.onload = () => { im.classList.add('on'); $('heroCap').textContent = 'LEGO Ideas · ' + txt(c).t; }; im.src = c.__anteprime ? c.__anteprime[0] : c.img; }
+  else if (im.complete) $('heroCap').textContent = 'LEGO Ideas · ' + txt(c).t;
+  im.alt = txt(c).t;
+};
+$('heroFig').addEventListener('click', e => { e.preventDefault(); if (eroeScelto) open('LEGO Ideas', eroeScelto.id); });
+
 /* ================= MOTION (stile Apple) =================
    - titolo dell'hero parola per parola, da sfocato a nitido
    - sezioni, schede e righe entrano a cascata quando arrivano sullo schermo
@@ -576,7 +704,7 @@ if (!FERMO) {
 
 const applyT0 = applyT, render0 = render;
 applyT = () => { applyT0(); parole(); anima(); };
-render = () => { render0(); anima(); };
+render = () => { render0(); anima(); eroe(); };
 
 /* ================= PAGINE =================
    Ogni sezione è una pagina (data-page) che si apre al clic; l'indirizzo usa #nome,
