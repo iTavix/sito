@@ -39,6 +39,7 @@ Link "Area riservata" nel footer → si incolla un token GitHub fine-grained (so
 salvato in `localStorage` (`itavix-sito-token`) solo su quel dispositivo. Con il token ogni sezione mostra "＋ Nuovo post" (immagini dal dispositivo → JPEG 1080 → un commit Git Data API con
 `galleria/<data-titolo>/NN.jpg` + scheda in cima a `dati/contenuti.json`, come l'app caroselli) e il foglio del post mostra Modifica/Elimina:
 ogni azione è un commit via API contents su `dati/contenuti.json` (con `sha`: se il file è cambiato altrove → errore, ricaricare).
+Nel modulo Modifica le miniature del carosello hanno ✕ (↺ per annullare): al salvataggio `imgs`/`img` si aggiornano e i file tolti si cancellano se non usati altrove; resta sempre almeno un'immagine.
 Eliminando un post si cancella anche la sua immagine, se non è usata altrove (PIL_IMG, riquadri della Home, altri post).
 I visitatori senza token non vedono nulla di tutto questo e non possono scrivere: lo impedisce GitHub.
 
