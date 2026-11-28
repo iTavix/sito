@@ -14,18 +14,25 @@ https://claude.ai/artifact/NDDxWbXxkmyKw31NFoVWuF
 - Vanilla JS, nessun framework, nessun build step; font di sistema Apple con fallback Inter (Google Fonts)
 - Stile iOS 27 / Liquid Glass: classe `.glass` (blur + saturate, bordo chiaro, highlight interno), raggi grandi, capsule
 - Chiaro/scuro automatico con `light-dark()`; rispetta `prefers-reduced-motion` e `prefers-reduced-transparency`
-- Bilingue IT/EN: testi della pagina nell'oggetto `T`, contenuti della galleria nell'array `CONTENUTI` (campi `it` e `en`)
+- Bilingue IT/EN: testi della pagina nell'oggetto `T`, post della galleria in `dati/contenuti.json` (campi `it` e `en`)
+- Solo contenuti LEGO (richiesta dell'utente: niente ebook o altro)
+- Motion stile Apple (blocco MOTION nello script): titolo parola per parola, entrate a cascata con IntersectionObserver
+  (classe `.rv` → `.in`, tolta dopo 2 s), logo hero che si allontana e riquadro contatti che si avvicina allo scroll.
+  Nel pannello di anteprima di Claude la pagina risulta `hidden` e le transizioni restano ferme: verificare con i valori calcolati
 - Su mobile (<700px) il menu diventa una tab bar in vetro in basso; i post si aprono come foglio dal basso
 - Modifiche mirate: non toccare ciò che non è stato chiesto
 
-## Aggiungere un contenuto
-Aggiungi un oggetto a `CONTENUTI` con `id` unico, `tipo` (Post | LEGO Ideas | Strumento | Articolo, mostrato come "Ebook"),
-`img` (obbligatoria: `post/` per i post IG, `img/` per il resto, JPEG q80), `fit:'contain'` per foto orizzontali o copertine,
-`link` facoltativo e i testi `it`/`en` (`t`, `d`, `tag`). Niente immagini segnaposto: ogni scheda usa l'immagine vera del progetto.
+## Post della galleria
+`dati/contenuti.json`, un post per riga: `id` unico, `tipo` (Post | LEGO Ideas | Strumento), `img` (obbligatoria:
+`post/` per i post IG, `img/` per il resto, JPEG q80), `fit:'contain'` per foto orizzontali, `link` facoltativo, testi `it`/`en` (`t`, `d`, `tag`).
+Niente immagini segnaposto: ogni scheda usa l'immagine vera del progetto. Il sito legge il file con `?v=` per saltare la cache di Pages.
 
-## Chi può modificare
-Il sito è statico (GitHub Pages): i visitatori non possono cambiare nulla. Si modifica solo scrivendo nel repository,
-cosa che può fare solo il proprietario dell'account GitHub. La vecchia modifica testi via `claude.use('db')` è stata tolta.
+## Area riservata (modifica dal sito)
+Link "Area riservata" nel footer → si incolla un token GitHub fine-grained (solo repo iTavix/sito, Contents: read/write),
+salvato in `localStorage` (`itavix-sito-token`) solo su quel dispositivo. Con il token il foglio del post mostra Modifica/Elimina:
+ogni azione è un commit via API contents su `dati/contenuti.json` (con `sha`: se il file è cambiato altrove → errore, ricaricare).
+Eliminando un post si cancella anche la sua immagine, se non è usata altrove (PIL_IMG, PROFILI, altri post).
+I visitatori senza token non vedono nulla di tutto questo e non possono scrivere: lo impedisce GitHub.
 
 ## Immagini dei progetti
 - Ideas: copertine dei caroselli IG (`lego_*_ig/POST_IG_con_scritte/01_cover.png`) o immagine principale della pagina Ideas
