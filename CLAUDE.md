@@ -41,6 +41,12 @@ Pagina `#link-utili`: post di `tipo` "Link" in `dati/contenuti.json` con `gruppo
 Nell'Area riservata: "＋ Nuovo link" e ✎ su ogni riga (finestra `#lk`: gruppo, titoli, descrizioni, link, etichetta; Salva/Elimina = un commit su `dati/contenuti.json`). I nuovi link vanno in fondo al loro gruppo.
 Le MOC al femminile ("Le mie MOC", richiesta dell'utente).
 
+Immagini dei link = miniature del Linktree dell'utente (linktr.ee/iTavixBricks, `img/link-<id>.jpg` 320×320); `img/link-utili.jpg` è una composizione inclinata delle stesse.
+
+## Commenti e apertura dei post
+- Foglio del post con sezione Commenti (`#cm`): Worker Cloudflare `itavix-commenti` (account Cloudflare dell'utente, sorgente `_worker/worker.js`, KV collegato come `KV`), URL in `CM_API`. Nome + testo, campo trappola `w`, 1 commento al minuto per IP. Con il token dell'Area riservata compare ✕: il Worker controlla col token che l'utente abbia scrittura su iTavix/sito. Deploy dall'editor del dashboard (pbcopy, ⌘A ⌘V, Deploy).
+- Su Mac/PC (mouse, schermo ≥900px) il clic su una scheda apre il post in una NUOVA scheda del browser (`?p=<id>#pagina` apre il foglio); su telefono resta il foglio dal basso.
+
 ## Area riservata (modifica dal sito)
 Link "Area riservata" nel footer → si incolla un token GitHub fine-grained (solo repo iTavix/sito, Contents: read/write),
 salvato in `localStorage` (`itavix-sito-token`) solo su quel dispositivo. Con il token ogni sezione mostra "＋ Nuovo post" (immagini dal dispositivo → JPEG 1080 → un commit Git Data API con

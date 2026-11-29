@@ -145,6 +145,19 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:13px;display:
 #lb .info>p#lbd{color:var(--ink);font-size:17.5px;line-height:1.6;white-space:pre-line;max-width:38em;opacity:.9}
 #lb .tags span{background:light-dark(#f2f2f7,#2c2c2e)}
 #lb .nav2{border-top:1px solid var(--fill);padding-top:14px}
+.cm{border-top:1px solid var(--line,rgb(128 128 128/.25));margin-top:10px;padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.cm h4{font-size:19px;letter-spacing:-.01em}.cm .cmn{color:var(--mute);font-weight:600}
+.cm ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cm li{background:var(--fill);border-radius:18px;padding:12px 14px;position:relative}
+.cm li b{font-size:14px}.cm li time{font-size:12.5px;color:var(--mute);margin-left:6px}
+.cm li p{margin:4px 0 0;font-size:15.5px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.cm li .cmx{position:absolute;top:8px;right:8px;width:28px;height:28px;font-size:13px}
+.cm .vuoto{color:var(--mute);font-size:15px}
+.cm form{display:flex;flex-direction:column;gap:8px}
+.cm input,.cm textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--fill);border:0;border-radius:14px;padding:11px 14px;resize:vertical;width:100%;box-sizing:border-box}
+.cm input:focus,.cm textarea:focus{outline:2px solid var(--tint);outline-offset:0}
+.cm .cmw{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cmb{display:flex;align-items:center;justify-content:flex-end;gap:12px}.cmb span{font-size:14px;color:var(--mute);margin-right:auto}
 @media(max-width:600px){#lb .sheet{grid-template-columns:minmax(0,1fr)}#lb .info{padding:22px 18px 14px}#lb .info>p#lbd{font-size:17px}}
 @media(max-width:600px){#lb .x{right:auto;left:18px}}
 .meta .dt{font-size:12.5px;color:var(--mute);margin:0 0 1px;font-weight:600}
@@ -392,6 +405,16 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
       <p id="lbd"></p>
       <div class="tags" id="lbtags"></div>
       <div id="lblink"></div>
+      <section class="cm" id="cm" aria-labelledby="cmh">
+        <h4 id="cmh"><span data-t="cmT"></span> <span class="cmn" id="cmn"></span></h4>
+        <ol id="cml"></ol>
+        <form id="cmf" autocomplete="on">
+          <input id="cm_n" name="name" maxlength="40" required autocomplete="nickname">
+          <textarea id="cm_t" rows="2" maxlength="1000" required></textarea>
+          <input id="cm_w" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="cmw">
+          <div class="cmb"><span id="cmm" role="status"></span><button class="btn p" id="cms" data-t="cmS"></button></div>
+        </form>
+      </section>
       <div class="adm" id="lbadm" hidden><button type="button" class="cb" id="lbe" data-t="fe"></button><button type="button" class="cb del" id="lbdel" data-t="fdel"></button></div>
       <form id="ed" hidden>
         <div class="ed2"><div><label for="e_t_it">Titolo · IT</label><input id="e_t_it" maxlength="140"></div><div><label for="e_t_en">Title · EN</label><input id="e_t_en" maxlength="140"></div></div>
@@ -556,6 +579,7 @@ const show = () => {
   $('lbc').textContent = `${idx+1} ${t.of} ${visibili.length}`;
   $('lbm').textContent = '';
   chiudiEd();
+  caricaCommenti(c.id);
 };
 const open = (tp, id) => { tipoAperto = tp; visibili = diTipo(tp); idx = Math.max(0, visibili.findIndex(c => c.id === id)); lastFocus = document.activeElement; show(); lb.classList.add('on'); document.body.style.overflow = 'hidden'; $('lbx').focus(); };
 const close = () => { lb.classList.remove('on'); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
@@ -567,7 +591,7 @@ document.querySelector('.seg').addEventListener('click', e => {
   try { localStorage.setItem('itavix-lang', L); } catch (err) {}
   applyT(); render(); aggiornaFooter(); if (lb.classList.contains('on')) show();
 });
-document.querySelectorAll('.grid[data-tipo]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('.card'); if (b) open(g.dataset.tipo, b.dataset.id); }));
+document.querySelectorAll('.grid[data-tipo]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('.card'); if (!b) return; if (desktop()) apriInScheda(g.closest('.page').dataset.page, b.dataset.id); else open(g.dataset.tipo, b.dataset.id); }));
 $('lbx').addEventListener('click', close);
 $('lbp').addEventListener('click', () => step(-1));
 $('lbn').addEventListener('click', () => step(1));
@@ -972,6 +996,67 @@ const applyT0 = applyT, render0 = render;
 applyT = () => { applyT0(); parole(); anima(); };
 render = () => { render0(); anima(); eroe(); };
 
+/* ================= COMMENTI =================
+   Salvati da un Worker Cloudflare (sorgente in _worker/worker.js, KV "itavix-commenti").
+   Chiunque scrive con un nome; con il token dell'Area riservata compare ✕ per eliminarli. */
+const CM_API = 'https://itavix-commenti.itavix.workers.dev';
+Object.assign(T.it, {cmT: 'Commenti', cmS: 'Invia', cmN: 'Il tuo nome', cmP: 'Scrivi un commento…', cmV: 'Ancora nessun commento: scrivi tu il primo!', cmE: 'Commento non inviato, riprova tra un minuto.', cmL: 'Commenti non disponibili al momento.', cmD: 'Eliminare questo commento?', cmOk: 'Grazie, commento pubblicato!'});
+Object.assign(T.en, {cmT: 'Comments', cmS: 'Send', cmN: 'Your name', cmP: 'Write a comment…', cmV: 'No comments yet: be the first!', cmE: 'Comment not sent, try again in a minute.', cmL: 'Comments are not available right now.', cmD: 'Delete this comment?', cmOk: 'Thanks, comment posted!'});
+let cmId = null;
+const cmData = d => new Date(d).toLocaleDateString(L === 'it' ? 'it-IT' : 'en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
+const cmMostra = l => {
+  const t = T[L];
+  $('cmn').textContent = l.length ? l.length : '';
+  $('cml').innerHTML = l.length ? l.map(c => `<li><b>${esc(c.n)}</b><time datetime="${esc(c.d)}">${esc(cmData(c.d))}</time>${admin() ? `<button type="button" class="cb cmx" data-k="${esc(c.k)}" aria-label="✕">✕</button>` : ''}<p>${esc(c.t)}</p></li>`).join('') : `<li class="vuoto">${esc(t.cmV)}</li>`;
+};
+const caricaCommenti = async id => {
+  cmId = id;
+  const t = T[L];
+  $('cm_n').placeholder = t.cmN; $('cm_t').placeholder = t.cmP; $('cmm').textContent = '';
+  $('cml').innerHTML = ''; $('cmn').textContent = '';
+  try { const n = localStorage.getItem('itavix-cm-nome'); if (n && !$('cm_n').value) $('cm_n').value = n; } catch (e) {}
+  try {
+    const r = await fetch(`${CM_API}/c?id=${encodeURIComponent(id)}`);
+    if (!r.ok) throw 0;
+    const l = await r.json();
+    if (cmId === id) cmMostra(l);
+  } catch (e) { if (cmId === id) $('cml').innerHTML = `<li class="vuoto">${esc(t.cmL)}</li>`; }
+};
+$('cmf').addEventListener('submit', async e => {
+  e.preventDefault();
+  const t = T[L], id = cmId, n = $('cm_n').value.trim(), tx = $('cm_t').value.trim();
+  if (!id || n.length < 2 || tx.length < 2) return;
+  $('cms').disabled = true; $('cmm').textContent = '…';
+  try {
+    const r = await fetch(`${CM_API}/c`, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({id, n, t: tx, w: $('cm_w').value})});
+    if (!r.ok) throw 0;
+    try { localStorage.setItem('itavix-cm-nome', n); } catch (e) {}
+    $('cm_t').value = '';
+    await caricaCommenti(id);
+    $('cmm').textContent = t.cmOk;
+  } catch (err) { $('cmm').textContent = t.cmE; }
+  $('cms').disabled = false;
+});
+$('cml').addEventListener('click', async e => {
+  const b = e.target.closest('.cmx'); if (!b || !admin() || !confirm(T[L].cmD)) return;
+  const id = cmId;
+  try {
+    const r = await fetch(`${CM_API}/c`, {method: 'DELETE', headers: {'content-type': 'application/json', authorization: 'Bearer ' + tok}, body: JSON.stringify({id, k: b.dataset.k})});
+    if (!r.ok) throw 0;
+    caricaCommenti(id);
+  } catch (err) { alert(T[L].cmE); }
+});
+
+/* Su Mac/PC (mouse e schermo largo) la scheda si apre in una nuova scheda del browser: ?p=<id> apre il foglio del post */
+const desktop = () => matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)').matches;
+const apriInScheda = (pg, id) => window.open(`${location.pathname}?p=${encodeURIComponent(id)}#${pg}`, '_blank', 'noopener');
+let pDaAprire = new URLSearchParams(location.search).get('p');
+const apriDaIndirizzo = () => {
+  if (!pDaAprire) return;
+  const c = CONTENUTI.find(x => x.id === pDaAprire && x.tipo !== 'Link');
+  if (c) { pDaAprire = null; open(c.tipo, c.id); }
+};
+
 /* ================= PAGINE =================
    Ogni sezione è una pagina (data-page) che si apre al clic; l'indirizzo usa #nome,
    così funzionano Indietro, i preferiti e i link diretti (es. itavix.github.io/sito/#rebrickable). */
@@ -996,7 +1081,8 @@ applyT();
 aggiornaFooter();
 render();
 vai();
-carica().then(() => { render(); aggiornaFooter(); });
+apriDaIndirizzo();
+carica().then(() => { render(); aggiornaFooter(); apriDaIndirizzo(); });
 
 }
 </script>
