@@ -25,6 +25,7 @@ https://claude.ai/artifact/NDDxWbXxkmyKw31NFoVWuF
   `.grid[data-tipo]` (Post | LEGO Ideas | MOC | Strumento) riempita da `render()` con i post di quel tipo.
   Il logo e ogni link interno riaprono la pagina anche se è già quella aperta. Link diretti tipo `itavix.github.io/sito/#rebrickable`
 - Su mobile (<700px) il menu diventa una tab bar in vetro in basso (Home, Galleria, Ideas, MOC, Strumenti, Chi sono); i post si aprono come foglio dal basso
+- Schede (`.card`) e riquadri della Home (`.tile`) in stile Apple Store (richiesta dell’utente): fondo pieno, immagine a filo in alto, fascia chiara sotto con occhiello (data · 2 tag), titolo grande in grassetto, sottotitolo grigio su una riga con i puntini (prima riga del testo). Pulsanti ovali `.btn` senza bordo. Immagine del riquadro Link utili = composizione inclinata dei progetti veri (`img/link-utili.jpg`, 1200×900)
 - Modifiche mirate: non toccare ciò che non è stato chiesto
 
 ## Post della galleria
@@ -36,7 +37,8 @@ le fa sfogliare; `img` resta la copertina), `link` facoltativo, `premio` facolta
 Niente immagini segnaposto: ogni scheda usa l'immagine vera del progetto. Il sito legge il file con `?v=` per saltare la cache di Pages.
 
 ## Link utili
-Pagina `#link-utili`: post di `tipo` "Link" in `dati/contenuti.json` con `gruppo` (vota | social | kit | pab | istruzioni | download), `link`, `badge` e `img` facoltativi; `renderLink()` li mostra come elenco a gruppi (etichette in `T.lgr`), ogni riga apre il link. Presi dall'app link-in-bio itavix.github.io/links (repo iTavix/links, `config.js`), esclusi quelli già nel sito. Non modificabili dall'Area riservata (per ora).
+Pagina `#link-utili`: post di `tipo` "Link" in `dati/contenuti.json` con `gruppo` (vota | social | kit | pab | istruzioni | download), `link`, `badge` e `img` facoltativi; `renderLink()` li mostra come elenco a gruppi (etichette in `T.lgr`), ogni riga apre il link. Presi dall'app link-in-bio itavix.github.io/links (repo iTavix/links, `config.js`), esclusi quelli già nel sito. Gruppi in colonne (CSS `columns`, niente vuoti tra le sezioni); niente più pulsante verso l'app dei link (richiesta dell'utente).
+Nell'Area riservata: "＋ Nuovo link" e ✎ su ogni riga (finestra `#lk`: gruppo, titoli, descrizioni, link, etichetta; Salva/Elimina = un commit su `dati/contenuti.json`). I nuovi link vanno in fondo al loro gruppo.
 Le MOC al femminile ("Le mie MOC", richiesta dell'utente).
 
 ## Area riservata (modifica dal sito)
@@ -46,6 +48,7 @@ salvato in `localStorage` (`itavix-sito-token`) solo su quel dispositivo. Con il
 ogni azione è un commit via API contents su `dati/contenuti.json` (con `sha`: se il file è cambiato altrove → errore, ricaricare).
 Nel modulo Modifica le miniature del carosello hanno ✕ (↺ per annullare): al salvataggio `imgs`/`img` si aggiornano e i file tolti si cancellano se non usati altrove; resta sempre almeno un'immagine.
 Eliminando un post si cancella anche la sua immagine, se non è usata altrove (PIL_IMG, riquadri della Home, altri post).
+Ordine delle schede: "↕ Ordina" in ogni sezione → si trascinano le schede (pointer events, anche col dito, scorrimento automatico ai bordi) → "Salva ordine" scrive `ord` (0,1,2…) su tutte le schede della sezione; "Per data" toglie `ord`. In `diTipo` le schede con `ord` restano dove messe, quelle senza (post nuovi o vecchi caricati dopo) entrano per data prima della prima scheda più vecchia.
 I visitatori senza token non vedono nulla di tutto questo e non possono scrivere: lo impedisce GitHub.
 
 ## Immagini dei progetti
