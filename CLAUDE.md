@@ -32,6 +32,7 @@ https://claude.ai/artifact/NDDxWbXxkmyKw31NFoVWuF
 `post/` per i post IG, `img/` per il resto, JPEG q80), `fit:'contain'` per foto orizzontali, `imgs` facoltativo (tutte le slide di un carosello: la scheda mostra 1/N e il foglio
 le fa sfogliare; `img` resta la copertina), `link` facoltativo, `premio` facoltativo (nastro viola in angolo, es. "Grand Prize": su scheda, foglio e Home),
 `video` facoltativo (`galleria/<id>/video-*.mp4|mov|webm`, caricato dal modulo Modifica: ultima slide del foglio, ▶ sulla scheda), testi `it`/`en` (`t`, `d`, `tag`).
+`data` facoltativo (AAAA-MM-GG; per i post dell'app vale la data a inizio `id`): ogni sezione è ordinata dal più recente, i post senza data restano in fondo nell'ordine del file. Si imposta in Modifica e in Nuovo post (così si caricano post vecchi senza stravolgere l'ordine).
 Niente immagini segnaposto: ogni scheda usa l'immagine vera del progetto. Il sito legge il file con `?v=` per saltare la cache di Pages.
 
 ## Area riservata (modifica dal sito)

@@ -110,6 +110,20 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:13px;display:
 .sheet .thumb{position:relative}
 .sheet .thumb video{display:block;width:100%;max-height:calc(100vh - 48px);background:#000}
 @media(max-width:600px){.sheet .thumb video{max-height:48vh}}
+/* foglio del post più leggibile: fondo pieno, testo in colore pieno, righe ariose, a capo rispettati */
+.lb#lb{background:rgb(0 0 0/.55);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+#lb .sheet{width:min(1080px,100%);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:light-dark(#fff,#1c1c1e);border:1px solid light-dark(rgb(0 0 0/.06),rgb(255 255 255/.08));box-shadow:0 30px 80px rgb(0 0 0/.35);backdrop-filter:none;-webkit-backdrop-filter:none}
+#lb .sheet .thumb{background:light-dark(#f2f2f7,#000);border-radius:26px}
+#lb .info{padding:30px 26px 18px;gap:14px}
+#lb .info .k{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;letter-spacing:.02em;text-transform:uppercase}
+#lb .info .k time{color:var(--mute);font-weight:600}
+#lb .info h3{font-size:clamp(26px,3.2vw,34px);line-height:1.12}
+#lb .info>p#lbd{color:var(--ink);font-size:17.5px;line-height:1.6;white-space:pre-line;max-width:38em;opacity:.9}
+#lb .tags span{background:light-dark(#f2f2f7,#2c2c2e)}
+#lb .nav2{border-top:1px solid var(--fill);padding-top:14px}
+@media(max-width:600px){#lb .sheet{grid-template-columns:minmax(0,1fr)}#lb .info{padding:22px 18px 14px}#lb .info>p#lbd{font-size:17px}}
+@media(max-width:600px){#lb .x{right:auto;left:18px}}
+.meta .dt{font-size:12.5px;color:var(--mute);margin:0 0 1px;font-weight:600}
 .premio{position:absolute;top:0;right:0;width:118px;height:118px;overflow:hidden;pointer-events:none;z-index:2}
 .premio span{position:absolute;top:24px;right:-40px;width:170px;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(180deg,#8a4fd8,#5b2a99);color:#fff;font:800 10.5px/1 var(--f);letter-spacing:.07em;text-transform:uppercase;padding:7px 0;box-shadow:0 2px 10px rgb(0 0 0/.3)}
 .premio svg{width:12px;height:12px;flex:none}
@@ -275,7 +289,7 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
       <div class="ed2"><div><label for="np_t_it">Titolo · IT</label><input id="np_t_it" maxlength="140"></div><div><label for="np_t_en">Title · EN</label><input id="np_t_en" maxlength="140"></div></div>
       <div class="ed2"><div><label for="np_d_it">Testo · IT</label><textarea id="np_d_it" rows="5" maxlength="3000"></textarea></div><div><label for="np_d_en">Text · EN</label><textarea id="np_d_en" rows="5" maxlength="3000"></textarea></div></div>
       <div class="ed2"><div><label for="np_g_it">Tag · IT</label><input id="np_g_it" placeholder="News, Icons"></div><div><label for="np_g_en">Tags · EN</label><input id="np_g_en" placeholder="News, Icons"></div></div>
-      <label for="np_link">Link</label><input id="np_link" type="url" inputmode="url" placeholder="https://">
+      <div class="ed2"><div><label for="np_data" data-t="fData"></label><input id="np_data" type="date"></div><div><label for="np_link">Link</label><input id="np_link" type="url" inputmode="url" placeholder="https://"></div></div>
       <div class="edb"><button type="submit" class="cb sv" id="npok" data-t="npB"></button><button type="button" class="cb" id="npx" data-t="fx"></button></div>
       <p class="msg" id="npm" role="status"></p>
     </form>
@@ -320,7 +334,7 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
         <div class="ed2"><div><label for="e_d_it">Testo · IT</label><textarea id="e_d_it" rows="6" maxlength="3000"></textarea></div><div><label for="e_d_en">Text · EN</label><textarea id="e_d_en" rows="6" maxlength="3000"></textarea></div></div>
         <div class="ed2"><div><label for="e_g_it">Tag · IT</label><input id="e_g_it" placeholder="News, Botanicals"></div><div><label for="e_g_en">Tags · EN</label><input id="e_g_en" placeholder="News, Botanicals"></div></div>
         <label for="e_link">Link</label><input id="e_link" type="url" inputmode="url" placeholder="https://">
-        <label for="e_premio" data-t="fPrem"></label><input id="e_premio" maxlength="40" placeholder="Grand Prize">
+        <div class="ed2"><div><label for="e_data" data-t="fData"></label><input id="e_data" type="date"></div><div><label for="e_premio" data-t="fPrem"></label><input id="e_premio" maxlength="40" placeholder="Grand Prize"></div></div>
         <div id="eimgw" hidden><label data-t="fImg"></label><div class="npth" id="eimgs"></div></div>
         <label for="evid" data-t="fVid"></label><input id="evid" type="file" accept="video/mp4,video/quicktime,video/webm,video/*">
         <div class="vstato" id="vstato" hidden><span data-t="fVidHas"></span><label><input type="checkbox" id="evrm"> <span data-t="fVidRm"></span></label></div>
@@ -359,7 +373,7 @@ const T = {
     adm:'Area riservata',admOn:'Modalità modifica',out:'Esci',lgP:'Accesso solo per il proprietario del sito. Incolla il token GitHub del repository: resta salvato solo su questo dispositivo.',lgL:'Token GitHub',lgB:'Accedi',lgW:'Verifica in corso…',lgE:'Token non valido o senza accesso al repository del sito.',
     fe:'Modifica',fdel:'Elimina',fs:'Salva',fx:'Annulla',saving:'Salvataggio…',saved:'Salvato. Online per tutti entro 1–2 minuti.',deleted:'Post eliminato. Sparisce per tutti entro 1–2 minuti.',err:'Non sono riuscita a salvare. Riprova.',conf:'Il file è stato cambiato altrove: ricarica la pagina e riprova.',noT:'Il titolo (IT ed EN) non può essere vuoto.',badL:'Il link deve iniziare con https://',delQ:'Eliminare il post «%s»? Non si può annullare.',
     npN:'＋ Nuovo post',npS:'Sezione',npI:'Immagini (la prima è la copertina; puoi aggiungerne altre)',npB:'Pubblica',npW:'Preparo le immagini…',npP:'Pubblico sul sito…',npOk:'Pubblicato! Online per tutti entro 1–2 minuti.',npE1:'Scegli almeno un\'immagine.',npRm:'Togli immagine',npCov:'Copertina',
-    fImg:'Immagini del carosello: tocca ✕ per toglierne una (↺ per rimetterla)',fImgMin:'Deve restare almeno un\'immagine.',fPrem:'Premio (facoltativo, es. Grand Prize)',fVid:'Video (dal telefono o dal computer)',fVidHas:'Questo post ha già un video.',fVidRm:'Togli il video',vidUp:'Carico il video (%s MB)…',vidBig:'Il video è troppo grande (massimo 95 MB): accorcialo o esportalo in qualità più bassa.',
+    fData:'Data del post (per i post vecchi metti quella originale)',badD:'La data non è valida.',fImg:'Immagini del carosello: tocca ✕ per toglierne una (↺ per rimetterla)',fImgMin:'Deve restare almeno un\'immagine.',fPrem:'Premio (facoltativo, es. Grand Prize)',fVid:'Video (dal telefono o dal computer)',fVidHas:'Questo post ha già un video.',fVidRm:'Togli il video',vidUp:'Carico il video (%s MB)…',vidBig:'Il video è troppo grande (massimo 95 MB): accorcialo o esportalo in qualità più bassa.',
     npSez:{Post:'Galleria (post Instagram)','LEGO Ideas':'LEGO Ideas',MOC:'Rebrickable (MOC)',Strumento:'Strumenti'}},
   en:{n6:'Tools',tn4:'Ideas',tn5:'MOCs',st:'Tools',sl:'Free web apps I built for LEGO collectors and fans.',gb:'My Instagram ↗',n0:'Home',bk:'‹ Home',n1:'Gallery',n2:'About',n3:'Contact',
     tiles:[['galleria','Gallery','Instagram posts','post/harry-potter.jpg'],['lego-ideas','LEGO Ideas','My ideas and contest entries','img/ideas-batmobile.jpg'],['rebrickable','Rebrickable','My MOCs with instructions','img/moc-steam-train.jpg'],['strumenti','Tools','Web apps for collectors','img/tool-bdp-cart-links.jpg'],['chi-sono','About','Who is behind iTavix, and contact','logo.png',1]],n4:'LEGO Ideas',n5:'Rebrickable',
@@ -376,7 +390,7 @@ const T = {
     adm:'Private area',admOn:'Edit mode',out:'Sign out',lgP:'Owner access only. Paste the GitHub token for the site repository: it stays on this device only.',lgL:'GitHub token',lgB:'Sign in',lgW:'Checking…',lgE:'Invalid token or no access to the site repository.',
     fe:'Edit',fdel:'Delete',fs:'Save',fx:'Cancel',saving:'Saving…',saved:'Saved. Live for everyone within 1–2 minutes.',deleted:'Post deleted. It disappears for everyone within 1–2 minutes.',err:'Couldn\'t save. Please try again.',conf:'The file changed elsewhere: reload the page and try again.',noT:'The title (IT and EN) can\'t be empty.',badL:'The link must start with https://',delQ:'Delete the post “%s”? This can\'t be undone.',
     npN:'＋ New post',npS:'Section',npI:'Images (the first is the cover; you can add more)',npB:'Publish',npW:'Preparing images…',npP:'Publishing…',npOk:'Published! Live for everyone within 1–2 minutes.',npE1:'Choose at least one image.',npRm:'Remove image',npCov:'Cover',
-    fImg:'Carousel images: tap ✕ to remove one (↺ to put it back)',fImgMin:'At least one image must remain.',fPrem:'Award (optional, e.g. Grand Prize)',fVid:'Video (from your phone or computer)',fVidHas:'This post already has a video.',fVidRm:'Remove the video',vidUp:'Uploading the video (%s MB)…',vidBig:'The video is too large (95 MB max): trim it or export it at a lower quality.',
+    fData:'Post date (for older posts use the original one)',badD:'The date is not valid.',fImg:'Carousel images: tap ✕ to remove one (↺ to put it back)',fImgMin:'At least one image must remain.',fPrem:'Award (optional, e.g. Grand Prize)',fVid:'Video (from your phone or computer)',fVidHas:'This post already has a video.',fVidRm:'Remove the video',vidUp:'Uploading the video (%s MB)…',vidBig:'The video is too large (95 MB max): trim it or export it at a lower quality.',
     npSez:{Post:'Gallery (Instagram posts)','LEGO Ideas':'LEGO Ideas',MOC:'Rebrickable (MOCs)',Strumento:'Tools'}}
 };
 const PIL_IMG = ['post/dune.jpg','img/ideas-batmobile.jpg','img/tool-brick-grid-f1.jpg'];
@@ -400,7 +414,12 @@ window.ripiega = im => {
 const thumb = c => `<img onerror="ripiega(this)" src="${esc(c.__anteprime ? (c.__anteprime[(c.imgs && c.imgs.length ? c.imgs : [c.img]).indexOf(c.img)] || c.img) : c.img)}" alt="" loading="lazy"${c.fit==='contain'?' class="contain"':''}>`;
 
 let visibili = [], idx = 0, tipoAperto = 'Post';
-const diTipo = tp => CONTENUTI.filter(c => c.tipo === tp);
+/* date: campo `data` (AAAA-MM-GG) o, per i post dell'app, la data all'inizio dell'id.
+   Ogni sezione va dal più recente al più vecchio; i post senza data restano in fondo nell'ordine del file. */
+const dataDi = c => c.data || (String(c.id).match(/^\d{4}-\d{2}-\d{2}/) || [''])[0];
+const fmtData = (d, lungo) => { if (!d) return ''; const [y, m, g] = d.split('-').map(Number); return new Date(y, m - 1, g).toLocaleDateString(L === 'it' ? 'it-IT' : 'en-GB', {day: 'numeric', month: lungo ? 'long' : 'short', year: 'numeric'}); };
+const diTipo = tp => CONTENUTI.map((c, i) => [c, i, dataDi(c)]).filter(([c]) => c.tipo === tp)
+  .sort((a, b) => a[2] && b[2] && a[2] !== b[2] ? (a[2] < b[2] ? 1 : -1) : !!a[2] !== !!b[2] ? (a[2] ? -1 : 1) : a[1] - b[1]).map(x => x[0]);
 const txt = c => c[L];
 
 let applyT = () => {
@@ -417,7 +436,7 @@ let render = () => {
   const t = T[L];
   document.querySelectorAll('.grid[data-tipo]').forEach(g => {
     const lista = diTipo(g.dataset.tipo);
-    g.innerHTML = lista.length ? lista.map(c => { const x = txt(c); return `<button class="card glass" data-id="${esc(c.id)}"><div class="thumb">${thumb(c)}${nastro(c)}${slides(c).length > 1 ? `<span class="multi">${c.video ? '▶ ' : ''}1/${slides(c).length}</span>` : ''}</div><div class="meta"><h3>${esc(x.t)}</h3><p>${esc(x.tag.join(' · '))}</p></div></button>`; }).join('') : `<p class="empty">${t.empty}</p>`;
+    g.innerHTML = lista.length ? lista.map(c => { const x = txt(c); return `<button class="card glass" data-id="${esc(c.id)}"><div class="thumb">${thumb(c)}${nastro(c)}${slides(c).length > 1 ? `<span class="multi">${c.video ? '▶ ' : ''}1/${slides(c).length}</span>` : ''}</div><div class="meta">${dataDi(c) ? `<p class="dt">${esc(fmtData(dataDi(c)))}</p>` : ''}<h3>${esc(x.t)}</h3><p>${esc(x.tag.join(' · '))}</p></div></button>`; }).join('') : `<p class="empty">${t.empty}</p>`;
   });
   visibili = diTipo(tipoAperto);
 };
@@ -436,7 +455,7 @@ $('lbimg').addEventListener('click', e => { const b = e.target.closest('.sl'); i
 const show = () => {
   const c = visibili[idx], x = txt(c), t = T[L];
   mostraSlide(0);
-  $('lbk').textContent = t.tipi[c.tipo];
+  $('lbk').innerHTML = esc(t.tipi[c.tipo]) + (dataDi(c) ? ` <time datetime="${esc(dataDi(c))}">· ${esc(fmtData(dataDi(c), 1))}</time>` : '');
   $('lbt').textContent = x.t;
   $('lbd').textContent = x.d;
   $('lbtags').innerHTML = x.tag.map(g => `<span>${esc(g)}</span>`).join('');
@@ -567,7 +586,7 @@ $('lbe').addEventListener('click', () => {
   $('e_t_it').value = c.it.t; $('e_d_it').value = c.it.d; $('e_g_it').value = c.it.tag.join(', ');
   $('e_t_en').value = c.en.t; $('e_d_en').value = c.en.d; $('e_g_en').value = c.en.tag.join(', ');
   $('e_link').value = c.link || ''; $('edm').textContent = '';
-  $('e_premio').value = c.premio || ''; $('evid').value = ''; $('evrm').checked = false; $('vstato').hidden = !c.video;
+  $('e_premio').value = c.premio || ''; $('e_data').value = dataDi(c); $('evid').value = ''; $('evrm').checked = false; $('vstato').hidden = !c.video;
   edImgs = c.imgs && c.imgs.length ? c.imgs.slice() : [c.img]; edVia = new Set(); $('eimgw').hidden = edImgs.length < 2; edThumbs();
   ['lbt','lbd','lbtags','lblink','lbadm'].forEach(id => $(id).hidden = true);
   $('ed').hidden = false; $('e_t_it').focus();
@@ -583,6 +602,8 @@ $('ed').addEventListener('submit', async e => {
   const nuovo = Object.assign({}, c, {it: {t: v('e_t_it'), d: v('e_d_it'), tag: tags('e_g_it')}, en: {t: v('e_t_en'), d: v('e_d_en'), tag: tags('e_g_en')}});
   if (link) nuovo.link = link; else delete nuovo.link;
   const premio = v('e_premio'); if (premio) nuovo.premio = premio; else delete nuovo.premio;
+  const dt = v('e_data'); if (dt && !/^\d{4}-\d{2}-\d{2}$/.test(dt)) { $('edm').textContent = t.badD; return; }
+  if (dt) nuovo.data = dt; else delete nuovo.data;
   const vf = $('evid').files[0], vecchioVideo = c.video;
   if (vf && vf.size > 95 * 1024 * 1024) { $('edm').textContent = t.vidBig; return; }
   if ($('evrm').checked && !vf) delete nuovo.video;
@@ -659,6 +680,7 @@ const apriNuovo = tipo => {
   $('npf').reset(); npFiles = []; npThumbs(); $('npm').textContent = '';
   $('np_tipo').innerHTML = Object.keys(PAG_DI).map(k => `<option value="${k}">${esc(T[L].npSez[k])}</option>`).join('');
   $('np_tipo').value = tipo || 'Post'; $('npok').disabled = false;
+  $('np_data').value = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   np.classList.add('on'); $('np_files').focus();
 };
 document.querySelectorAll('.npb').forEach(b => b.addEventListener('click', () => apriNuovo(b.dataset.tipo)));
@@ -679,7 +701,9 @@ $('npf').addEventListener('submit', async e => {
     const files = [];
     for (let i = 0; i < npFiles.length; i++) files.push(Object.assign(await comeJpeg(npFiles[i]), {nome: String(i + 1).padStart(2, '0') + '.jpg'}));
     m.textContent = t.npP;
-    const post = {id: new Date().toISOString().slice(0, 10) + '-' + slug(v('np_t_it')), tipo,
+    const oggi = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    const quando = /^\d{4}-\d{2}-\d{2}$/.test(v('np_data')) ? v('np_data') : oggi;
+    const post = {id: quando + '-' + slug(v('np_t_it')), tipo, data: quando,
       it: {t: v('np_t_it'), d: v('np_d_it'), tag: tags('np_g_it')}, en: {t: v('np_t_en'), d: v('np_d_en'), tag: tags('np_g_en')}};
     if (Math.abs(files[0].w / files[0].h - .8) > .05) post.fit = 'contain';
     if (link) post.link = link;
