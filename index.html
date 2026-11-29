@@ -75,6 +75,8 @@ h2{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.035em;marg
 .thumb{aspect-ratio:4/5;position:relative;overflow:hidden;border-radius:23px}
 .thumb img{width:100%;height:100%;display:block;object-fit:cover}
 .thumb img.contain{object-fit:contain;background:#fff}
+.card .thumb img.contain{object-fit:cover;background:none}
+.grid[data-tipo="MOC"] .thumb{aspect-ratio:5/4}
 .badge{position:absolute;top:10px;left:10px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;color:var(--ink)}
 .meta{padding:14px 10px 10px}
 .meta h3{margin:0 0 3px;font-size:18px;line-height:1.25;letter-spacing:-.02em}

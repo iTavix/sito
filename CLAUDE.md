@@ -25,7 +25,7 @@ https://claude.ai/artifact/NDDxWbXxkmyKw31NFoVWuF
   `.grid[data-tipo]` (Post | LEGO Ideas | MOC | Strumento) riempita da `render()` con i post di quel tipo.
   Il logo e ogni link interno riaprono la pagina anche se è già quella aperta. Link diretti tipo `itavix.github.io/sito/#rebrickable`
 - Su mobile (<700px) il menu diventa una tab bar in vetro in basso (Home, Galleria, Ideas, MOC, Strumenti, Chi sono); i post si aprono come foglio dal basso
-- Schede (`.card`) e riquadri della Home (`.tile`) in stile Apple Store (richiesta dell’utente): fondo pieno, immagine a filo in alto, fascia chiara sotto con occhiello (data · 2 tag), titolo grande in grassetto, sottotitolo grigio su una riga con i puntini (prima riga del testo). Pulsanti ovali `.btn` senza bordo. Immagine del riquadro Link utili = composizione inclinata dei progetti veri (`img/link-utili.jpg`, 1200×900)
+- Schede (`.card`) e riquadri della Home (`.tile`) in stile Apple Store (richiesta dell’utente): fondo pieno, immagine a filo in alto, fascia chiara sotto con occhiello (data · 2 tag), titolo grande in grassetto, sottotitolo grigio su una riga con i puntini (prima riga del testo). Pulsanti ovali `.btn` senza bordo. Immagini UNIFORMI (richiesta dell'utente): ogni sezione ha un solo formato di riquadro (4:5, MOC 5:4) e l'immagine lo riempie SEMPRE tutto, anche con `fit:'contain'` (che vale solo nel foglio del post): niente fondi bianchi né sfocati. Le immagini Rebrickable vanno ritagliate dai bordi bianchi (`sips -c`) prima di caricarle. Immagine del riquadro Link utili = composizione inclinata dei progetti veri (`img/link-utili.jpg`, 1200×900)
 - Modifiche mirate: non toccare ciò che non è stato chiesto
 
 ## Post della galleria
