@@ -35,6 +35,10 @@ le fa sfogliare; `img` resta la copertina), `link` facoltativo, `premio` facolta
 `data` facoltativo (AAAA-MM-GG; per i post dell'app vale la data a inizio `id`): ogni sezione è ordinata dal più recente, i post senza data restano in fondo nell'ordine del file. Si imposta in Modifica e in Nuovo post (così si caricano post vecchi senza stravolgere l'ordine).
 Niente immagini segnaposto: ogni scheda usa l'immagine vera del progetto. Il sito legge il file con `?v=` per saltare la cache di Pages.
 
+## Link utili
+Pagina `#link-utili`: post di `tipo` "Link" in `dati/contenuti.json` con `gruppo` (vota | social | kit | pab | istruzioni | download), `link`, `badge` e `img` facoltativi; `renderLink()` li mostra come elenco a gruppi (etichette in `T.lgr`), ogni riga apre il link. Presi dall'app link-in-bio itavix.github.io/links (repo iTavix/links, `config.js`), esclusi quelli già nel sito. Non modificabili dall'Area riservata (per ora).
+Le MOC al femminile ("Le mie MOC", richiesta dell'utente).
+
 ## Area riservata (modifica dal sito)
 Link "Area riservata" nel footer → si incolla un token GitHub fine-grained (solo repo iTavix/sito, Contents: read/write),
 salvato in `localStorage` (`itavix-sito-token`) solo su quel dispositivo. Con il token ogni sezione mostra "＋ Nuovo post" (immagini dal dispositivo → JPEG 1080 → un commit Git Data API con

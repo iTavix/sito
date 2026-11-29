@@ -110,6 +110,16 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:13px;display:
 .sheet .thumb{position:relative}
 .sheet .thumb video{display:block;width:100%;max-height:calc(100vh - 48px);background:#000}
 @media(max-width:600px){.sheet .thumb video{max-height:48vh}}
+/* Link utili: elenco a gruppi, ogni riga apre il link */
+.lgrps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}@media(max-width:800px){.lgrps{grid-template-columns:minmax(0,1fr)}}
+.lgrp h3{margin:0 0 10px 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.llist{border-radius:26px;overflow:hidden;padding:4px 0}
+.lrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 18px;text-decoration:none;color:inherit;min-height:44px;transition:background .2s}
+.lrow+.lrow{border-top:1px solid var(--fill)}.lrow:hover{background:var(--fill)}
+.lrow .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--fill);color:var(--tint);overflow:hidden}.lrow .ic svg{width:22px;height:22px}.lrow .ic img{width:100%;height:100%;object-fit:cover;display:block}
+.lrow b{display:block;font-size:16px;line-height:1.3;letter-spacing:-.01em}.lrow small{display:block;color:var(--mute);font-size:13.5px;line-height:1.35}
+.lrow .fin{display:flex;gap:8px;align-items:center;color:var(--mute)}.lrow .bd{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--tint);padding:4px 9px;border-radius:999px}
+@media(max-width:700px){.tabs{width:calc(100vw - 16px);max-width:460px;justify-content:space-between}.tabs a{flex:1 1 0;min-width:0;padding:7px 0 6px;font-size:10.5px;letter-spacing:-.01em}.tabs svg{width:22px;height:20px}}
 /* foglio del post più leggibile: fondo pieno, testo in colore pieno, righe ariose, a capo rispettati */
 .lb#lb{background:rgb(0 0 0/.55);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
 #lb .sheet{width:min(1080px,100%);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:light-dark(#fff,#1c1c1e);border:1px solid light-dark(rgb(0 0 0/.06),rgb(255 255 255/.08));box-shadow:0 30px 80px rgb(0 0 0/.35);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -173,7 +183,7 @@ nav a[aria-current=page]{background:var(--fill)}
 .tabs a[aria-current=page]{color:var(--tint)}
 .home-tiles{padding-top:0}
 .hero{min-height:0}.hero .fig img{max-height:42vh;max-width:100%;width:auto;height:auto;margin:0 auto}@media(max-width:600px){.hero .fig{order:-1}.hero .fig img{max-height:26vh}}h1{font-size:clamp(36px,5vw,56px)}
-.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .tile{position:relative;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;text-decoration:none;color:inherit;padding:8px;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
 .tile:hover{transform:translateY(-4px) scale(1.015)}.tile:active{transform:scale(.97)}
 .tile .ph{aspect-ratio:4/3;border-radius:23px;overflow:hidden;background:#fff}.tile .ph img.contain{object-fit:contain;padding:10px}.tile .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.tile:hover .ph img{transform:scale(1.06)}
@@ -181,7 +191,7 @@ nav a[aria-current=page]{background:var(--fill)}
 .tile h3{margin:0 0 2px;font-size:20px;letter-spacing:-.02em}.tile p{margin:0;color:var(--mute);font-size:14px}
 .tile .ar{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--fill);font-size:16px}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--tint);text-decoration:none;font-weight:600;font-size:15px;min-height:44px;margin-bottom:6px}
-@media(max-width:1100px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .tile:last-child{grid-column:1/-1}.tiles .tile:last-child .ph{aspect-ratio:16/6}}
+@media(max-width:1100px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.tile{border-radius:24px;padding:6px}.tile .ph{border-radius:18px}.tile h3{font-size:16px}.tile p{display:none}.tile .ar{display:none}}
 @media(prefers-reduced-motion:reduce){.page.on{animation:none}}
 /* motion stile Apple */
@@ -201,7 +211,7 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
 <header>
   <div class="bar glass">
     <a class="logo" href="#home" aria-label="iTavix"><img src="logo-sm.png" alt="iTavix" width="85" height="48"></a>
-    <nav class="top" aria-label="Sezioni"><a href="#home" data-t="n0"></a><a href="#galleria" data-t="n1"></a><a href="#lego-ideas" data-t="n4"></a><a href="#rebrickable" data-t="n5"></a><a href="#strumenti" data-t="n6"></a><a href="#chi-sono" data-t="n2"></a></nav>
+    <nav class="top" aria-label="Sezioni"><a href="#home" data-t="n0"></a><a href="#galleria" data-t="n1"></a><a href="#lego-ideas" data-t="n4"></a><a href="#rebrickable" data-t="n5"></a><a href="#strumenti" data-t="n6"></a><a href="#link-utili" data-t="n7"></a><a href="#chi-sono" data-t="n2"></a></nav>
     <div class="seg" role="group" aria-label="Lingua / Language"><button data-l="it" aria-pressed="true">IT</button><button data-l="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
@@ -254,6 +264,14 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
       <div class="grid" data-tipo="Strumento"></div>
     </div>
   </section>
+
+<section class="band page" data-page="link-utili">
+  <div class="wrap">
+    <a class="back" href="#home" data-t="bk"></a>
+    <div class="phead"><div><h2 data-t="lt"></h2><p class="lead" data-t="ll"></p></div><a class="btn p" href="https://itavix.github.io/links/" rel="noopener" data-t="lb2"></a></div>
+    <div class="lgrps" id="lgrps"></div>
+  </div>
+</section>
 
   <div class="page" data-page="chi-sono">
   <section class="band">
@@ -315,6 +333,7 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
   <a href="#lego-ideas"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M12 1a7 7 0 0 0-4 12.7V16h8v-2.3A7 7 0 0 0 12 1z"/><rect x="8.5" y="17.5" width="7" height="3.5" rx="1.5"/></svg><span data-t="tn4"></span></a>
   <a href="#rebrickable"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><rect x="5" y="2" width="5" height="4" rx="1"/><rect x="14" y="2" width="5" height="4" rx="1"/><rect x="2" y="6" width="20" height="14" rx="3"/></svg><span data-t="tn5"></span></a>
   <a href="#strumenti"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M21.5 6a5.5 5.5 0 0 1-7.4 5.2l-8 8a2.1 2.1 0 0 1-3-3l8-8A5.5 5.5 0 0 1 17.3.6l-3.2 3.2.6 2.9 2.9.6 3.2-3.2c.5.6.7 1.2.7 1.9z"/></svg><span data-t="n6"></span></a>
+  <a href="#link-utili"><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 9a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span data-t="tn7"></span></a>
   <a href="#chi-sono"><svg viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><circle cx="12" cy="6" r="5"/><path d="M2 21c0-5 4.5-8 10-8s10 3 10 8z"/></svg><span data-t="n2"></span></a>
 </nav>
 
@@ -358,14 +377,16 @@ let CONTENUTI = [];
 
 /* ================= TESTI DELLA PAGINA ================= */
 const T = {
-  it:{n6:'Strumenti',tn4:'Ideas',tn5:'MOC',st:'Strumenti',sl:'Web app gratuite che ho creato per collezionisti e fan LEGO.',gb:'Il mio Instagram ↗',n0:'Home',bk:'‹ Home',n1:'Galleria',n2:'Chi sono',n3:'Contatti',
-    tiles:[['galleria','Galleria','I post Instagram','post/harry-potter.jpg'],['lego-ideas','LEGO Ideas','Le mie proposte e i contest','img/ideas-batmobile.jpg'],['rebrickable','Rebrickable','I miei MOC con istruzioni','img/moc-steam-train.jpg'],['strumenti','Strumenti','Web app per collezionisti','img/tool-bdp-cart-links.jpg'],['chi-sono','Chi sono','Chi c\'è dietro iTavix e contatti','logo.png',1]],n4:'LEGO Ideas',n5:'Rebrickable',
+  it:{n7:'Link utili',tn7:'Link',lt:'Link utili',ll:'Progetti da votare, kit, istruzioni gratuite e i pezzi giusti su Pick a Brick: i link che consiglio di più.',lb2:'Tutti i miei link ↗',
+    lgr:{vota:'Da votare',social:'Seguimi anche su',kit:'Kit e accessori',pab:'Pick a Brick',istruzioni:'Istruzioni gratuite',download:'Da scaricare'},
+    n6:'Strumenti',tn4:'Ideas',tn5:'MOC',st:'Strumenti',sl:'Web app gratuite che ho creato per collezionisti e fan LEGO.',gb:'Il mio Instagram ↗',n0:'Home',bk:'‹ Home',n1:'Galleria',n2:'Chi sono',n3:'Contatti',
+    tiles:[['galleria','Galleria','I post Instagram','post/harry-potter.jpg'],['lego-ideas','LEGO Ideas','Le mie proposte e i contest','img/ideas-batmobile.jpg'],['rebrickable','Rebrickable','Le mie MOC con istruzioni','img/moc-steam-train.jpg'],['strumenti','Strumenti','Web app per collezionisti','img/tool-bdp-cart-links.jpg'],['link-utili','Link utili','Kit, istruzioni gratuite e Pick a Brick','img/link-utili.jpg'],['chi-sono','Chi sono','Chi c\'è dietro iTavix e contatti','logo.png',1]],n4:'LEGO Ideas',n5:'Rebrickable',
     it1:'I miei progetti su LEGO Ideas',il:'Product idea e proposte per le challenge della community. Ogni voto aiuta un progetto ad avvicinarsi alla revisione di LEGO.',ib:'Il mio profilo LEGO Ideas ↗',
-    rt:'I miei MOC su Rebrickable',rl:'Le mie creazioni originali con le istruzioni passo passo e l\'elenco dei pezzi, pronte da costruire.',rb:'Il mio profilo Rebrickable ↗',h1:'Costruisco idee, un mattoncino alla volta.',
+    rt:'Le mie MOC',rl:'Le mie creazioni originali con le istruzioni passo passo e l\'elenco dei pezzi, pronte da costruire.',rb:'Il mio profilo Rebrickable ↗',h1:'Costruisco idee, un mattoncino alla volta.',
     hp:'Sono iTavix: creo contenuti sul mondo LEGO, progetto MOC per LEGO Ideas e sviluppo strumenti per chi colleziona e rivende.',
     b1:'Esplora la galleria',b2:'I miei progetti Ideas',gt:'Galleria',gl:'I post del mio Instagram: novità, curiosità e set dal mondo LEGO. Tocca un post per aprirlo.',
     at:'Sviluppatore, creator, appassionato di LEGO.',al:'Lavoro come sviluppatore freelance e creo contenuti per le community LEGO e Vinted. Ogni progetto nasce da un bisogno reale: un set da monitorare, un carosello da impaginare, un\'idea da proporre a LEGO.',
-    ct:'Costruiamo qualcosa insieme',cp:'Collaborazioni, idee per un MOC o uno strumento su misura: scrivimi su Instagram.',cb:'Seguimi su Instagram',
+    ct:'Costruiamo qualcosa insieme',cp:'Collaborazioni, idee per una MOC o uno strumento su misura: scrivimi su Instagram.',cb:'Seguimi su Instagram',
     lg:'LEGO® è un marchio del Gruppo LEGO, che non sponsorizza questo sito.',
     f:['Tutto','Instagram','LEGO Ideas','Strumenti'],tipi:{Post:'Post','LEGO Ideas':'LEGO Ideas',MOC:'MOC',Strumento:'Strumento'},
     pil:[['Contenuti Instagram','Caroselli, stories e reel su novità, build e collezionismo.'],['Progetti LEGO Ideas','MOC e concept originali proposti alle challenge della community.'],['Strumenti per la community','Web app ed estensioni per collezionisti e venditori, gratuite e leggere.']],
@@ -375,10 +396,12 @@ const T = {
     npN:'＋ Nuovo post',npS:'Sezione',npI:'Immagini (la prima è la copertina; puoi aggiungerne altre)',npB:'Pubblica',npW:'Preparo le immagini…',npP:'Pubblico sul sito…',npOk:'Pubblicato! Online per tutti entro 1–2 minuti.',npE1:'Scegli almeno un\'immagine.',npRm:'Togli immagine',npCov:'Copertina',
     fData:'Data del post (per i post vecchi metti quella originale)',badD:'La data non è valida.',fImg:'Immagini del carosello: tocca ✕ per toglierne una (↺ per rimetterla)',fImgMin:'Deve restare almeno un\'immagine.',fPrem:'Premio (facoltativo, es. Grand Prize)',fVid:'Video (dal telefono o dal computer)',fVidHas:'Questo post ha già un video.',fVidRm:'Togli il video',vidUp:'Carico il video (%s MB)…',vidBig:'Il video è troppo grande (massimo 95 MB): accorcialo o esportalo in qualità più bassa.',
     npSez:{Post:'Galleria (post Instagram)','LEGO Ideas':'LEGO Ideas',MOC:'Rebrickable (MOC)',Strumento:'Strumenti'}},
-  en:{n6:'Tools',tn4:'Ideas',tn5:'MOCs',st:'Tools',sl:'Free web apps I built for LEGO collectors and fans.',gb:'My Instagram ↗',n0:'Home',bk:'‹ Home',n1:'Gallery',n2:'About',n3:'Contact',
-    tiles:[['galleria','Gallery','Instagram posts','post/harry-potter.jpg'],['lego-ideas','LEGO Ideas','My ideas and contest entries','img/ideas-batmobile.jpg'],['rebrickable','Rebrickable','My MOCs with instructions','img/moc-steam-train.jpg'],['strumenti','Tools','Web apps for collectors','img/tool-bdp-cart-links.jpg'],['chi-sono','About','Who is behind iTavix, and contact','logo.png',1]],n4:'LEGO Ideas',n5:'Rebrickable',
+  en:{n7:'Useful links',tn7:'Links',lt:'Useful links',ll:'Projects to vote for, kits, free instructions and the right parts on Pick a Brick: the links I recommend most.',lb2:'All my links ↗',
+    lgr:{vota:'Vote for',social:'Also follow me on',kit:'Kits & accessories',pab:'Pick a Brick',istruzioni:'Free instructions',download:'Downloads'},
+    n6:'Tools',tn4:'Ideas',tn5:'MOCs',st:'Tools',sl:'Free web apps I built for LEGO collectors and fans.',gb:'My Instagram ↗',n0:'Home',bk:'‹ Home',n1:'Gallery',n2:'About',n3:'Contact',
+    tiles:[['galleria','Gallery','Instagram posts','post/harry-potter.jpg'],['lego-ideas','LEGO Ideas','My ideas and contest entries','img/ideas-batmobile.jpg'],['rebrickable','Rebrickable','My MOCs with instructions','img/moc-steam-train.jpg'],['strumenti','Tools','Web apps for collectors','img/tool-bdp-cart-links.jpg'],['link-utili','Useful links','Kits, free instructions and Pick a Brick','img/link-utili.jpg'],['chi-sono','About','Who is behind iTavix, and contact','logo.png',1]],n4:'LEGO Ideas',n5:'Rebrickable',
     it1:'My projects on LEGO Ideas',il:'Product ideas and entries for community challenges. Every vote brings a project closer to LEGO review.',ib:'My LEGO Ideas profile ↗',
-    rt:'My MOCs on Rebrickable',rl:'My original creations with step-by-step instructions and parts lists, ready to build.',rb:'My Rebrickable profile ↗',h1:'Building ideas, one brick at a time.',
+    rt:'My MOCs',rl:'My original creations with step-by-step instructions and parts lists, ready to build.',rb:'My Rebrickable profile ↗',h1:'Building ideas, one brick at a time.',
     hp:'I\'m iTavix: I create content about the LEGO world, design MOCs for LEGO Ideas and build tools for collectors and resellers.',
     b1:'Explore the gallery',b2:'My Ideas projects',gt:'Gallery',gl:'Posts from my Instagram: news, fun facts and sets from the LEGO world. Tap a post to open it.',
     at:'Developer, creator, LEGO fan.',al:'I work as a freelance developer and create content for the LEGO and Vinted communities. Every project starts from a real need: a set to track, a carousel to lay out, an idea to pitch to LEGO.',
@@ -432,6 +455,20 @@ let applyT = () => {
   $('pillars').innerHTML = t.pil.map((p,i) => `<div class="pil"><img src="${PIL_IMG[i]}" alt="" loading="lazy"><div><h3>${p[0]}</h3><p>${p[1]}</p></div></div>`).join('');
 };
 
+/* Link utili: post di tipo "Link" (campo gruppo, badge facoltativo, img facoltativa), elenco a gruppi */
+const ICO = {
+  vota: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.9z"/>',
+  social: '<path d="M4 5h16v10H9l-5 4z"/>',
+  kit: '<path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+  pab: '<circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M3 4h2.5l2.2 11h10.6l1.9-8H6.6"/>',
+  istruzioni: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+  download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
+};
+const renderLink = () => {
+  const t = T[L], el = $('lgrps'); if (!el) return;
+  const lista = CONTENUTI.filter(c => c.tipo === 'Link'), ordine = Object.keys(t.lgr);
+  el.innerHTML = ordine.map(g => { const v = lista.filter(c => (c.gruppo || 'kit') === g); return v.length ? `<div class="lgrp"><h3>${esc(t.lgr[g])}</h3><div class="llist glass">${v.map(c => { const x = txt(c); return `<a class="lrow" href="${esc(c.link)}" target="_blank" rel="noopener"><span class="ic">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[g] || ICO.kit}</svg>`}</span><span><b>${esc(x.t)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ''}</span><span class="fin">${c.badge ? `<span class="bd">${esc(c.badge)}</span>` : ''}<span aria-hidden="true">↗</span></span></a>`; }).join('')}</div></div>` : ''; }).join('');
+};
 let render = () => {
   const t = T[L];
   document.querySelectorAll('.grid[data-tipo]').forEach(g => {
@@ -439,6 +476,7 @@ let render = () => {
     g.innerHTML = lista.length ? lista.map(c => { const x = txt(c); return `<button class="card glass" data-id="${esc(c.id)}"><div class="thumb">${thumb(c)}${nastro(c)}${slides(c).length > 1 ? `<span class="multi">${c.video ? '▶ ' : ''}1/${slides(c).length}</span>` : ''}</div><div class="meta">${dataDi(c) ? `<p class="dt">${esc(fmtData(dataDi(c)))}</p>` : ''}<h3>${esc(x.t)}</h3><p>${esc(x.tag.join(' · '))}</p></div></button>`; }).join('') : `<p class="empty">${t.empty}</p>`;
   });
   visibili = diTipo(tipoAperto);
+  renderLink();
 };
 
 const lb = $('lb');
