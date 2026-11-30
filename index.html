@@ -1088,6 +1088,7 @@ carica().then(() => { render(); aggiornaFooter(); apriDaIndirizzo(); });
 <!-- ================= GOOGLE ANALYTICS + CONSENSO =================
      GA4 (proprietà "Sito iTavix", ID G-47XSELL898) si carica SOLO dopo "Accetta" nel banner (GDPR).
      Scelta in localStorage 'itavix-ga' (si | no); "Cookie" nel footer riapre il banner.
+     Il banner compare solo con fuso orario europeo (o sconosciuto); fuori dall'Europa GA parte subito.
      Una page_view per ogni sezione aperta (#galleria → /sito/galleria). Non traccia chi ha il token dell'Area riservata. -->
 <style>
 #ck{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:min(560px,calc(100vw - 32px));border-radius:24px;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:15px;line-height:1.4}
@@ -1135,7 +1136,10 @@ document.querySelector('.seg') && document.querySelector('.seg').addEventListene
 addEventListener('hashchange', pagina);
 testi();
 const c = get(K);
-if (c === 'si') avvia(); else if (c !== 'no') ck.hidden = false;
+/* Banner solo in Europa (GDPR), riconosciuta dal fuso orario del dispositivo; altrove GA parte subito, "Cookie" nel footer permette comunque di rifiutare */
+let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+const europa = !tz || /^Europe\//.test(tz) || /^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)$/.test(tz) || /^Asia\/(Nicosia|Famagusta)$/.test(tz);
+if (c === 'si' || (c !== 'no' && !europa)) avvia(); else if (c !== 'no') ck.hidden = false;
 })();
 </script>
 </body>
