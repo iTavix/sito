@@ -574,6 +574,7 @@ const show = () => {
   mostraSlide(0);
   $('lbk').innerHTML = esc(t.tipi[c.tipo]) + (dataDi(c) ? ` <time datetime="${esc(dataDi(c))}">· ${esc(fmtData(dataDi(c), 1))}</time>` : '');
   $('lbt').textContent = x.t;
+  dispatchEvent(new CustomEvent('itavix-post', {detail: {id: c.id, t: (c.it && c.it.t) || x.t}}));
   $('lbd').textContent = x.d;
   $('lbtags').innerHTML = x.tag.map(g => `<span>${esc(g)}</span>`).join('');
   $('lblink').innerHTML = c.link ? `<a class="btn p" href="${esc(c.link)}" rel="noopener">${t.open}</a>` : '';
@@ -1134,12 +1135,191 @@ document.getElementById('ckNo').addEventListener('click', () => scegli('no'));
 fb.addEventListener('click', () => { testi(); ck.hidden = false; });
 document.querySelector('.seg') && document.querySelector('.seg').addEventListener('click', () => setTimeout(testi, 0));
 addEventListener('hashchange', pagina);
+/* Post aperto nel foglio = page_view /sito/<sezione>/<id> con il titolo italiano (per "Post più aperti" nelle Statistiche) */
+let ultimo = '', quando = 0;
+addEventListener('itavix-post', e => {
+  if (!attivo || !e.detail || !e.detail.id) return;
+  if (e.detail.id === ultimo && Date.now() - quando < 60000) return;
+  ultimo = e.detail.id; quando = Date.now();
+  const h = decodeURIComponent(location.hash.slice(1)) || 'home';
+  gtag('event', 'page_view', { page_location: location.origin + '/sito/' + encodeURIComponent(h) + '/' + encodeURIComponent(e.detail.id), page_title: e.detail.t, language: lang() });
+});
 testi();
 const c = get(K);
 /* Banner solo in Europa (GDPR), riconosciuta dal fuso orario del dispositivo; altrove GA parte subito, "Cookie" nel footer permette comunque di rifiutare */
 let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
 const europa = !tz || /^Europe\//.test(tz) || /^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)$/.test(tz) || /^Asia\/(Nicosia|Famagusta)$/.test(tz);
 if (c === 'si' || (c !== 'no' && !europa)) avvia(); else if (c !== 'no') ck.hidden = false;
+})();
+</script>
+<!-- ================= STATISTICHE (solo Area riservata) =================
+     Dashboard dei dati Google Analytics (proprietà 566320524). Visibile SOLO in modalità modifica: pulsante "📊 Statistiche" nel footer.
+     Accesso con l'account Google dell'utente (Google Identity Services, client OAuth del progetto Cloud "iTavix Statistiche",
+     scope analytics.readonly, utente di prova = solo lui): nessuna chiave nel sito. Il codice di Google si carica solo in modalità modifica,
+     i visitatori non scaricano nulla. Token in sessionStorage 'itavix-ga-at' (scade dopo ~1 ora, poi si riaccede con un tocco). -->
+<style>
+#st .sheet{display:block;width:min(1040px,100%);padding:22px;overflow:auto;max-height:calc(100vh - 32px);background:light-dark(#f2f2f7,#111114)}
+.sth{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 52px 16px 0}
+.sth h3{margin:0 auto 0 0;font-size:28px;letter-spacing:-.03em}
+.stc{background:light-dark(#fff,#1c1c1e);border-radius:22px;padding:16px 18px;box-shadow:0 1px 3px rgb(0 0 0/.06)}
+.stc h4{margin:0 0 10px;font-size:15px;color:var(--mute);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.kpi b{display:block;font-size:clamp(28px,4vw,38px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi .lv{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
+.kpi .lv i{width:9px;height:9px;border-radius:50%;background:#30d158;box-shadow:0 0 0 0 rgb(48 209 88/.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgb(48 209 88/0)}100%{box-shadow:0 0 0 0 rgb(48 209 88/0)}}
+@media(prefers-reduced-motion:reduce){.kpi .lv i{animation:none}}
+.stch{position:relative;margin-bottom:10px}
+.stch svg{display:block;overflow:visible}#stchart{position:relative}
+.stch .ax{font-size:11px;fill:var(--mute)}
+.sttip{position:absolute;pointer-events:none;background:light-dark(#1d1d1f,#f5f5f7);color:light-dark(#fff,#1d1d1f);font-size:13px;padding:6px 10px;border-radius:10px;white-space:nowrap;transform:translate(-50%,-100%);display:none}
+.stg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:14px}
+.bl .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl .t{height:8px;border-radius:4px;background:var(--fill)}.bl .t i{display:block;height:100%;border-radius:4px;background:var(--tint);min-width:3px}
+.bl .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.stn{font-size:12.5px;color:var(--mute);margin:12px 2px 0}
+.stmsg{text-align:center;padding:40px 10px}.stmsg p{color:var(--mute);margin:0 0 16px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.stg{grid-template-columns:minmax(0,1fr)}#st .sheet{padding:18px 14px calc(18px + env(safe-area-inset-bottom))}}
+</style>
+<div class="lb" id="st" role="dialog" aria-modal="true" aria-labelledby="stt">
+  <div class="sheet glass">
+    <button class="cb x glass" id="stx" aria-label="Chiudi">✕</button>
+    <div class="sth"><h3 id="stt">Statistiche</h3>
+      <div class="seg" id="stp" role="group" aria-label="Periodo"><button type="button" data-d="7" aria-pressed="true">7 giorni</button><button type="button" data-d="30" aria-pressed="false">30 giorni</button><button type="button" data-d="90" aria-pressed="false">90 giorni</button></div>
+      <button type="button" class="cb" id="str" aria-label="Aggiorna">↻</button></div>
+    <div id="stb"></div>
+  </div>
+</div>
+<script>
+(() => {
+const PROP = '566320524', CID = '856764472362-k7msdps2keppeunjlp23kl2hl59f4m08.apps.googleusercontent.com';
+const API = 'https://analyticsdata.googleapis.com/v1beta/properties/' + PROP;
+const SEZ = {'':'Home', galleria:'Galleria', 'lego-ideas':'LEGO Ideas', rebrickable:'Rebrickable', strumenti:'Strumenti', 'link-utili':'Link utili', 'chi-sono':'Chi sono'};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const nf = n => Math.round(n).toLocaleString('it-IT');
+const st = $('st'), body = $('stb');
+let giorni = 7, tk = null, tc = null, live = null;
+try { const s = JSON.parse(sessionStorage.getItem('itavix-ga-at') || 'null'); if (s && s.exp > Date.now()) tk = s.t; } catch (e) {}
+
+/* pulsante nel footer, visibile solo in modalità modifica (il testo di admBtn contiene " · ") */
+const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'flink'; btn.textContent = '📊 Statistiche'; btn.hidden = true;
+const adm = $('admBtn'); adm.parentNode.insertBefore(btn, adm);
+const caricaGIS = () => { if (window.google && google.accounts || document.getElementById('gis')) return; const s = document.createElement('script'); s.id = 'gis'; s.src = 'https://accounts.google.com/gsi/client'; s.async = true; document.head.appendChild(s); };
+const controlla = () => { const on = adm.textContent.includes(' · '); btn.hidden = !on; if (on) caricaGIS(); else if (st.classList.contains('on')) chiudi(); };
+new MutationObserver(controlla).observe(adm, {childList: true, characterData: true, subtree: true}); controlla();
+
+const msg = (t, b) => { body.innerHTML = `<div class="stmsg"><p>${t}</p>${b ? `<button type="button" class="btn p" id="stlog">${b}</button>` : ''}</div>`; if (b) $('stlog').addEventListener('click', accedi); };
+const accedi = () => {
+  if (!(window.google && google.accounts && google.accounts.oauth2)) { caricaGIS(); msg('Sto caricando l’accesso Google, riprova tra un attimo.', 'Accedi con Google'); return; }
+  tc = tc || google.accounts.oauth2.initTokenClient({ client_id: CID, scope: 'https://www.googleapis.com/auth/analytics.readonly',
+    callback: r => { if (r.error) { msg('Accesso non riuscito (' + esc(r.error) + ').', 'Riprova'); return; }
+      tk = r.access_token; try { sessionStorage.setItem('itavix-ga-at', JSON.stringify({t: tk, exp: Date.now() + (r.expires_in - 60) * 1000})); } catch (e) {} carica(); },
+    error_callback: () => msg('Finestra di accesso chiusa.', 'Accedi con Google') });
+  tc.requestAccessToken({prompt: ''});
+};
+const chiedi = async (path, b) => {
+  const r = await fetch(API + path, {method: 'POST', headers: {Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json'}, body: JSON.stringify(b)});
+  if (r.status === 401) { tk = null; try { sessionStorage.removeItem('itavix-ga-at'); } catch (e) {} throw 'auth'; }
+  if (!r.ok) throw 'http' + r.status;
+  return r.json();
+};
+const righe = rep => (rep.rows || []).map(r => ({d: (r.dimensionValues || []).map(v => v.value), m: (r.metricValues || []).map(v => +v.value)}));
+
+const lista = (rows, vuoto) => rows.length ? `<div class="bl">${rows.map(([n, v], i) => `<span class="n" title="${esc(n)}">${esc(n)}</span><span class="t"><i style="width:${(v / rows[0][1] * 100).toFixed(1)}%"></i></span><span class="v">${nf(v)}</span>`).join('')}</div>` : `<p class="stn">${vuoto}</p>`;
+const fonte = s => { const x = s.toLowerCase(); if (x === '(direct)') return 'Diretto'; if (x.includes('instagram')) return 'Instagram'; if (x.includes('linktr')) return 'Linktree'; if (x.includes('google')) return 'Google'; if (x.includes('facebook')) return 'Facebook'; if (x.includes('rebrickable')) return 'Rebrickable'; if (x.includes('lego')) return 'LEGO'; if (x === '(not set)') return 'Altro'; return s; };
+const somma = arr => { const m = new Map(); arr.forEach(([k, v]) => m.set(k, (m.get(k) || 0) + v)); return [...m].sort((a, b) => b[1] - a[1]); };
+let regioni; try { regioni = new Intl.DisplayNames(['it'], {type: 'region'}); } catch (e) {}
+const paese = c => { if (!/^[A-Z]{2}$/.test(c)) return 'Sconosciuto'; const f = String.fromCodePoint(...[...c].map(ch => 127397 + ch.charCodeAt(0))); return f + ' ' + (regioni ? regioni.of(c) : c); };
+const durata = s => { s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+let serieOra = [];
+const disegna = () => {
+  const box = $('stchart'); if (!box || !serieOra.length) return;
+  const serie = serieOra, W = Math.max(280, box.clientWidth), H = W < 500 ? 180 : 220, P = {l: 34, r: 8, t: 12, b: 24}, max = Math.max(4, ...serie.map(p => p.v));
+  const passo = Math.pow(10, Math.floor(Math.log10(max))) / 2, top = Math.ceil(max / passo) * passo, n1 = Math.max(1, serie.length - 1);
+  const x = i => P.l + i * (W - P.l - P.r) / n1, y = v => P.t + (1 - v / top) * (H - P.t - P.b);
+  const linea = serie.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p.v).toFixed(1)).join('');
+  const area = linea + `L${x(serie.length - 1).toFixed(1)} ${y(0)}L${x(0)} ${y(0)}Z`;
+  const grid = [0, .5, 1].map(f => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(top * f)}" y2="${y(top * f)}" stroke="var(--fill)" stroke-width="1"/><text class="ax" x="${P.l - 6}" y="${y(top * f) + 4}" text-anchor="end">${nf(top * f)}</text>`).join('');
+  const ogni = Math.ceil(serie.length / (W < 500 ? 4 : 7)), et = serie.map((p, i) => i % ogni && i !== serie.length - 1 ? '' : (i !== serie.length - 1 && serie.length - 1 - i < ogni ? '' : `<text class="ax" x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === serie.length - 1 ? 'end' : 'middle'}">${p.l}</text>`)).join('');
+  box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Visualizzazioni al giorno">
+    <defs><linearGradient id="stgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--tint)" stop-opacity=".22"/><stop offset="1" stop-color="var(--tint)" stop-opacity="0"/></linearGradient></defs>
+    ${grid}<path d="${area}" fill="url(#stgr)"/><path d="${linea}" fill="none" stroke="var(--tint)" stroke-width="2" stroke-linejoin="round"/>${et}
+    <line id="stcl" y1="${P.t}" y2="${y(0)}" stroke="var(--mute)" stroke-width="1" visibility="hidden"/>
+    <circle id="stdot" r="5" fill="var(--tint)" stroke="light-dark(#fff,#1c1c1e)" stroke-width="2" visibility="hidden"/>
+    <rect x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}" fill="transparent" id="sthit"/></svg><div class="sttip" id="sttip"></div>`;
+  const svg = box.querySelector('svg'), tip = $('sttip'), dot = $('stdot'), cl = $('stcl');
+  const muovi = e => {
+    const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(serie.length - 1, Math.round((e.clientX - r.left - P.l) / ((W - P.l - P.r) / n1))));
+    const vx = x(i), vy = y(serie[i].v);
+    cl.setAttribute('x1', vx); cl.setAttribute('x2', vx); cl.setAttribute('visibility', 'visible');
+    dot.setAttribute('cx', vx); dot.setAttribute('cy', vy); dot.setAttribute('visibility', 'visible');
+    tip.innerHTML = `<b>${nf(serie[i].v)}</b> visualizzazioni · ${nf(serie[i].u)} visitatori<br>${serie[i].lungo}`;
+    tip.style.display = 'block'; tip.style.left = Math.max(110, Math.min(W - 110, vx)) + 'px'; tip.style.top = (vy - 12) + 'px';
+  };
+  const via = () => { tip.style.display = 'none'; dot.setAttribute('visibility', 'hidden'); cl.setAttribute('visibility', 'hidden'); };
+  const hit = $('sthit'); hit.addEventListener('pointermove', muovi); hit.addEventListener('pointerdown', muovi); hit.addEventListener('pointerleave', via);
+};
+addEventListener('resize', () => { if (st.classList.contains('on')) disegna(); });
+const adesso = async () => {
+  if (!tk || !st.classList.contains('on')) return;
+  try { const r = await chiedi(':runRealtimeReport', {metrics: [{name: 'activeUsers'}]}); const el = $('stlive'); if (el) el.textContent = nf(righe(r).reduce((s, x) => s + x.m[0], 0)); } catch (e) {}
+};
+const carica = async () => {
+  if (!tk) { msg('Accedi con l’account Google che gestisce Analytics per vedere le statistiche del sito.', 'Accedi con Google'); return; }
+  if (!body.querySelector('.kpis')) body.innerHTML = '<div class="stmsg"><p>Carico i dati…</p></div>';
+  const per = {startDate: (giorni - 1) + 'daysAgo', endDate: 'today'};
+  try {
+    const [b, rt] = await Promise.all([
+      chiedi(':batchRunReports', {requests: [
+        {dateRanges: [{startDate: 'today', endDate: 'today', name: 'oggi'}, Object.assign({name: 'per'}, per)], metrics: [{name: 'activeUsers'}, {name: 'screenPageViews'}, {name: 'averageSessionDuration'}]},
+        {dateRanges: [per], dimensions: [{name: 'date'}], metrics: [{name: 'screenPageViews'}, {name: 'activeUsers'}], orderBys: [{dimension: {dimensionName: 'date'}}]},
+        {dateRanges: [per], dimensions: [{name: 'pagePath'}, {name: 'pageTitle'}], metrics: [{name: 'screenPageViews'}], orderBys: [{metric: {metricName: 'screenPageViews'}, desc: true}], limit: 200},
+        {dateRanges: [per], dimensions: [{name: 'countryId'}], metrics: [{name: 'activeUsers'}], orderBys: [{metric: {metricName: 'activeUsers'}, desc: true}], limit: 8},
+        {dateRanges: [per], dimensions: [{name: 'sessionSource'}], metrics: [{name: 'sessions'}], orderBys: [{metric: {metricName: 'sessions'}, desc: true}], limit: 20}]}),
+      chiedi(':runRealtimeReport', {metrics: [{name: 'activeUsers'}]})]);
+    const [r0, r1, r2, r3, r4] = b.reports.map(righe);
+    const tot = n => (r0.find(r => r.d[0] === n) || {m: [0, 0, 0]}).m;
+    const oggi = tot('oggi'), pe = tot('per'), ora = righe(rt).reduce((s, x) => s + x.m[0], 0);
+    const perData = new Map(r1.map(r => [r.d[0], r]));
+    const serie = [];
+    for (let i = giorni - 1; i >= 0; i--) {
+      const d = new Date(); d.setDate(d.getDate() - i);
+      const k = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'), r = perData.get(k);
+      serie.push({v: r ? r.m[0] : 0, u: r ? r.m[1] : 0, l: d.toLocaleDateString('it-IT', {day: 'numeric', month: 'short'}), lungo: d.toLocaleDateString('it-IT', {weekday: 'long', day: 'numeric', month: 'long'})});
+    }
+    const sez = [], post = [];
+    r2.forEach(r => { const p = r.d[0].replace(/^\/sito\/?/, '').replace(/\/$/, '').split('/'); if (!r.d[0].startsWith('/sito')) return;
+      if (p.length === 1 && p[0] in SEZ) sez.push([SEZ[p[0]], r.m[0]]); else if (p.length === 2) post.push([r.d[1] || p[1], r.m[0]]); });
+    body.innerHTML = `<div class="kpis">
+      <div class="stc kpi"><span class="lv"><i></i>Adesso</span><b id="stlive">${nf(ora)}</b><span>visitatori negli ultimi 30 min</span></div>
+      <div class="stc kpi"><span>Oggi</span><b>${nf(oggi[0])}</b><span>visitatori · ${nf(oggi[1])} visualizzazioni</span></div>
+      <div class="stc kpi"><span>Ultimi ${giorni} giorni</span><b>${nf(pe[0])}</b><span>visitatori</span></div>
+      <div class="stc kpi"><span>Ultimi ${giorni} giorni</span><b>${nf(pe[1])}</b><span>visualizzazioni · ${durata(pe[2])} min per visita</span></div></div>
+      <div class="stc stch"><h4>Visualizzazioni al giorno</h4><div id="stchart"></div></div>
+      <div class="stg"><div class="stc"><h4>Sezioni più viste</h4>${lista(somma(sez).slice(0, 7), 'Ancora nessun dato.')}</div>
+      <div class="stc"><h4>Post più aperti</h4>${lista(somma(post).slice(0, 8), 'Ancora nessun post aperto in questo periodo.')}</div>
+      <div class="stc"><h4>Da dove arrivano</h4>${lista(r3.map(r => [paese(r.d[0]), r.m[0]]), 'Ancora nessun dato.')}</div>
+      <div class="stc"><h4>Come arrivano</h4>${lista(somma(r4.map(r => [fonte(r.d[0]), r.m[0]])).slice(0, 7), 'Ancora nessun dato.')}</div></div>
+      <p class="stn">«Adesso» è in tempo reale; gli altri numeri arrivano da Google con qualche ora di ritardo. Le tue visite da modalità modifica non vengono contate.</p>`;
+    serieOra = serie; disegna();
+  } catch (e) {
+    if (e === 'auth') msg('L’accesso a Google è scaduto.', 'Accedi di nuovo');
+    else if (e === 'http403') msg('Questo account Google non ha accesso alla proprietà Analytics «Sito iTavix».', 'Accedi con un altro account');
+    else msg('Non sono riuscita a caricare i dati. Controlla la connessione e riprova.', 'Riprova');
+  }
+};
+const apri = () => { st.classList.add('on'); document.body.style.overflow = 'hidden'; carica(); clearInterval(live); live = setInterval(adesso, 60000); };
+const chiudi = () => { st.classList.remove('on'); document.body.style.overflow = ''; clearInterval(live); };
+btn.addEventListener('click', apri);
+$('stx').addEventListener('click', chiudi);
+st.addEventListener('click', e => { if (e.target === st) chiudi(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && st.classList.contains('on')) chiudi(); });
+$('str').addEventListener('click', carica);
+$('stp').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; giorni = +b.dataset.d; $('stp').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); carica(); });
 })();
 </script>
 </body>
