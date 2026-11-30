@@ -592,7 +592,7 @@ document.querySelector('.seg').addEventListener('click', e => {
   try { localStorage.setItem('itavix-lang', L); } catch (err) {}
   applyT(); render(); aggiornaFooter(); if (lb.classList.contains('on')) show();
 });
-document.querySelectorAll('.grid[data-tipo]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('.card'); if (!b) return; if (desktop()) apriInScheda(g.closest('.page').dataset.page, b.dataset.id); else open(g.dataset.tipo, b.dataset.id); }));
+document.querySelectorAll('.grid[data-tipo]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('.card'); if (!b) return; open(g.dataset.tipo, b.dataset.id); }));
 $('lbx').addEventListener('click', close);
 $('lbp').addEventListener('click', () => step(-1));
 $('lbn').addEventListener('click', () => step(1));
@@ -1048,9 +1048,7 @@ $('cml').addEventListener('click', async e => {
   } catch (err) { alert(T[L].cmE); }
 });
 
-/* Su Mac/PC (mouse e schermo largo) la scheda si apre in una nuova scheda del browser: ?p=<id> apre il foglio del post */
-const desktop = () => matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)').matches;
-const apriInScheda = (pg, id) => window.open(`${location.pathname}?p=${encodeURIComponent(id)}#${pg}`, '_blank', 'noopener');
+/* Link diretto a un post: ?p=<id>#pagina apre il suo foglio (i post si aprono sempre nel foglio, mai in una nuova scheda) */
 let pDaAprire = new URLSearchParams(location.search).get('p');
 const apriDaIndirizzo = () => {
   if (!pDaAprire) return;
@@ -1086,6 +1084,59 @@ apriDaIndirizzo();
 carica().then(() => { render(); aggiornaFooter(); apriDaIndirizzo(); });
 
 }
+</script>
+<!-- ================= GOOGLE ANALYTICS + CONSENSO =================
+     GA4 (proprietà "Sito iTavix", ID G-47XSELL898) si carica SOLO dopo "Accetta" nel banner (GDPR).
+     Scelta in localStorage 'itavix-ga' (si | no); "Cookie" nel footer riapre il banner.
+     Una page_view per ogni sezione aperta (#galleria → /sito/galleria). Non traccia chi ha il token dell'Area riservata. -->
+<style>
+#ck{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:min(560px,calc(100vw - 32px));border-radius:24px;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:15px;line-height:1.4}
+#ck[hidden]{display:none}
+#ck p{margin:0;flex:1 1 260px}
+#ck .bb{display:flex;gap:8px;margin-left:auto}
+#ck .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:700px){#ck{bottom:calc(84px + env(safe-area-inset-bottom))}}
+</style>
+<div id="ck" class="glass" role="dialog" aria-live="polite" hidden><p id="ckT"></p><div class="bb"><button type="button" class="btn" id="ckNo"></button><button type="button" class="btn p" id="ckSi"></button></div></div>
+<script>
+(() => {
+const GA = 'G-47XSELL898', K = 'itavix-ga';
+const TX = {it:['Uso Google Analytics per sapere quante persone visitano il sito e quali sezioni guardano. Nessuna pubblicità.','Rifiuta','Accetta','Cookie'],
+            en:['I use Google Analytics to see how many people visit the site and which sections they view. No ads.','Decline','Accept','Cookies']};
+const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const lang = () => (get('itavix-lang') === 'en' ? 'en' : 'it');
+const ck = document.getElementById('ck');
+const foot = document.querySelector('footer');
+const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'flink'; fb.id = 'ckBtn'; foot.appendChild(fb);
+const testi = () => { const t = TX[lang()]; document.getElementById('ckT').textContent = t[0]; document.getElementById('ckNo').textContent = t[1]; document.getElementById('ckSi').textContent = t[2]; fb.textContent = t[3]; };
+let attivo = false;
+const pagina = () => {
+  if (!attivo) return;
+  const h = decodeURIComponent(location.hash.slice(1));
+  const p = h && document.querySelector('.page[data-page="' + CSS.escape(h) + '"]') ? h : '';
+  gtag('event', 'page_view', { page_location: location.origin + '/sito/' + p, page_title: 'iTavix · ' + (p || 'home'), language: lang() });
+};
+const avvia = () => {
+  if (attivo || get('itavix-sito-token')) return;
+  attivo = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', GA, { send_page_view: false, anonymize_ip: true });
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; document.head.appendChild(s);
+  pagina();
+};
+const scegli = v => { set(K, v); ck.hidden = true; if (v === 'si') avvia(); else if (attivo) location.reload(); };
+document.getElementById('ckSi').addEventListener('click', () => scegli('si'));
+document.getElementById('ckNo').addEventListener('click', () => scegli('no'));
+fb.addEventListener('click', () => { testi(); ck.hidden = false; });
+document.querySelector('.seg') && document.querySelector('.seg').addEventListener('click', () => setTimeout(testi, 0));
+addEventListener('hashchange', pagina);
+testi();
+const c = get(K);
+if (c === 'si') avvia(); else if (c !== 'no') ck.hidden = false;
+})();
 </script>
 </body>
 </html>

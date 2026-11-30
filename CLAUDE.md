@@ -45,7 +45,7 @@ Immagini dei link = miniature del Linktree dell'utente (linktr.ee/iTavixBricks, 
 
 ## Commenti e apertura dei post
 - Foglio del post con sezione Commenti (`#cm`): Worker Cloudflare `itavix-commenti` (account Cloudflare dell'utente, sorgente `_worker/worker.js`, KV collegato come `KV`), URL in `CM_API`. Nome + testo, campo trappola `w`, 1 commento al minuto per IP. Con il token dell'Area riservata compare ✕: il Worker controlla col token che l'utente abbia scrittura su iTavix/sito. Deploy dall'editor del dashboard (pbcopy, ⌘A ⌘V, Deploy).
-- Su Mac/PC (mouse, schermo ≥900px) il clic su una scheda apre il post in una NUOVA scheda del browser (`?p=<id>#pagina` apre il foglio); su telefono resta il foglio dal basso.
+- Il clic su una scheda apre SEMPRE il post nel foglio dentro la pagina, anche su Mac/PC (richiesta dell'utente, 30/11/2026: niente nuove schede del browser). `?p=<id>#pagina` resta come link diretto a un post.
 
 ## Area riservata (modifica dal sito)
 Link "Area riservata" nel footer → si incolla un token GitHub fine-grained (solo repo iTavix/sito, Contents: read/write),
@@ -72,3 +72,6 @@ Le immagini nuove arrivano su Pages 1–2 minuti dopo il commit: `ripiega()` (on
 L'app itavix.github.io/instagram_carousell_creator (repo iTavix/instagram_carousell_creator) carica `pubblica-sito.js`:
 nella finestra "Slide Pronte!" il pulsante "Pubblica sul sito iTavix" fa UN commit (Git Data API) con le slide in
 `galleria/<data-titolo>/NN.jpg` (JPEG 1080, q .82) e la scheda in cima a `dati/contenuti.json` (stesso token dell'Area riservata).
+
+## Google Analytics
+GA4 proprietà "Sito iTavix" (account Analytics dell'utente), ID misurazione `G-47XSELL898`, fuso Repubblica Dominicana. Blocco in fondo a `index.html` (prima di `</body>`): banner di consenso bilingue `#ck`, GA caricato SOLO dopo "Accetta" (scelta in localStorage `itavix-ga`), "Cookie" nel footer riapre il banner. Page_view manuali per sezione (`/sito/<pagina>`), `send_page_view:false`; nel pannello GA la misurazione avanzata "cambi di pagina basati sulla cronologia" va tenuta spenta per non contare doppio. Chi ha il token dell'Area riservata non viene tracciato.
