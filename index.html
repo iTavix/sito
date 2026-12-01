@@ -188,6 +188,9 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:13px;display:
 .npth{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.npth:empty{display:none}.npth figure{position:relative;margin:0;flex:none}.npth img{height:110px;border-radius:12px;display:block}
 .npth .cb{position:absolute;top:4px;right:4px;min-width:30px;min-height:30px;width:30px;padding:0;font-size:13px;background:rgb(0 0 0/.55);color:#fff}
 .npth figure.via img{opacity:.3;filter:grayscale(1)}.npth figure.via span{display:none}
+.npth .eadd{flex:none;width:88px;height:110px;margin:0;border-radius:12px;border:2px dashed light-dark(#c7c7cc,#545458);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:30px;line-height:1;color:var(--ink);cursor:pointer}
+.npth .eadd small{font-size:12px;font-weight:600}
+#eadd{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .npth span{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:700;background:#fff;color:#1d1d1f;padding:3px 7px;border-radius:999px}
 .npb{flex:none}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:minmax(0,1fr)}nav a{padding:10px 7px;font-size:13.5px}}
@@ -424,7 +427,7 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
         <div class="ed2"><div><label for="e_g_it">Tag · IT</label><input id="e_g_it" placeholder="News, Botanicals"></div><div><label for="e_g_en">Tags · EN</label><input id="e_g_en" placeholder="News, Botanicals"></div></div>
         <label for="e_link">Link</label><input id="e_link" type="url" inputmode="url" placeholder="https://">
         <div class="ed2"><div><label for="e_data" data-t="fData"></label><input id="e_data" type="date"></div><div><label for="e_premio" data-t="fPrem"></label><input id="e_premio" maxlength="40" placeholder="Grand Prize"></div></div>
-        <div id="eimgw" hidden><label data-t="fImg"></label><div class="npth" id="eimgs"></div></div>
+        <div id="eimgw" hidden><label data-t="fImg"></label><div class="npth" id="eimgs"></div><input id="eadd" type="file" accept="image/*" multiple></div>
         <label for="evid" data-t="fVid"></label><input id="evid" type="file" accept="video/mp4,video/quicktime,video/webm,video/*">
         <div class="vstato" id="vstato" hidden><span data-t="fVidHas"></span><label><input type="checkbox" id="evrm"> <span data-t="fVidRm"></span></label></div>
         <div class="edb"><button type="submit" class="cb sv" data-t="fs"></button><button type="button" class="cb" id="edx" data-t="fx"></button></div>
@@ -464,7 +467,7 @@ const T = {
     adm:'Area riservata',admOn:'Modalità modifica',out:'Esci',lgP:'Accesso solo per il proprietario del sito. Incolla il token GitHub del repository: resta salvato solo su questo dispositivo.',lgL:'Token GitHub',lgB:'Accedi',lgW:'Verifica in corso…',lgE:'Token non valido o senza accesso al repository del sito.',
     fe:'Modifica',fdel:'Elimina',fs:'Salva',fx:'Annulla',saving:'Salvataggio…',saved:'Salvato. Online per tutti entro 1–2 minuti.',deleted:'Post eliminato. Sparisce per tutti entro 1–2 minuti.',err:'Non sono riuscita a salvare. Riprova.',conf:'Il file è stato cambiato altrove: ricarica la pagina e riprova.',noT:'Il titolo (IT ed EN) non può essere vuoto.',badL:'Il link deve iniziare con https://',delQ:'Eliminare il post «%s»? Non si può annullare.',
     npN:'＋ Nuovo post',npS:'Sezione',npI:'Immagini (la prima è la copertina; puoi aggiungerne altre)',npB:'Pubblica',npW:'Preparo le immagini…',npP:'Pubblico sul sito…',npOk:'Pubblicato! Online per tutti entro 1–2 minuti.',npE1:'Scegli almeno un\'immagine.',npRm:'Togli immagine',npCov:'Copertina',
-    fData:'Data del post (per i post vecchi metti quella originale)',badD:'La data non è valida.',fImg:'Immagini del carosello: tocca ✕ per toglierne una (↺ per rimetterla)',fImgMin:'Deve restare almeno un\'immagine.',fPrem:'Premio (facoltativo, es. Grand Prize)',fVid:'Video (dal telefono o dal computer)',fVidHas:'Questo post ha già un video.',fVidRm:'Togli il video',vidUp:'Carico il video (%s MB)…',vidBig:'Il video è troppo grande (massimo 95 MB): accorcialo o esportalo in qualità più bassa.',
+    fData:'Data del post (per i post vecchi metti quella originale)',badD:'La data non è valida.',fImg:'Immagini del carosello: ＋ per aggiungerne, ✕ per toglierne una (↺ per rimetterla)',fAdd:'Aggiungi',fNew:'Nuova',fImgW:'Carico le immagini nuove…',fImgMin:'Deve restare almeno un\'immagine.',fPrem:'Premio (facoltativo, es. Grand Prize)',fVid:'Video (dal telefono o dal computer)',fVidHas:'Questo post ha già un video.',fVidRm:'Togli il video',vidUp:'Carico il video (%s MB)…',vidBig:'Il video è troppo grande (massimo 95 MB): accorcialo o esportalo in qualità più bassa.',
     npSez:{Post:'Galleria (post Instagram)','LEGO Ideas':'LEGO Ideas',MOC:'Rebrickable (MOC)',Strumento:'Strumenti'}},
   en:{n7:'Useful links',tn7:'Links',lt:'Useful links',ll:'Projects to vote for, kits, free instructions and the right parts on Pick a Brick: the links I recommend most.',lkN:'＋ New link',lkE:'Edit link',lkG:'Group',lkB:'Label (optional, e.g. Vote)',lkOk:'Link saved. Live for everyone within 1–2 minutes.',lkDel:'Link deleted.',lkDelQ:'Delete the link “%s”?',ordB:'↕ Reorder',ordH:'Drag the cards',ordS:'Save order',ordD:'By date',ordOk:'Order saved. Live for everyone within 1–2 minutes.',
     lgr:{vota:'Vote for',social:'Also follow me on',kit:'Kits & accessories',pab:'Pick a Brick',istruzioni:'Free instructions',download:'Downloads'},
@@ -483,7 +486,7 @@ const T = {
     adm:'Private area',admOn:'Edit mode',out:'Sign out',lgP:'Owner access only. Paste the GitHub token for the site repository: it stays on this device only.',lgL:'GitHub token',lgB:'Sign in',lgW:'Checking…',lgE:'Invalid token or no access to the site repository.',
     fe:'Edit',fdel:'Delete',fs:'Save',fx:'Cancel',saving:'Saving…',saved:'Saved. Live for everyone within 1–2 minutes.',deleted:'Post deleted. It disappears for everyone within 1–2 minutes.',err:'Couldn\'t save. Please try again.',conf:'The file changed elsewhere: reload the page and try again.',noT:'The title (IT and EN) can\'t be empty.',badL:'The link must start with https://',delQ:'Delete the post “%s”? This can\'t be undone.',
     npN:'＋ New post',npS:'Section',npI:'Images (the first is the cover; you can add more)',npB:'Publish',npW:'Preparing images…',npP:'Publishing…',npOk:'Published! Live for everyone within 1–2 minutes.',npE1:'Choose at least one image.',npRm:'Remove image',npCov:'Cover',
-    fData:'Post date (for older posts use the original one)',badD:'The date is not valid.',fImg:'Carousel images: tap ✕ to remove one (↺ to put it back)',fImgMin:'At least one image must remain.',fPrem:'Award (optional, e.g. Grand Prize)',fVid:'Video (from your phone or computer)',fVidHas:'This post already has a video.',fVidRm:'Remove the video',vidUp:'Uploading the video (%s MB)…',vidBig:'The video is too large (95 MB max): trim it or export it at a lower quality.',
+    fData:'Post date (for older posts use the original one)',badD:'The date is not valid.',fImg:'Carousel images: ＋ to add, ✕ to remove one (↺ to put it back)',fAdd:'Add',fNew:'New',fImgW:'Uploading the new images…',fImgMin:'At least one image must remain.',fPrem:'Award (optional, e.g. Grand Prize)',fVid:'Video (from your phone or computer)',fVidHas:'This post already has a video.',fVidRm:'Remove the video',vidUp:'Uploading the video (%s MB)…',vidBig:'The video is too large (95 MB max): trim it or export it at a lower quality.',
     npSez:{Post:'Gallery (Instagram posts)','LEGO Ideas':'LEGO Ideas',MOC:'Rebrickable (MOCs)',Strumento:'Tools'}}
 };
 const PIL_IMG = ['post/dune.jpg','img/ideas-batmobile.jpg','img/tool-brick-grid-f1.jpg'];
@@ -690,16 +693,32 @@ $('lgf').addEventListener('submit', async e => {
 
 /* --- modifica nel foglio del post --- */
 /* immagini del carosello nel modulo Modifica: ✕ segna da togliere, ↺ rimette */
-let edImgs = [], edVia = new Set();
+/* ＋ Aggiungi: immagini nuove (File) in coda al carosello, caricate nello stesso commit del salvataggio */
+let edImgs = [], edVia = new Set(), edNuove = [], edNuoveUrl = [];
+const edTotale = () => edImgs.length - edVia.size + edNuove.length;
 const edThumbs = () => {
   const c = visibili[idx], t = T[L], prima = edImgs.findIndex((x, i) => !edVia.has(i));
-  $('eimgs').innerHTML = edImgs.map((p, i) => `<figure${edVia.has(i) ? ' class="via"' : ''}><img onerror="ripiega(this)" src="${esc((c.__anteprime && c.__anteprime[i]) || p)}" alt=""><button type="button" class="cb" data-ei="${i}" aria-label="${edVia.has(i) ? '↺' : t.npRm}">${edVia.has(i) ? '↺' : '✕'}</button>${i === prima ? `<span>${t.npCov}</span>` : ''}</figure>`).join('');
+  $('eimgs').innerHTML = edImgs.map((p, i) => `<figure${edVia.has(i) ? ' class="via"' : ''}><img onerror="ripiega(this)" src="${esc((c.__anteprime && c.__anteprime[i]) || p)}" alt=""><button type="button" class="cb" data-ei="${i}" aria-label="${edVia.has(i) ? '↺' : t.npRm}">${edVia.has(i) ? '↺' : '✕'}</button>${i === prima ? `<span>${t.npCov}</span>` : ''}</figure>`).join('') +
+    edNuoveUrl.map((u, j) => `<figure><img src="${u}" alt=""><button type="button" class="cb" data-en="${j}" aria-label="${t.npRm}">✕</button><span>${prima < 0 && j === 0 ? t.npCov : t.fNew}</span></figure>`).join('') +
+    `<label class="eadd" for="eadd"><b aria-hidden="true">＋</b><small>${t.fAdd}</small></label>`;
 };
+$('eadd').addEventListener('change', e => {
+  const nf = [...e.target.files].filter(f => /^image\//.test(f.type)); e.target.value = '';
+  edNuove = edNuove.concat(nf); edNuoveUrl = edNuoveUrl.concat(nf.map(f => URL.createObjectURL(f)));
+  $('edm').textContent = ''; edThumbs();
+});
 $('eimgs').addEventListener('click', e => {
+  const bn = e.target.closest('[data-en]');
+  if (bn) {
+    const j = +bn.dataset.en;
+    if (edTotale() <= 1) { $('edm').textContent = T[L].fImgMin; return; }
+    URL.revokeObjectURL(edNuoveUrl[j]); edNuove.splice(j, 1); edNuoveUrl.splice(j, 1);
+    $('edm').textContent = ''; edThumbs(); return;
+  }
   const b = e.target.closest('[data-ei]'); if (!b) return;
   const i = +b.dataset.ei;
   if (edVia.has(i)) edVia.delete(i);
-  else if (edVia.size + 1 >= edImgs.length) { $('edm').textContent = T[L].fImgMin; return; }
+  else if (edTotale() <= 1) { $('edm').textContent = T[L].fImgMin; return; }
   else edVia.add(i);
   $('edm').textContent = ''; edThumbs();
 });
@@ -710,7 +729,7 @@ $('lbe').addEventListener('click', () => {
   $('e_t_en').value = c.en.t; $('e_d_en').value = c.en.d; $('e_g_en').value = c.en.tag.join(', ');
   $('e_link').value = c.link || ''; $('edm').textContent = '';
   $('e_premio').value = c.premio || ''; $('e_data').value = dataDi(c); $('evid').value = ''; $('evrm').checked = false; $('vstato').hidden = !c.video;
-  edImgs = c.imgs && c.imgs.length ? c.imgs.slice() : [c.img]; edVia = new Set(); $('eimgw').hidden = edImgs.length < 2; edThumbs();
+  edImgs = c.imgs && c.imgs.length ? c.imgs.slice() : [c.img]; edVia = new Set(); edNuoveUrl.forEach(u => URL.revokeObjectURL(u)); edNuove = []; edNuoveUrl = []; $('eimgw').hidden = false; edThumbs();
   ['lbt','lbd','lbtags','lblink','lbadm','cm'].forEach(id => $(id).hidden = true);
   $('ed').hidden = false; $('e_t_it').focus();
 });
@@ -731,29 +750,46 @@ $('ed').addEventListener('submit', async e => {
   if (vf && vf.size > 95 * 1024 * 1024) { $('edm').textContent = t.vidBig; return; }
   if ($('evrm').checked && !vf) delete nuovo.video;
   const tolte = edImgs.filter((x, i) => edVia.has(i));
-  if (tolte.length) {
-    const resta = edImgs.filter((x, i) => !edVia.has(i));
+  const nuoveImg = edNuove.slice(), nuoveUrl = edNuoveUrl.slice(), stamp = Date.now().toString(36);
+  const percorsi = nuoveImg.map((x, j) => 'galleria/' + c.id + '/agg-' + stamp + '-' + String(j + 1).padStart(2, '0') + '.jpg');
+  if (tolte.length || nuoveImg.length) {
+    const tenute = edImgs.map((x, i) => i).filter(i => !edVia.has(i));
+    const resta = tenute.map(i => edImgs[i]).concat(percorsi);
     if (!resta.includes(nuovo.img)) nuovo.img = resta[0];
     if (resta.length > 1) nuovo.imgs = resta; else delete nuovo.imgs;
-    if (c.__anteprime) nuovo.__anteprime = c.__anteprime.filter((x, i) => !edVia.has(i));
+    /* anteprime locali finché Pages non ha le immagini nuove */
+    if (c.__anteprime || nuoveImg.length) nuovo.__anteprime = tenute.map(i => (c.__anteprime && c.__anteprime[i]) || edImgs[i]).concat(nuoveUrl);
   }
   $('edm').textContent = t.saving;
   try {
-    if (vf) {
-      $('edm').textContent = t.vidUp.replace('%s', (vf.size / 1048576).toFixed(1));
-      const ext = ((vf.name.match(/\.(mp4|mov|m4v|webm)$/i) || [])[1] || (/quicktime/.test(vf.type) ? 'mov' : /webm/.test(vf.type) ? 'webm' : 'mp4')).toLowerCase();
-      const path = 'galleria/' + c.id + '/video-' + Date.now().toString(36) + '.' + ext;
-      nuovo.video = path;
+    if (vf || nuoveImg.length) {
+      const tree = [];
+      if (vf) {
+        $('edm').textContent = t.vidUp.replace('%s', (vf.size / 1048576).toFixed(1));
+        const ext = ((vf.name.match(/\.(mp4|mov|m4v|webm)$/i) || [])[1] || (/quicktime/.test(vf.type) ? 'mov' : /webm/.test(vf.type) ? 'webm' : 'mp4')).toLowerCase();
+        const path = 'galleria/' + c.id + '/video-' + stamp + '.' + ext;
+        nuovo.video = path;
+        const bl = await ghJ('/git/blobs', {method: 'POST', body: JSON.stringify({content: await blob64(vf), encoding: 'base64'})});
+        tree.push({path, mode: '100644', type: 'blob', sha: bl.sha});
+      }
+      if (nuoveImg.length) $('edm').textContent = t.fImgW;
+      for (let j = 0; j < nuoveImg.length; j++) {
+        const x = await comeJpeg(nuoveImg[j]);
+        const bl = await ghJ('/git/blobs', {method: 'POST', body: JSON.stringify({content: x.b64, encoding: 'base64'})});
+        tree.push({path: percorsi[j], mode: '100644', type: 'blob', sha: bl.sha});
+      }
       const ref = await ghJ('/git/ref/heads/main');
       const base = await ghJ('/git/commits/' + ref.object.sha);
       const f = await ghJ('/contents/' + FILE + '?ref=main');
       const lista = JSON.parse(b64d(f.content)).map(x => x.id === c.id ? nuovo : x);
-      const bl = await ghJ('/git/blobs', {method: 'POST', body: JSON.stringify({content: await blob64(vf), encoding: 'base64'})});
-      const tr = await ghJ('/git/trees', {method: 'POST', body: JSON.stringify({base_tree: base.tree.sha, tree: [{path, mode: '100644', type: 'blob', sha: bl.sha}, {path: FILE, mode: '100644', type: 'blob', content: serializza(lista)}]})});
-      const cm = await ghJ('/git/commits', {method: 'POST', body: JSON.stringify({message: 'Video per il post: ' + nuovo.it.t, tree: tr.sha, parents: [ref.object.sha]})});
+      tree.push({path: FILE, mode: '100644', type: 'blob', content: serializza(lista)});
+      const tr = await ghJ('/git/trees', {method: 'POST', body: JSON.stringify({base_tree: base.tree.sha, tree})});
+      const msg = (vf ? 'Video' : 'Immagini aggiunte') + ' per il post: ' + nuovo.it.t;
+      const cm = await ghJ('/git/commits', {method: 'POST', body: JSON.stringify({message: msg, tree: tr.sha, parents: [ref.object.sha]})});
       const r = await gh('/git/refs/heads/main', {method: 'PATCH', body: JSON.stringify({sha: cm.sha, force: false})});
       if (!r.ok) throw new Error(r.status === 422 ? 'conflitto' : 'GitHub ' + r.status);
-      nuovo.__vlocal = URL.createObjectURL(vf);
+      if (vf) nuovo.__vlocal = URL.createObjectURL(vf);
+      edNuove = []; edNuoveUrl = [];
       CONTENUTI = lista.map(x => x.id === c.id ? nuovo : x);
       try { const f2 = await ghJ('/contents/' + FILE + '?ref=main'); sha = f2.sha; } catch (er) {}
     } else {
