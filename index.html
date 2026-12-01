@@ -1092,8 +1092,9 @@ carica().then(() => { render(); aggiornaFooter(); apriDaIndirizzo(); });
    ricarica dati/contenuti.json e ridisegna le schede se è cambiato qualcosa; se è uscita una
    nuova versione di index.html ricarica la pagina. Mai mentre un foglio/modulo è aperto,
    si sta ordinando o scrivendo: in quel caso riprova al giro dopo.                         */
-let firmaBase = null, controllo = false;
-const firma = d => [...d.querySelectorAll('script:not([src]),style')].map(x => x.textContent).join('\u0001');
+let controllo = false;
+/* testo di script e stili inline; quelli aggiunti da Google (GA, accesso) non contano: conta solo se un blocco della versione online manca qui */
+const firma = d => [...d.querySelectorAll('script:not([src]),style')].map(x => x.textContent);
 const libero = () => !document.querySelector('.lb.on') && !ordGrid && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
 const controlla = async () => {
   if (controllo || document.hidden || !libero()) return;
@@ -1102,10 +1103,9 @@ const controlla = async () => {
     /* nuova versione del sito? */
     const r = await fetch(location.pathname + '?v=' + Date.now(), {cache: 'no-store'});
     if (r.ok) {
-      const nuova = firma(new DOMParser().parseFromString(await r.text(), 'text/html'));
-      if (firmaBase === null) firmaBase = firma(document);
-      if (nuova !== firmaBase) {
-        const k = 'itavix-ricarica', h = nuova.length + ':' + nuova.slice(-200);
+      const online = firma(new DOMParser().parseFromString(await r.text(), 'text/html')), qui = new Set(firma(document));
+      if (online.some(x => !qui.has(x))) {
+        const tutto = online.join('\u0001'), k = 'itavix-ricarica', h = tutto.length + ':' + tutto.slice(-200);
         let gia = null; try { gia = sessionStorage.getItem(k); } catch (e) {}
         if (gia !== h && libero()) { try { sessionStorage.setItem(k, h); } catch (e) {} location.reload(); return; }
       }
