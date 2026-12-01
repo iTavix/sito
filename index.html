@@ -1087,6 +1087,40 @@ vai();
 apriDaIndirizzo();
 carica().then(() => { render(); aggiornaFooter(); apriDaIndirizzo(); });
 
+/* ================= AGGIORNAMENTO AUTOMATICO =================
+   Senza ⌘R: ogni minuto (e quando si torna sulla pagina o sull'app dalla schermata Home)
+   ricarica dati/contenuti.json e ridisegna le schede se è cambiato qualcosa; se è uscita una
+   nuova versione di index.html ricarica la pagina. Mai mentre un foglio/modulo è aperto,
+   si sta ordinando o scrivendo: in quel caso riprova al giro dopo.                         */
+let firmaBase = null, controllo = false;
+const firma = d => [...d.querySelectorAll('script:not([src]),style')].map(x => x.textContent).join('\u0001');
+const libero = () => !document.querySelector('.lb.on') && !ordGrid && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
+const controlla = async () => {
+  if (controllo || document.hidden || !libero()) return;
+  controllo = true;
+  try {
+    /* nuova versione del sito? */
+    const r = await fetch(location.pathname + '?v=' + Date.now(), {cache: 'no-store'});
+    if (r.ok) {
+      const nuova = firma(new DOMParser().parseFromString(await r.text(), 'text/html'));
+      if (firmaBase === null) firmaBase = firma(document);
+      if (nuova !== firmaBase) {
+        const k = 'itavix-ricarica', h = nuova.length + ':' + nuova.slice(-200);
+        let gia = null; try { gia = sessionStorage.getItem(k); } catch (e) {}
+        if (gia !== h && libero()) { try { sessionStorage.setItem(k, h); } catch (e) {} location.reload(); return; }
+      }
+    }
+    /* post nuovi, modificati o eliminati? */
+    const prima = JSON.stringify(CONTENUTI), adm = admin();
+    await carica();
+    if (libero() && (JSON.stringify(CONTENUTI) !== prima || admin() !== adm)) { render(); aggiornaFooter(); }
+  } catch (e) {} finally { controllo = false; }
+};
+setInterval(controlla, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) controlla(); });
+addEventListener('pageshow', e => { if (e.persisted) controlla(); });
+addEventListener('focus', controlla);
+
 }
 </script>
 <!-- ================= GOOGLE ANALYTICS + CONSENSO =================
