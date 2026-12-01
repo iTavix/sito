@@ -59,6 +59,7 @@ h1{font-size:clamp(40px,6vw,64px);line-height:1.03;letter-spacing:-.04em;margin:
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font:600 17px var(--f);text-decoration:none;border:1px solid var(--rim);cursor:pointer;color:var(--ink);background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 0 var(--hl),0 4px 16px rgb(0 0 0/.08);transition:transform .2s}
 .btn:active{transform:scale(.96)}
 .btn.p{background:linear-gradient(180deg,#ff2d38,var(--red));color:#fff;border-color:rgb(255 255 255/.35)}
+#lblink{display:flex;flex-wrap:wrap;gap:10px}
 .fig{position:relative;display:block;width:max-content;max-width:100%;justify-self:center;text-decoration:none;color:inherit;border-radius:28px;overflow:hidden;box-shadow:0 24px 50px rgb(0 0 0/.18)}
 .fig img{display:block;background:#fff;opacity:0;transform:scale(.96);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}.fig img.on{opacity:1;transform:none}
 .hcap{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px);font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.hcap:empty{display:none}
@@ -577,7 +578,9 @@ const show = () => {
   dispatchEvent(new CustomEvent('itavix-post', {detail: {id: c.id, t: (c.it && c.it.t) || x.t}}));
   $('lbd').textContent = x.d;
   $('lbtags').innerHTML = x.tag.map(g => `<span>${esc(g)}</span>`).join('');
-  $('lblink').innerHTML = c.link ? `<a class="btn p" href="${esc(c.link)}" rel="noopener">${t.open}</a>` : '';
+  // pulsanti: etichetta propria facoltativa (btn / btn2 = {it, en}) e secondo link facoltativo (link2)
+  $('lblink').innerHTML = (c.link ? `<a class="btn p" href="${esc(c.link)}" rel="noopener">${esc((c.btn && c.btn[L]) || t.open)}</a>` : '') +
+    (c.link2 ? `<a class="btn" href="${esc(c.link2)}" rel="noopener">${esc((c.btn2 && c.btn2[L]) || t.open)}</a>` : '');
   $('lbc').textContent = `${idx+1} ${t.of} ${visibili.length}`;
   $('lbm').textContent = '';
   chiudiEd();

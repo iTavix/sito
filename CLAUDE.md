@@ -14,7 +14,7 @@ https://claude.ai/artifact/NDDxWbXxkmyKw31NFoVWuF
 - Stile iOS 27 / Liquid Glass: classe `.glass` (blur + saturate, bordo chiaro, highlight interno), raggi grandi, capsule
 - Chiaro/scuro automatico con `light-dark()`; rispetta `prefers-reduced-motion` e `prefers-reduced-transparency`
 - Bilingue IT/EN: testi della pagina nell'oggetto `T`, post della galleria in `dati/contenuti.json` (campi `it` e `en`)
-- Solo contenuti LEGO (richiesta dell'utente: niente ebook o altro)
+- Contenuti LEGO + l'ebook "Human in the Loop" tra gli Strumenti (richiesta dell'utente 30/11/2026; il 28/11 l'ebook era stato tolto)
 - Motion stile Apple (blocco MOTION nello script): titolo parola per parola, entrate a cascata con IntersectionObserver
   (classe `.rv` → `.in`, tolta dopo 2 s), logo hero che si allontana e riquadro contatti che si avvicina allo scroll.
   Nel pannello di anteprima di Claude la pagina risulta `hidden` e le transizioni restano ferme: verificare con i valori calcolati
@@ -31,7 +31,7 @@ https://claude.ai/artifact/NDDxWbXxkmyKw31NFoVWuF
 ## Post della galleria
 `dati/contenuti.json`, un post per riga: `id` unico, `tipo` (Post | LEGO Ideas | MOC | Strumento), `img` (obbligatoria:
 `post/` per i post IG, `img/` per il resto, JPEG q80), `fit:'contain'` per foto orizzontali, `imgs` facoltativo (tutte le slide di un carosello: la scheda mostra 1/N e il foglio
-le fa sfogliare; `img` resta la copertina), `link` facoltativo, `premio` facoltativo (nastro viola in angolo, es. "Grand Prize": su scheda, foglio e Home),
+le fa sfogliare; `img` resta la copertina), `link` facoltativo (`btn` = {it,en} etichetta propria del pulsante; `link2` + `btn2` secondo pulsante, es. ebook: Amazon + quiz), `premio` facoltativo (nastro viola in angolo, es. "Grand Prize": su scheda, foglio e Home),
 `video` facoltativo (`galleria/<id>/video-*.mp4|mov|webm`, caricato dal modulo Modifica: ultima slide del foglio, ▶ sulla scheda), testi `it`/`en` (`t`, `d`, `tag`).
 `data` facoltativo (AAAA-MM-GG; per i post dell'app vale la data a inizio `id`): ogni sezione è ordinata dal più recente, i post senza data restano in fondo nell'ordine del file. Si imposta in Modifica e in Nuovo post (così si caricano post vecchi senza stravolgere l'ordine).
 Niente immagini segnaposto: ogni scheda usa l'immagine vera del progetto. Il sito legge il file con `?v=` per saltare la cache di Pages.
