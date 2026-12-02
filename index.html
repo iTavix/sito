@@ -251,6 +251,20 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
 .card .meta .sub,.tile p{margin:0;color:var(--mute);font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .ph{border-radius:0}.tile .tx{display:block}.tile .ar{display:none}
 @media(max-width:600px){.card,.tile{border-radius:22px;padding:0}.card .thumb,.tile .ph{border-radius:0}.card .meta,.tile .tx{padding:14px 14px 16px}.card .meta h3,.tile h3{font-size:16px;margin-bottom:5px}.card .meta .ey,.tile .ey{font-size:12px;margin-bottom:4px}.card .meta .sub,.tile p{display:block;font-size:13px}}
+/* foglio del post su telefono (video dell'utente 02/12/2026): su iPhone il foglio scorreva di lato quando si
+   sfogliavano le immagini col dito (immagine e ✕ tagliate a sinistra, commenti fuori dal bordo destro).
+   Niente scorrimento laterale, il dito in orizzontale sull'immagine cambia solo slide; immagine a tutta
+   larghezza senza bande grigie; puntini su una capsula scura, quello attivo allungato: visibili anche su fondo bianco */
+#lb .sheet{overflow-x:hidden;overscroll-behavior:contain}
+#lb .sheet .thumb{touch-action:pan-y;min-width:0}
+#lb .sheet .thumb img{min-width:0;max-width:100%}
+.dots{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);flex-wrap:wrap;gap:5px;padding:5px 8px;border-radius:999px;background:rgb(0 0 0/.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.dots i{width:6px;height:6px;background:rgb(255 255 255/.5);box-shadow:none;transition:width .2s}
+.dots i.on{background:#fff;width:16px;border-radius:3px}
+@media(max-width:600px){
+  #lb .sheet .thumb{max-height:none}
+  #lb .sheet .thumb img{width:100%;height:auto;max-height:70vh}
+}
 </style>
 </head>
 <body>
