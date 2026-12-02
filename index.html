@@ -256,14 +256,19 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
    Niente scorrimento laterale, il dito in orizzontale sull'immagine cambia solo slide; immagine a tutta
    larghezza senza bande grigie; puntini su una capsula scura, quello attivo allungato: visibili anche su fondo bianco */
 #lb .sheet{overflow-x:hidden;overscroll-behavior:contain}
-#lb .sheet .thumb{touch-action:pan-y;min-width:0}
+#lb .sheet .thumb{min-width:0;align-items:stretch}
 #lb .sheet .thumb img{min-width:0;max-width:100%}
+#lbimg .trk{display:flex;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#lbimg .trk::-webkit-scrollbar{display:none}
+#lbimg .sld{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+#lbimg .sld img{width:100%;height:auto;max-height:calc(100vh - 48px);object-fit:contain}
+#lbimg .sld video{display:block;width:100%}
 .dots{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);flex-wrap:wrap;gap:5px;padding:5px 8px;border-radius:999px;background:rgb(0 0 0/.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .dots i{width:6px;height:6px;background:rgb(255 255 255/.5);box-shadow:none;transition:width .2s}
 .dots i.on{background:#fff;width:16px;border-radius:3px}
 @media(max-width:600px){
   #lb .sheet .thumb{max-height:none}
-  #lb .sheet .thumb img{width:100%;height:auto;max-height:70vh}
+  #lb .sheet .thumb img,#lbimg .sld img{width:100%;height:auto;max-height:70vh}
 }
 </style>
 </head>
@@ -580,16 +585,35 @@ const lb = $('lb');
 let lastFocus = null;
 let si = 0;
 const slides = c => [...(c.imgs && c.imgs.length ? c.imgs : [c.img]), ...(c.video ? [c.video] : [])];
+/* carosello del foglio: tutte le slide in fila in una striscia che scorre col dito (scroll-snap), costruita UNA volta
+   per post. Prima ogni swipe ricreava l'immagine da zero: riquadro vuoto finché caricava e testo che saltava. */
+const trk = () => $('lbimg').querySelector('.trk');
+let meta = -1; /* slide di arrivo di uno scorrimento fatto dalle frecce: intanto lo scroll non sposta i puntini */
+const precarica = k => { const t = trk(); if (!t) return; [k, k + 1, k - 1].forEach(j => { const im = t.children[j] && t.children[j].querySelector('img'); if (im) im.loading = 'eager'; }); };
+const segnaPunto = k => { si = k; $('lbimg').querySelectorAll('.dots i').forEach((d, j) => d.classList.toggle('on', j === k)); precarica(k); };
+const costruisciSlide = () => {
+  const c = visibili[idx], sl = slides(c); si = 0;
+  const una = (p, k) => isVideo(p) ? `<video src="${esc(c.__vlocal || p)}" poster="${esc(c.img)}" controls playsinline preload="metadata"></video>`
+    : thumb(Object.assign({}, c, {img: p})).replace('loading="lazy"', k < 2 ? 'loading="eager"' : 'loading="lazy"');
+  $('lbimg').innerHTML = `<div class="trk">${sl.map((p, k) => `<div class="sld">${una(p, k)}</div>`).join('')}</div>` + nastro(c) + (sl.length > 1 ? `<button class="sl p" type="button" aria-label="‹">‹</button><button class="sl n" type="button" aria-label="›">›</button><div class="dots">${sl.map((_, k) => `<i class="${k === 0 ? 'on' : ''}"></i>`).join('')}</div>` : '');
+  const t = trk(); t.scrollLeft = 0;
+  let raf = 0;
+  t.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const k = Math.round(t.scrollLeft / Math.max(1, t.clientWidth)); if (meta >= 0) { if (k === meta) meta = -1; return; } if (k !== si) segnaPunto(Math.max(0, Math.min(sl.length - 1, k))); }); }, {passive: true});
+  t.addEventListener('touchstart', () => { meta = -1; }, {passive: true});
+};
 const mostraSlide = i => {
-  const c = visibili[idx], sl = slides(c);
-  si = (i + sl.length) % sl.length;
-  const p = sl[si];
-  $('lbimg').innerHTML = (isVideo(p) ? `<video src="${esc(c.__vlocal || p)}" poster="${esc(c.img)}" controls playsinline preload="metadata"></video>` : thumb(Object.assign({}, c, {img: p}))) + nastro(c) + (sl.length > 1 ? `<button class="sl p" type="button" aria-label="‹">‹</button><button class="sl n" type="button" aria-label="›">›</button><div class="dots">${sl.map((_, k) => `<i class="${k === si ? 'on' : ''}"></i>`).join('')}</div>` : '');
+  const t = trk(), n = t ? t.children.length : 1; if (!t) return;
+  const k = (i + n) % n, salto = Math.abs(k - si) > 1;
+  meta = k;
+  t.scrollTo({left: k * t.clientWidth, behavior: salto ? 'auto' : 'smooth'});
+  segnaPunto(k);
+  /* se il browser non anima lo scorrimento, ci si arriva comunque */
+  setTimeout(() => { if (trk() === t && meta === k) { meta = -1; t.scrollLeft = k * t.clientWidth; } }, 650);
 };
 $('lbimg').addEventListener('click', e => { const b = e.target.closest('.sl'); if (b) { e.stopPropagation(); mostraSlide(si + (b.classList.contains('n') ? 1 : -1)); } });
 const show = () => {
   const c = visibili[idx], x = txt(c), t = T[L];
-  mostraSlide(0);
+  costruisciSlide();
   $('lbk').innerHTML = esc(t.tipi[c.tipo]) + (dataDi(c) ? ` <time datetime="${esc(dataDi(c))}">· ${esc(fmtData(dataDi(c), 1))}</time>` : '');
   $('lbt').textContent = x.t;
   dispatchEvent(new CustomEvent('itavix-post', {detail: {id: c.id, t: (c.it && c.it.t) || x.t}}));
@@ -628,7 +652,7 @@ document.addEventListener('keydown', e => {
 let tx = null;
 let suImg = false;
 lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; suImg = !!e.target.closest('#lbimg'); }, {passive:true});
-lb.addEventListener('touchend', e => { if (tx === null || !$('ed').hidden) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) <= 60) return; const multi = slides(visibili[idx]).length > 1; if (suImg && multi) mostraSlide(si + (dx < 0 ? 1 : -1)); else step(dx < 0 ? 1 : -1); });
+lb.addEventListener('touchend', e => { if (tx === null || !$('ed').hidden) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) <= 60) return; const multi = slides(visibili[idx]).length > 1; if (suImg && multi) return; /* sull'immagine scorre la striscia (nativo) */ step(dx < 0 ? 1 : -1); });
 
 /* ================= AREA RISERVATA: modifica ed eliminazione dei post =================
    Il sito è statico: i post stanno in dati/contenuti.json nel repository GitHub.
