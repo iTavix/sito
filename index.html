@@ -222,7 +222,7 @@ nav a[aria-current=page]{background:var(--fill)}
 .tile .tx{padding:14px 10px 8px;display:flex;align-items:end;justify-content:space-between;gap:10px}
 .tile h3{margin:0 0 2px;font-size:20px;letter-spacing:-.02em}.tile p{margin:0;color:var(--mute);font-size:14px}
 .tile .ar{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--fill);font-size:16px}
-.tile .ph{position:relative}.tile .ph img.gx{position:absolute;inset:0;opacity:0;transition:opacity .9s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.tile .ph img.gx.on{opacity:1}@media(prefers-reduced-motion:reduce){.tile .ph img.gx{transition:none}}
+.tile .ph{position:relative}.tile .ph img.gx{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.tile .ph img.gx.on{opacity:1}@media(prefers-reduced-motion:reduce){.tile .ph img.gx{transition:none}}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--tint);text-decoration:none;font-weight:600;font-size:15px;min-height:44px;margin-bottom:6px}
 @media(max-width:1100px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.tile{border-radius:24px;padding:6px}.tile .ph{border-radius:18px}.tile h3{font-size:16px}.tile p{display:none}.tile .ar{display:none}}
@@ -1078,7 +1078,7 @@ render = () => { render0(); anima(); eroe(); };
 
 /* ===== HOME: riquadri Galleria e Rebrickable a rotazione (richiesta dell'utente 03/12/2026) =====
    Ognuno parte SEMPRE dall'ultimo pubblicato e poi mostra a caso tutti gli altri della sezione, ognuno una
-   volta prima di ricominciare. Cambio ogni 4 s con dissolvenza; fermo se la Home non si vede o la pagina è
+   volta prima di ricominciare. Ogni immagine resta 7–11 s (tempo a caso, così i due riquadri non cambiano mai insieme), dissolvenza lenta di 1,6 s; fermo se la Home non si vede o la pagina è
    nascosta. Se arrivano schede nuove (aggiornamento automatico) riparte dal nuovo ultimo.
    - Galleria (Post): l'ultimo = data più recente; a pari data il primo nel file, dove l'app mette i post nuovi.
    - Rebrickable (MOC): le MOC non hanno data → l'ultima = la prima della sezione (ordine `ord` di diTipo). */
@@ -1110,7 +1110,7 @@ const giraTile = (pagina, primo, lista) => {
       if (!b.isConnected) return;
       b.appendChild(nuova);
       requestAnimationFrame(() => requestAnimationFrame(() => nuova.classList.add('on')));
-      setTimeout(() => { [...b.querySelectorAll('img')].filter(x => x !== nuova).forEach(x => x.remove()); nuova.classList.remove('gx', 'on'); }, 950);
+      setTimeout(() => { [...b.querySelectorAll('img')].filter(x => x !== nuova).forEach(x => x.remove()); nuova.classList.remove('gx', 'on'); }, 1700);
       if (coda[pos + 1]) new Image().src = coda[pos + 1];
     };
     nuova.onerror = () => ripiega(nuova);
@@ -1124,9 +1124,9 @@ const giri = [
     () => CONTENUTI.filter(c => c.tipo === 'Post' && c.img)),
   giraTile('rebrickable', ps => ps[0], () => diTipo('MOC').filter(c => c.img))
 ];
-// i due riquadri cambiano sfalsati di 2 s, non insieme
-setInterval(giri[0].avanti, 4000);
-setTimeout(() => setInterval(giri[1].avanti, 4000), 2000);
+// permanenza a caso tra 7 e 11 s per ogni cambio e partenze diverse: i riquadri non vanno mai a tempo tra loro
+const ciclo = (g, primaVolta) => setTimeout(() => { g.avanti(); ciclo(g, 0); }, primaVolta || 7000 + Math.random() * 4000);
+ciclo(giri[0], 8000); ciclo(giri[1], 12500);
 const galHome = () => giri.forEach(g => g.prepara());
 { const a0 = applyT, r0 = render; applyT = () => { a0(); galHome(); }; render = () => { r0(); galHome(); }; }
 
