@@ -1076,25 +1076,25 @@ const applyT0 = applyT, render0 = render;
 applyT = () => { applyT0(); parole(); anima(); };
 render = () => { render0(); anima(); eroe(); };
 
-/* ===== HOME: riquadro Galleria a rotazione (richiesta dell'utente 03/12/2026) =====
-   Parte SEMPRE dall'ultimo post pubblicato (data più recente; a pari data il primo nel file, dove l'app
-   mette i post nuovi), poi mostra a caso tutti gli altri post della galleria, ognuno una volta prima di
-   ricominciare. Cambio ogni 4 s con dissolvenza; fermo se la Home non si vede o la pagina è nascosta.
-   Se arrivano post nuovi (aggiornamento automatico) riparte dal nuovo ultimo. */
-const galHome = (() => {
+/* ===== HOME: riquadri Galleria e Rebrickable a rotazione (richiesta dell'utente 03/12/2026) =====
+   Ognuno parte SEMPRE dall'ultimo pubblicato e poi mostra a caso tutti gli altri della sezione, ognuno una
+   volta prima di ricominciare. Cambio ogni 4 s con dissolvenza; fermo se la Home non si vede o la pagina è
+   nascosta. Se arrivano schede nuove (aggiornamento automatico) riparte dal nuovo ultimo.
+   - Galleria (Post): l'ultimo = data più recente; a pari data il primo nel file, dove l'app mette i post nuovi.
+   - Rebrickable (MOC): le MOC non hanno data → l'ultima = la prima della sezione (ordine `ord` di diTipo). */
+const giraTile = (pagina, primo, lista) => {
   let coda = [], pos = 0, firmaG = '';
   const mescola = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const posts = () => CONTENUTI.filter(c => c.tipo === 'Post' && c.img);
-  const box = () => document.querySelector('#tiles a[href="#galleria"] .ph');
+  const box = () => document.querySelector(`#tiles a[href="#${pagina}"] .ph`);
   const metti = (im, u) => { im.setAttribute('onerror', 'ripiega(this)'); delete im.dataset.rf; im.classList.remove('contain'); im.src = u; };
   const prepara = () => {
-    const ps = posts(), b = box(); if (!b) return;
+    const ps = lista(), b = box(); if (!b) return;
     const im = b.querySelector('img');
     if (!ps.length) { if (im) im.removeAttribute('src'); return; }  // dati non ancora caricati: niente immagine fissa
     const f = ps.map(c => c.id + c.img).join('|');
     if (f !== firmaG) {
       firmaG = f;
-      const u = ps.map((c, i) => [c, i]).sort((a, b) => (dataDi(b[0]) || '').localeCompare(dataDi(a[0]) || '') || a[1] - b[1])[0][0];
+      const u = primo(ps);
       coda = [u.img, ...mescola(ps.filter(c => c !== u).map(c => c.img))]; pos = 0;
     }
     [...b.querySelectorAll('img')].slice(1).forEach(x => x.remove());
@@ -1116,9 +1116,18 @@ const galHome = (() => {
     nuova.onerror = () => ripiega(nuova);
     nuova.src = coda[pos];
   };
-  setInterval(avanti, 4000);
-  return prepara;
-})();
+  return {prepara, avanti};
+};
+const giri = [
+  giraTile('galleria',
+    ps => ps.map((c, i) => [c, i]).sort((a, b) => (dataDi(b[0]) || '').localeCompare(dataDi(a[0]) || '') || a[1] - b[1])[0][0],
+    () => CONTENUTI.filter(c => c.tipo === 'Post' && c.img)),
+  giraTile('rebrickable', ps => ps[0], () => diTipo('MOC').filter(c => c.img))
+];
+// i due riquadri cambiano sfalsati di 2 s, non insieme
+setInterval(giri[0].avanti, 4000);
+setTimeout(() => setInterval(giri[1].avanti, 4000), 2000);
+const galHome = () => giri.forEach(g => g.prepara());
 { const a0 = applyT, r0 = render; applyT = () => { a0(); galHome(); }; render = () => { r0(); galHome(); }; }
 
 /* ================= COMMENTI =================
