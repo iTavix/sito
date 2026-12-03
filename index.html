@@ -222,6 +222,7 @@ nav a[aria-current=page]{background:var(--fill)}
 .tile .tx{padding:14px 10px 8px;display:flex;align-items:end;justify-content:space-between;gap:10px}
 .tile h3{margin:0 0 2px;font-size:20px;letter-spacing:-.02em}.tile p{margin:0;color:var(--mute);font-size:14px}
 .tile .ar{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--fill);font-size:16px}
+.tile .ph{position:relative}.tile .ph img.gx{position:absolute;inset:0;opacity:0;transition:opacity .9s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.tile .ph img.gx.on{opacity:1}@media(prefers-reduced-motion:reduce){.tile .ph img.gx{transition:none}}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--tint);text-decoration:none;font-weight:600;font-size:15px;min-height:44px;margin-bottom:6px}
 @media(max-width:1100px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.tile{border-radius:24px;padding:6px}.tile .ph{border-radius:18px}.tile h3{font-size:16px}.tile p{display:none}.tile .ar{display:none}}
@@ -1074,6 +1075,51 @@ if (!FERMO) {
 const applyT0 = applyT, render0 = render;
 applyT = () => { applyT0(); parole(); anima(); };
 render = () => { render0(); anima(); eroe(); };
+
+/* ===== HOME: riquadro Galleria a rotazione (richiesta dell'utente 03/12/2026) =====
+   Parte SEMPRE dall'ultimo post pubblicato (data più recente; a pari data il primo nel file, dove l'app
+   mette i post nuovi), poi mostra a caso tutti gli altri post della galleria, ognuno una volta prima di
+   ricominciare. Cambio ogni 4 s con dissolvenza; fermo se la Home non si vede o la pagina è nascosta.
+   Se arrivano post nuovi (aggiornamento automatico) riparte dal nuovo ultimo. */
+const galHome = (() => {
+  let coda = [], pos = 0, firmaG = '';
+  const mescola = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const posts = () => CONTENUTI.filter(c => c.tipo === 'Post' && c.img);
+  const box = () => document.querySelector('#tiles a[href="#galleria"] .ph');
+  const metti = (im, u) => { im.setAttribute('onerror', 'ripiega(this)'); delete im.dataset.rf; im.classList.remove('contain'); im.src = u; };
+  const prepara = () => {
+    const ps = posts(), b = box(); if (!b) return;
+    const im = b.querySelector('img');
+    if (!ps.length) { if (im) im.removeAttribute('src'); return; }  // dati non ancora caricati: niente immagine fissa
+    const f = ps.map(c => c.id + c.img).join('|');
+    if (f !== firmaG) {
+      firmaG = f;
+      const u = ps.map((c, i) => [c, i]).sort((a, b) => (dataDi(b[0]) || '').localeCompare(dataDi(a[0]) || '') || a[1] - b[1])[0][0];
+      coda = [u.img, ...mescola(ps.filter(c => c !== u).map(c => c.img))]; pos = 0;
+    }
+    [...b.querySelectorAll('img')].slice(1).forEach(x => x.remove());
+    if (im) metti(im, coda[pos]);
+    if (coda[pos + 1]) new Image().src = coda[pos + 1];
+  };
+  const avanti = () => {
+    const b = box(); if (!b || coda.length < 2 || document.hidden || !b.offsetParent) return;
+    pos++;
+    if (pos >= coda.length) { const ora = coda[coda.length - 1]; coda = mescola(coda.slice()); if (coda[0] === ora) coda.push(coda.shift()); pos = 0; }
+    const nuova = new Image(); nuova.alt = ''; nuova.className = 'gx';
+    nuova.onload = () => {
+      if (!b.isConnected) return;
+      b.appendChild(nuova);
+      requestAnimationFrame(() => requestAnimationFrame(() => nuova.classList.add('on')));
+      setTimeout(() => { [...b.querySelectorAll('img')].filter(x => x !== nuova).forEach(x => x.remove()); nuova.classList.remove('gx', 'on'); }, 950);
+      if (coda[pos + 1]) new Image().src = coda[pos + 1];
+    };
+    nuova.onerror = () => ripiega(nuova);
+    nuova.src = coda[pos];
+  };
+  setInterval(avanti, 4000);
+  return prepara;
+})();
+{ const a0 = applyT, r0 = render; applyT = () => { a0(); galHome(); }; render = () => { r0(); galHome(); }; }
 
 /* ================= COMMENTI =================
    Salvati da un Worker Cloudflare (sorgente in _worker/worker.js, KV "itavix-commenti").
