@@ -4,7 +4,7 @@
 //  POST   /c {id, n, t, w}             nuovo commento (w = campo trappola per i bot, deve restare vuoto)
 //  DELETE /c {id, k}                   elimina un commento: serve il token GitHub dell'Area riservata
 //                                      (header Authorization: Bearer …) con permesso di scrittura su iTavix/sito
-const ORIGINS = ['https://itavix.github.io'];
+const ORIGINS = ['https://tavix.it', 'https://www.tavix.it', 'https://itavix.github.io'];
 const REPO = 'iTavix/sito';
 const MAX = 300;
 
