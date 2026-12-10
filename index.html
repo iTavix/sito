@@ -259,6 +259,8 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
 #lb .sheet{overflow-x:hidden;overscroll-behavior:contain}
 #lb .sheet .thumb{min-width:0;align-items:stretch}
 #lb .sheet .thumb img{min-width:0;max-width:100%}
+/* Computer e iPad: la descrizione lunga scorre dentro la sua colonna (il foglio ha altezza fissa) */
+@media(min-width:601px){#lb .info{max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain}}
 #lbimg .trk{display:flex;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 #lbimg .trk::-webkit-scrollbar{display:none}
 #lbimg .sld{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
