@@ -78,3 +78,7 @@ GA4 proprietà "Sito iTavix" (account Analytics dell'utente), ID misurazione `G-
 
 ## Statistiche (Area riservata)
 In modalità modifica il footer mostra "📊 Statistiche": foglio `#st` con i dati GA4 (proprietà 566320524) letti dal browser con l'API Analytics Data (`batchRunReports` + `runRealtimeReport`). Accesso con l'account Google dell'utente via Google Identity Services (client OAuth web del progetto Cloud `itavix-statistiche`, origini itavix.github.io, tavix.it, www.tavix.it e localhost:8796, app in modalità Test con l'utente come unico utente di prova, scope analytics.readonly): nessuna chiave nel sito, `accounts.google.com/gsi/client` si carica solo in modalità modifica. Token in sessionStorage `itavix-ga-at`. Post aperti nel foglio = page_view `/sito/<sezione>/<id>` col titolo IT (evento `itavix-post` lanciato da `show()`), così la dashboard mostra i post più aperti.
+
+## Veste natalizia (24–31/12/2026)
+Si spegne da sola il 1° gennaio 2027 (`FINE` nello script in cima a `index.html`, ora del visitatore). Prova: `?natale=1` accesa sempre, `?natale=0` spenta.
+Comprende: colori invernali (`html.natale`), neve su canvas `#neve` dietro alle schede (più tenue nel tema scuro, ferma con "Riduci movimento"), cappello SVG infilato di sbieco sulla "X" del logo nella barra (scelta dell'utente: niente lucine; `logo-sm.png` resta l'originale), titolo "Buone feste…" e progetti natalizi (`NATALIZI`) nell'immagine grande della Home.

@@ -10,6 +10,21 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="iTavix">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>
+/* ===== VESTE NATALIZIA (richiesta dell'utente 24/12/2026) =====
+   Attiva fino al 31/12/2026 compreso, poi si spegne da sola (ora del visitatore).
+   Per rifarla: cambiare FINE. Prova: ?natale=1 la accende sempre, ?natale=0 la spegne. */
+{
+  const FINE = new Date(2027, 0, 1), q = new URLSearchParams(location.search).get('natale');
+  window.NATALE = q === '1' || (q !== '0' && new Date() < FINE);
+  if (NATALE) {
+    document.documentElement.classList.add('natale');
+    document.querySelector('meta[name=theme-color][media*=light]').content = '#dfe9f5';
+    document.querySelector('meta[name=theme-color][media*=dark]').content = '#050b16';
+    if (q !== '1') document.addEventListener('visibilitychange', () => { if (!document.hidden && new Date() >= FINE) location.reload(); });
+  }
+}
+</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -273,6 +288,12 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
   #lb .sheet .thumb{max-height:none}
   #lb .sheet .thumb img,#lbimg .sld img{width:100%;height:auto;max-height:70vh}
 }
+/* veste natalizia: cielo d'inverno, neve dietro alle schede, cappello sul logo */
+html.natale{--bg:light-dark(#dfe9f5,#050b16);--mute:light-dark(#5b6470,#98a2b0)}
+.natale body::before{background:radial-gradient(42% 36% at 10% 6%,light-dark(rgb(227 0 11/.20),rgb(227 0 11/.30)),transparent 70%),radial-gradient(40% 36% at 92% 14%,light-dark(rgb(0 133 60/.24),rgb(0 133 60/.36)),transparent 70%),radial-gradient(46% 40% at 72% 88%,light-dark(rgb(227 0 11/.13),rgb(227 0 11/.20)),transparent 70%),radial-gradient(38% 32% at 8% 78%,light-dark(rgb(0 133 60/.18),rgb(0 133 60/.26)),transparent 70%)}
+#neve{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none}
+.natale .logo{position:relative}
+.logo .cappello{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 </style>
 </head>
 <body>
@@ -515,6 +536,12 @@ const PIL_IMG = ['post/dune.jpg','img/ideas-batmobile.jpg','img/tool-brick-grid-
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+/* veste natalizia: titolo della Home e progetti di Natale (MOC e LEGO Ideas) nell'immagine grande */
+const NATALIZI = ['tata-barn', 'winter-town-hall', 'steam-train', 'santas-post-office', 'mandos-sleigh', 'cola-60282', 'double-40565'];
+if (NATALE) {
+  Object.assign(T.it, {h1: 'Buone feste, un mattoncino alla volta.'});
+  Object.assign(T.en, {h1: 'Happy holidays, one brick at a time.'});
+}
 let L = 'it';
 try { L = localStorage.getItem('itavix-lang') || ((navigator.language || 'it').startsWith('it') ? 'it' : 'en'); } catch (e) {}
 if (L !== 'it' && L !== 'en') L = 'it';
@@ -1020,15 +1047,18 @@ $('npf').addEventListener('submit', async e => {
 /* ---- Home: un progetto LEGO Ideas scelto a caso ---- */
 let eroeScelto = null;
 const eroe = () => {
-  const ideas = diTipo('LEGO Ideas'); if (!ideas.length) return;
+  const natalizie = NATALE ? [...diTipo('LEGO Ideas'), ...diTipo('MOC')].filter(x => NATALIZI.includes(x.id)) : [];
+  const ideas = natalizie.length ? natalizie : diTipo('LEGO Ideas'); if (!ideas.length) return;
   const c = (eroeScelto && ideas.find(x => x.id === eroeScelto.id)) || ideas[Math.floor(Math.random() * ideas.length)];
   const im = $('heroImg'), cambia = eroeScelto !== c; eroeScelto = c;
-  if (cambia) { im.classList.remove('on'); delete im.dataset.rf; im.onerror = () => ripiega(im); im.onload = () => { im.classList.add('on'); $('heroCap').textContent = 'LEGO Ideas · ' + txt(c).t; }; im.src = c.__anteprime ? c.__anteprime[0] : c.img; }
-  else if (im.complete) $('heroCap').textContent = 'LEGO Ideas · ' + txt(c).t;
+  const etichetta = () => c.tipo === 'MOC' ? (L === 'it' ? 'MOC di Natale · ' : 'Christmas MOC · ') : 'LEGO Ideas · ';
+  $('heroFig').setAttribute('href', c.tipo === 'MOC' ? '#rebrickable' : '#lego-ideas');
+  if (cambia) { im.classList.remove('on'); delete im.dataset.rf; im.onerror = () => ripiega(im); im.onload = () => { im.classList.add('on'); $('heroCap').textContent = etichetta() + txt(c).t; }; im.src = c.__anteprime ? c.__anteprime[0] : c.img; }
+  else if (im.complete || $('heroCap').textContent) $('heroCap').textContent = etichetta() + txt(c).t;
   im.alt = txt(c).t;
   $('heroPremio').innerHTML = nastro(c);
 };
-$('heroFig').addEventListener('click', e => { e.preventDefault(); if (eroeScelto) open('LEGO Ideas', eroeScelto.id); });
+$('heroFig').addEventListener('click', e => { e.preventDefault(); if (eroeScelto) open(eroeScelto.tipo, eroeScelto.id); });
 
 /* ================= MOTION (stile Apple) =================
    - titolo dell'hero parola per parola, da sfocato a nitido
@@ -1252,6 +1282,58 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) cont
 addEventListener('pageshow', e => { if (e.persisted) controlla(); });
 addEventListener('focus', controlla);
 
+}
+</script>
+<script>
+/* ===== VESTE NATALIZIA: cappello sul logo e neve (vedi NATALE in cima alla pagina) ===== */
+if (NATALE) {
+  const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* cappello: disegnato nelle coordinate di logo.png (1200×678), infilato di sbieco sulla "X" (richiesta dell'utente);
+     il file del logo resta l'originale */
+  document.querySelector('.logo').insertAdjacentHTML('beforeend', `<svg class="cappello" viewBox="0 0 1200 678" aria-hidden="true">
+    <defs><linearGradient id="capR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4048"/><stop offset=".55" stop-color="#d9000d"/><stop offset="1" stop-color="#98000a"/></linearGradient>
+    <linearGradient id="capB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d5dfea"/></linearGradient></defs>
+    <g transform="translate(1084 142) rotate(17) scale(.9) translate(-1019 -115)"><path d="M862 100C880 0 940-92 1032-98C1120-102 1196-50 1222 22L1188 34C1172 6 1150-8 1128-8C1150 24 1168 60 1176 100Z" fill="url(#capR)" stroke="#7d0008" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M1128-8C1104-22 1078-26 1054-22" fill="none" stroke="#7d0008" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+    <circle cx="1208" cy="42" r="37" fill="url(#capB)" stroke="#9fb0c2" stroke-width="6"/>
+    <rect x="836" y="82" width="366" height="66" rx="33" fill="url(#capB)" stroke="#9fb0c2" stroke-width="6"/></g></svg>`);
+  /* neve: fiocchi e stud bianchi visti dall'alto, dietro alle schede così non copre testi e immagini */
+  const cv = document.createElement('canvas'); cv.id = 'neve'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+  const g = cv.getContext('2d'); const buio = matchMedia('(prefers-color-scheme: dark)'); let W = 0, H = 0, F = [];
+  const nuovo = y => { const r = 1.6 + Math.random() ** 2 * 6.4; return {x: Math.random() * W, y, r, v: 14 + r * 5 + Math.random() * 10, f: Math.random() * 6.28, a: .45 + Math.random() * .4, t: r > 4 ? (Math.random() < .5 ? 'stud' : 'fiocco') : 'punto'}; };
+  const misura = () => {
+    if (cv.clientWidth === W) return; /* su iPhone la barra di Safari cambia solo l'altezza: niente ripartenze */
+    const k = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * k; cv.height = H * k; g.setTransform(k, 0, 0, k, 0, 0);
+    F = Array.from({length: Math.min(90, Math.round(W * H / 9000))}, () => nuovo(Math.random() * H));
+    disegna(0);
+  };
+  const disegna = dt => {
+    g.clearRect(0, 0, W, H); g.lineCap = 'round';
+    for (const o of F) {
+      o.y += o.v * dt; o.f += dt * .8; if (o.y > H + 10) Object.assign(o, nuovo(-10));
+      const x = o.x + Math.sin(o.f) * o.r * 2.2, y = o.y;
+      g.globalAlpha = o.a * (buio.matches ? .5 : 1); g.fillStyle = g.strokeStyle = '#fff';
+      if (o.t === 'fiocco') {
+        g.lineWidth = 1.3; g.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const q = o.f * .3 + i * Math.PI / 3, c = Math.cos(q), s = Math.sin(q), R = o.r * 1.25, m = R * .6, b = R * .34;
+          g.moveTo(x, y); g.lineTo(x + c * R, y + s * R);
+          for (const e of [.8, -.8]) { g.moveTo(x + c * m, y + s * m); g.lineTo(x + c * m + Math.cos(q + e) * b, y + s * m + Math.sin(q + e) * b); }
+        }
+        g.stroke();
+      } else {
+        g.beginPath(); g.arc(x, y, o.r, 0, 6.29); g.fill();
+        if (o.t === 'stud') { g.strokeStyle = 'rgba(110,140,180,.3)'; g.lineWidth = 1; g.beginPath(); g.arc(x, y, o.r * .6, 0, 6.29); g.stroke(); }
+      }
+    }
+  };
+  misura(); addEventListener('resize', misura);
+  if (!fermo) {
+    let prima = 0;
+    const giro = t => { requestAnimationFrame(giro); const dt = Math.min((t - prima) / 1000, .05); prima = t; if (!document.querySelector('.lb.on')) disegna(dt); };
+    requestAnimationFrame(giro);
+  }
 }
 </script>
 <!-- ================= GOOGLE ANALYTICS + CONSENSO =================
