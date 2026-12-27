@@ -74,7 +74,8 @@ h1{font-size:clamp(40px,6vw,64px);line-height:1.03;letter-spacing:-.04em;margin:
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font:600 17px var(--f);text-decoration:none;border:1px solid var(--rim);cursor:pointer;color:var(--ink);background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 0 var(--hl),0 4px 16px rgb(0 0 0/.08);transition:transform .2s}
 .btn:active{transform:scale(.96)}
 .btn.p{background:linear-gradient(180deg,#ff2d38,var(--red));color:#fff;border-color:rgb(255 255 255/.35)}
-#lblink{display:flex;flex-wrap:wrap;gap:10px}
+#lblink{display:flex;flex-wrap:wrap;gap:10px}#lblink:empty{display:none}
+.cnd .btn{gap:9px;min-height:44px;padding:0 20px;font-size:16px;background:var(--fill);box-shadow:none}.cnd svg{width:20px;height:20px;flex:none}
 .fig{position:relative;display:block;width:max-content;max-width:100%;justify-self:center;text-decoration:none;color:inherit;border-radius:28px;overflow:hidden;box-shadow:0 24px 50px rgb(0 0 0/.18)}
 .fig img{display:block;background:#fff;opacity:0;transform:scale(.96);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}.fig img.on{opacity:1;transform:none}
 .hcap{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px);font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.hcap:empty{display:none}
@@ -453,6 +454,7 @@ html.natale{--bg:light-dark(#dfe9f5,#050b16);--mute:light-dark(#5b6470,#98a2b0)}
       <p id="lbd"></p>
       <div class="tags" id="lbtags"></div>
       <div id="lblink"></div>
+      <div class="cnd"><button type="button" class="btn" id="lbs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M8 7l4-3.8L16 7M7.5 11H6a1.5 1.5 0 0 0-1.5 1.5v6.5A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-6.5A1.5 1.5 0 0 0 18 11h-1.5"/></svg><span id="lbst" role="status"></span></button></div>
       <section class="cm" id="cm" aria-labelledby="cmh">
         <h4 id="cmh"><span data-t="cmT"></span> <span class="cmn" id="cmn"></span></h4>
         <ol id="cml"></ol>
@@ -506,7 +508,7 @@ const T = {
     lg:'LEGO® è un marchio del Gruppo LEGO, che non sponsorizza questo sito.',
     f:['Tutto','Instagram','LEGO Ideas','Strumenti'],tipi:{Post:'Post','LEGO Ideas':'LEGO Ideas',MOC:'MOC',Strumento:'Strumento'},
     pil:[['Contenuti Instagram','Caroselli, stories e reel su novità, build e collezionismo.'],['Progetti LEGO Ideas','MOC e concept originali proposti alle challenge della community.'],['Strumenti per la community','Web app ed estensioni per collezionisti e venditori, gratuite e leggere.']],
-    empty:'Nessun contenuto in questa categoria, per ora.',open:'Apri il progetto ↗',of:'di',close:'Chiudi',filt:'Filtra contenuti',
+    empty:'Nessun contenuto in questa categoria, per ora.',open:'Apri il progetto ↗',cnd:'Condividi',cndOk:'Link copiato',cndNo:'Copia il link:',of:'di',close:'Chiudi',filt:'Filtra contenuti',
     adm:'Area riservata',admOn:'Modalità modifica',out:'Esci',lgP:'Accesso solo per il proprietario del sito. Incolla il token GitHub del repository: resta salvato solo su questo dispositivo.',lgL:'Token GitHub',lgB:'Accedi',lgW:'Verifica in corso…',lgE:'Token non valido o senza accesso al repository del sito.',
     fe:'Modifica',fdel:'Elimina',fs:'Salva',fx:'Annulla',saving:'Salvataggio…',saved:'Salvato. Online per tutti entro 1–2 minuti.',deleted:'Post eliminato. Sparisce per tutti entro 1–2 minuti.',err:'Non sono riuscita a salvare. Riprova.',conf:'Il file è stato cambiato altrove: ricarica la pagina e riprova.',noT:'Il titolo (IT ed EN) non può essere vuoto.',badL:'Il link deve iniziare con https://',delQ:'Eliminare il post «%s»? Non si può annullare.',
     npN:'＋ Nuovo post',npS:'Sezione',npI:'Immagini (la prima è la copertina; puoi aggiungerne altre)',npB:'Pubblica',npW:'Preparo le immagini…',npP:'Pubblico sul sito…',npOk:'Pubblicato! Online per tutti entro 1–2 minuti.',npE1:'Scegli almeno un\'immagine.',npRm:'Togli immagine',npCov:'Copertina',
@@ -525,7 +527,7 @@ const T = {
     lg:'LEGO® is a trademark of the LEGO Group, which does not sponsor this site.',
     f:['All','Instagram','LEGO Ideas','Tools'],tipi:{Post:'Post','LEGO Ideas':'LEGO Ideas',MOC:'MOC',Strumento:'Tool'},
     pil:[['Instagram content','Carousels, stories and reels on new releases, builds and collecting.'],['LEGO Ideas projects','Original MOCs and concepts submitted to community challenges.'],['Tools for the community','Free, lightweight web apps and extensions for collectors and sellers.']],
-    empty:'Nothing in this category yet.',open:'Open project ↗',of:'of',close:'Close',filt:'Filter content',
+    empty:'Nothing in this category yet.',open:'Open project ↗',cnd:'Share',cndOk:'Link copied',cndNo:'Copy the link:',of:'of',close:'Close',filt:'Filter content',
     adm:'Private area',admOn:'Edit mode',out:'Sign out',lgP:'Owner access only. Paste the GitHub token for the site repository: it stays on this device only.',lgL:'GitHub token',lgB:'Sign in',lgW:'Checking…',lgE:'Invalid token or no access to the site repository.',
     fe:'Edit',fdel:'Delete',fs:'Save',fx:'Cancel',saving:'Saving…',saved:'Saved. Live for everyone within 1–2 minutes.',deleted:'Post deleted. It disappears for everyone within 1–2 minutes.',err:'Couldn\'t save. Please try again.',conf:'The file changed elsewhere: reload the page and try again.',noT:'The title (IT and EN) can\'t be empty.',badL:'The link must start with https://',delQ:'Delete the post “%s”? This can\'t be undone.',
     npN:'＋ New post',npS:'Section',npI:'Images (the first is the cover; you can add more)',npB:'Publish',npW:'Preparing images…',npP:'Publishing…',npOk:'Published! Live for everyone within 1–2 minutes.',npE1:'Choose at least one image.',npRm:'Remove image',npCov:'Cover',
@@ -641,6 +643,32 @@ const mostraSlide = i => {
   setTimeout(() => { if (trk() === t && meta === k) { meta = -1; t.scrollLeft = k * t.clientWidth; } }, 650);
 };
 $('lbimg').addEventListener('click', e => { const b = e.target.closest('.sl'); if (b) { e.stopPropagation(); mostraSlide(si + (b.classList.contains('n') ? 1 : -1)); } });
+/* Indirizzo del post: con il foglio aperto la barra mostra ?p=<id>#pagina, alla chiusura torna alla sola sezione */
+const barra = id => {
+  const u = new URL(location.href);
+  if (id) u.searchParams.set('p', id); else u.searchParams.delete('p');
+  if (u.href !== location.href) try { history.replaceState(history.state, '', u); } catch (e) {}
+};
+/* Condividi: su telefono e tablet il menu di sistema, su computer copia il link */
+let cndT = 0;
+const linkPost = c => location.origin + location.pathname + '?p=' + encodeURIComponent(c.id) + '#' + PAG_DI[c.tipo];
+const copiaLink = async u => {
+  try { await navigator.clipboard.writeText(u); return true; } catch (e) {}
+  const a = document.createElement('textarea'); a.value = u; a.readOnly = true; a.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  lb.appendChild(a); a.select(); let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  a.remove(); return ok;
+};
+const condividi = async () => {
+  const c = visibili[idx], t = T[L], u = linkPost(c);
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+    try { await navigator.share({title: txt(c).t, url: u}); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  if (!await copiaLink(u)) { prompt(t.cndNo, u); return; }
+  if (visibili[idx] !== c) return;
+  $('lbst').textContent = t.cndOk;
+  clearTimeout(cndT); cndT = setTimeout(() => { $('lbst').textContent = T[L].cnd; }, 2200);
+};
 const show = () => {
   const c = visibili[idx], x = txt(c), t = T[L];
   costruisciSlide();
@@ -654,11 +682,13 @@ const show = () => {
     (c.link2 ? `<a class="btn" href="${esc(c.link2)}" rel="noopener">${esc((c.btn2 && c.btn2[L]) || t.open)}</a>` : '');
   $('lbc').textContent = `${idx+1} ${t.of} ${visibili.length}`;
   $('lbm').textContent = '';
+  clearTimeout(cndT); $('lbst').textContent = t.cnd;
+  barra(c.id);
   chiudiEd();
   caricaCommenti(c.id);
 };
 const open = (tp, id) => { tipoAperto = tp; visibili = diTipo(tp); idx = Math.max(0, visibili.findIndex(c => c.id === id)); lastFocus = document.activeElement; show(); lb.classList.add('on'); document.body.style.overflow = 'hidden'; $('lbx').focus(); };
-const close = () => { lb.classList.remove('on'); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
+const close = () => { lb.classList.remove('on'); barra(); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
 const step = d => { idx = (idx + d + visibili.length) % visibili.length; show(); };
 
 document.querySelector('.seg').addEventListener('click', e => {
@@ -668,6 +698,7 @@ document.querySelector('.seg').addEventListener('click', e => {
   applyT(); render(); aggiornaFooter(); if (lb.classList.contains('on')) show();
 });
 document.querySelectorAll('.grid[data-tipo]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('.card'); if (!b) return; open(g.dataset.tipo, b.dataset.id); }));
+$('lbs').addEventListener('click', condividi);
 $('lbx').addEventListener('click', close);
 $('lbp').addEventListener('click', () => step(-1));
 $('lbn').addEventListener('click', () => step(1));
@@ -1218,7 +1249,7 @@ let pDaAprire = new URLSearchParams(location.search).get('p');
 const apriDaIndirizzo = () => {
   if (!pDaAprire) return;
   const c = CONTENUTI.find(x => x.id === pDaAprire && x.tipo !== 'Link');
-  if (c) { pDaAprire = null; history.replaceState(null, '', location.pathname + location.hash); open(c.tipo, c.id); }
+  if (c) { pDaAprire = null; open(c.tipo, c.id); }
 };
 
 /* ================= PAGINE =================

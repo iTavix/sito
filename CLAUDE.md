@@ -45,7 +45,7 @@ Immagini dei link = miniature del Linktree dell'utente (linktr.ee/iTavixBricks, 
 
 ## Commenti e apertura dei post
 - Foglio del post con sezione Commenti (`#cm`): Worker Cloudflare `itavix-commenti` (account Cloudflare dell'utente, sorgente `_worker/worker.js`, KV collegato come `KV`), URL in `CM_API`. Nome + testo, campo trappola `w`, 1 commento al minuto per IP. Con il token dell'Area riservata compare ✕: il Worker controlla col token che l'utente abbia scrittura su iTavix/sito. Deploy dall'editor del dashboard (pbcopy, ⌘A ⌘V, Deploy).
-- Il clic su una scheda apre SEMPRE il post nel foglio dentro la pagina, anche su Mac/PC (richiesta dell'utente, 30/11/2026: niente nuove schede del browser). `?p=<id>#pagina` resta come link diretto a un post.
+- Il clic su una scheda apre SEMPRE il post nel foglio dentro la pagina, anche su Mac/PC (richiesta dell'utente, 30/11/2026: niente nuove schede del browser). `?p=<id>#pagina` resta come link diretto a un post. Dal 26/12/2026 la barra mostra quel link finché il foglio è aperto (`barra()`, replaceState: non aggiunge voci alla cronologia) e il pulsante Condividi (`#lbs`) apre il menu di sistema su telefono e copia il link su computer.
 
 ## Area riservata (modifica dal sito)
 Link "Area riservata" nel footer → si incolla un token GitHub fine-grained (solo repo iTavix/sito, Contents: read/write),
