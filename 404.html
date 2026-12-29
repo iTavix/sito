@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagina non trovata · iTavix</title>
+<meta name="robots" content="noindex">
+<script>
+/* Post appena pubblicato: la sua pagina p/<id>/ arriva dopo un paio di minuti, intanto si apre direttamente il post */
+{
+  const m = location.pathname.match(/\/p\/([A-Za-z0-9][A-Za-z0-9._-]*)(?:\/en)?\/?(?:index\.html)?$/);
+  if (m) {
+    try { if (document.referrer && new URL(document.referrer).host !== location.host) sessionStorage.setItem('itavix-ref', document.referrer); } catch (e) {}
+    location.replace('/?p=' + m[1] + (location.search ? '&' + location.search.slice(1) : ''));
+  }
+}
+</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<style>:root{color-scheme:light dark}body{margin:0;min-height:100svh;display:grid;place-items:center;text-align:center;background:light-dark(#f2f2f7,#000);color:light-dark(#1d1d1f,#f5f5f7);font:17px/1.5 -apple-system,system-ui,sans-serif}main{padding:24px}h1{font-size:28px;letter-spacing:-.03em;margin:16px 0 6px}p{color:light-dark(#6e6e73,#98989f);margin:0 0 22px}a{display:inline-block;padding:13px 24px;border-radius:999px;background:#e3000b;color:#fff;font-weight:600;text-decoration:none}</style>
+</head>
+<body><main><img src="/icon-192.png" alt="iTavix" width="96" height="96" style="border-radius:22px"><h1>Pagina non trovata</h1><p>Questa pagina non c’è più o il link è sbagliato.<br><span lang="en">This page no longer exists or the link is wrong.</span></p><a href="/">tavix.it</a></main></body>
+</html>

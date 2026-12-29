@@ -1,0 +1,22 @@
+# Pagine p/<id>/ per l'anteprima dei link condivisi e sitemap: rigenerate a ogni modifica dei post.
+# Tutto il lavoro è in _strumenti/anteprime.sh
+name: Anteprime dei link
+on:
+  push:
+    branches: [main, prova-anteprime]
+    paths: ['dati/contenuti.json', '_strumenti/anteprime.*', '.github/workflows/anteprime.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: anteprime-${{ github.ref_name }}
+jobs:
+  rigenera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash _strumenti/anteprime.sh

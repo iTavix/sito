@@ -20,7 +20,7 @@ https://claude.ai/artifact/NDDxWbXxkmyKw31NFoVWuF
   Nel pannello di anteprima di Claude la pagina risulta `hidden` e le transizioni restano ferme: verificare con i valori calcolati
 - Struttura a pagine (richiesta dell'utente: sito con sezioni che si aprono al clic, non landing che scorre): ogni sezione è
   un `.page[data-page]` (home, galleria, lego-ideas, rebrickable, strumenti, chi-sono) mostrato in base a `location.hash` (funzione `vai`);
-  la Home ha intestazione compatta + 5 riquadri (`T.tiles`, quinto campo 1 = immagine intera).
+  la Home ha intestazione compatta + 6 riquadri (`T.tiles`, quinto campo 1 = immagine intera).
   Tutte le sezioni sono UNIFORMI (richiesta dell'utente): stessa testata `.phead` e stessa griglia di schede
   `.grid[data-tipo]` (Post | LEGO Ideas | MOC | Strumento) riempita da `render()` con i post di quel tipo.
   Il logo e ogni link interno riaprono la pagina anche se è già quella aperta. Link diretti tipo `itavix.github.io/sito/#rebrickable`
@@ -35,6 +35,31 @@ le fa sfogliare; `img` resta la copertina), `link` facoltativo (`btn` = {it,en} 
 `video` facoltativo (`galleria/<id>/video-*.mp4|mov|webm`, caricato dal modulo Modifica: ultima slide del foglio, ▶ sulla scheda), testi `it`/`en` (`t`, `d`, `tag`).
 `data` facoltativo (AAAA-MM-GG; per i post dell'app vale la data a inizio `id`): ogni sezione è ordinata dal più recente, i post senza data restano in fondo nell'ordine del file. Si imposta in Modifica e in Nuovo post (così si caricano post vecchi senza stravolgere l'ordine).
 Niente immagini segnaposto: ogni scheda usa l'immagine vera del progetto. Il sito legge il file con `?v=` per saltare la cache di Pages.
+
+## Filtri di Galleria e MOC (29/12/2026)
+Barra `.flt[data-flt]` sotto la testata: categorie (`FILTRI`), menu Tema, ricerca in titoli/testi/tag IT+EN. Le due sezioni usano lo stesso componente.
+Tutto si ricava dai tag del post, quindi i post nuovi (anche dall'app caroselli) entrano da soli: categorie = News, Minifigure, MOC, GWP, Guida/Classifica; temi = ogni altro tag, tranne quelli in `GENERICI`; `SINONIMI` unisce scritture e lingue (Minifigures → Minifigure, Christmas → Natale). Le fasce delle MOC leggono i pezzi dal testo italiano ("1.359 pezzi"): ogni MOC nuova deve averli scritti così o avere il campo `pezzi` (Simpsons TV non li ha: compare solo in "Tutte").
+Il filtro sta nell'indirizzo (`?f=minifigure&tema=marvel&q=…#galleria`) e si può condividere. Le frecce del foglio sfogliano solo i post filtrati. "↕ Ordina" toglie i filtri e nasconde la barra: ordinare un elenco filtrato cancellerebbe `ord` alle schede nascoste.
+Il tag Minifigure va solo ai post che PARLANO di minifigure; l'app caroselli lo propone da sola appena nel testo c'è "minifigs" (e City per "Cloud City", Technic per "Technician"): controllare i tag prima di pubblicare.
+Titoli e testi: sempre tradotti (it ≠ en), "LEGO" maiuscolo, "Fonte: …" / "Source: …" in fondo. `_strumenti/testi-e-tag.rb` ha sistemato i post vecchi (si può rilanciare, tocca solo gli id elencati).
+
+## Anteprima dei link condivisi (29/12/2026)
+- Home: tag `og:` in `index.html`, immagine `img/anteprima-sito.jpg` (1200×630, mosaico dei progetti veri con il logo).
+- Ogni post (non i Link) ha due pagine statiche, `p/<id>/` in italiano e `p/<id>/en/` in inglese: copertina, titolo e testo per WhatsApp, Facebook, iMessage; chi le apre passa subito a `?p=<id>#sezione`. Il pulsante Condividi dà questo link, nella lingua del sito. I vecchi `?p=<id>#pagina` funzionano ancora (anche senza `#pagina`).
+- La cartella `p/` e `sitemap.xml` NON si modificano a mano: le rigenera la GitHub Action `.github/workflows/anteprime.yml` a ogni push che tocca `dati/contenuti.json` (dal sito, dall'app caroselli o dal Mac). Lavoro in `_strumenti/anteprime.sh` → `anteprime.py` (immagini larghe `p/<id>/<impronta>.jpg`: copertina intera al centro, slide 2 e 3 scurite ai lati; Pillow, quindi solo su GitHub) → `anteprime.rb` (pagine e sitemap, gira anche sul Mac). Finisce con un commit "Anteprime dei link aggiornate" e chiede a Pages di pubblicare; il commit usa il GITHUB_TOKEN e quindi non fa ripartire l'Action. Prima di lavorare in locale: `git pull`.
+- Il token git di questo Mac non ha il permesso `workflow`: il file `.yml` si crea o si cambia solo dal sito di GitHub (un push da qui è accettato solo se lo stesso identico file sta già in un altro ramo). Per questo la logica sta in `_strumenti/`, che si può cambiare liberamente.
+- Post appena pubblicato: finché la sua pagina non c'è, `404.html` riconosce `/p/<id>/` e apre il post; se Pages serve ancora l'elenco vecchio, `cercaNuovo()` legge quello aggiornato da GitHub.
+- La pagina di passaggio salva la provenienza in sessionStorage `itavix-ref`, che Google Analytics riceve come `page_referrer` (altrimenti WhatsApp e Facebook risulterebbero "diretto").
+
+## Scheda delle MOC (29/12/2026)
+Tabellina `#lbsch` nel foglio (`schedaMoc()`): pezzi, numero MOC, minifigure, misure, solo per i dati che ci sono. Campi facoltativi del post: `pezzi` (numero; se manca vale il testo italiano, e i filtri usano la stessa funzione `pezziDi`), `moc` (se manca, dal link Rebrickable), `misure` e `minifig` ({it, en}; " · " nelle misure va a capo). Si cambiano da Modifica e da Nuovo post quando la sezione è MOC.
+Il pulsante delle MOC dice "Istruzioni su Rebrickable" / "su Patreon" secondo il link (`etiLink`), salvo `btn` proprio.
+Dati letti sulle pagine Rebrickable con `_strumenti/moc-dati.rb` (non riscrive i campi già presenti). Hanno una sola immagine anche su Rebrickable: cap-wings, mandos-sleigh, fell-beast, displacer-beast, stand-76206, spider-punk, batman-1989, double-40565, paz-visla. Le foto nella scheda "Photos" di Rebrickable sono di altri utenti: non usarle.
+
+## Riquadri della Home (29/12/2026)
+Ogni riquadro ha il formato della sua sezione, così le copertine si vedono intere (richiesta dell'utente, da iPad): Galleria, Ideas e Strumenti 4:5, poi Rebrickable, Link utili e Chi sono 4:3. Sotto i 900px (2 colonne: iPad in verticale, telefono) Strumenti passa a 4:3 con `img/tool-brick-studio-largo.jpg` (screenshot 1000×750 di studio.tavix.it/?natale=0). L'ordine in `T.tiles` serve a tenere le righe pari.
+Le immagini delle MOC hanno proporzioni diverse: `intera()` le mostra intere e continua i colori del bordo nello spazio che resta.
+Prova in locale: `_strumenti/copia-prova.sh <cartella>` (toglie Google Analytics), server `sito-filtri` porta 8847, o `sito-punto-2` porta 8849 (serve anche 404.html come Pages).
 
 ## Link utili
 Pagina `#link-utili`: post di `tipo` "Link" in `dati/contenuti.json` con `gruppo` (vota | social | kit | pab | istruzioni | download), `link`, `badge` e `img` facoltativi; `renderLink()` li mostra come elenco a gruppi (etichette in `T.lgr`), ogni riga apre il link. Presi dall'app link-in-bio itavix.github.io/links (repo iTavix/links, `config.js`), esclusi quelli già nel sito. Gruppi in colonne (CSS `columns`, niente vuoti tra le sezioni); niente più pulsante verso l'app dei link (richiesta dell'utente).

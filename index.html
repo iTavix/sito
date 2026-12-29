@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>iTavix · Galleria</title>
+<!-- anteprima dei link condivisi (WhatsApp, Facebook, iMessage…); i singoli post hanno la loro pagina in p/<id>/ -->
+<meta name="description" content="MOC LEGO con istruzioni, progetti LEGO Ideas, novità dal mondo LEGO e strumenti gratuiti per collezionisti.">
+<meta property="og:site_name" content="iTavix">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:title" content="iTavix · MOC, LEGO Ideas e novità LEGO">
+<meta property="og:description" content="MOC LEGO con istruzioni, progetti LEGO Ideas, novità dal mondo LEGO e strumenti gratuiti per collezionisti.">
+<meta property="og:url" content="https://tavix.it/">
+<meta property="og:image" content="https://tavix.it/img/anteprima-sito.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -74,6 +87,9 @@ h1{font-size:clamp(40px,6vw,64px);line-height:1.03;letter-spacing:-.04em;margin:
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font:600 17px var(--f);text-decoration:none;border:1px solid var(--rim);cursor:pointer;color:var(--ink);background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 0 var(--hl),0 4px 16px rgb(0 0 0/.08);transition:transform .2s}
 .btn:active{transform:scale(.96)}
 .btn.p{background:linear-gradient(180deg,#ff2d38,var(--red));color:#fff;border-color:rgb(255 255 255/.35)}
+.sch{flex:none;display:flex;flex-wrap:wrap;gap:1px;margin:0;border-radius:18px;overflow:hidden;background:light-dark(#e3e3e8,#3a3a3c);max-width:38em}.sch[hidden]{display:none}
+.sch div{flex:1 1 128px;background:light-dark(#f2f2f7,#2c2c2e);padding:12px 16px;min-width:0}.sch .lar{flex-basis:100%}.sch dt{font-size:13px;color:var(--mute);margin:0}.sch dd{margin:2px 0 0;font-size:17px;font-weight:650;letter-spacing:-.02em;line-height:1.3;overflow-wrap:anywhere}
+.nota{font-size:13px;color:var(--mute);margin:0}
 #lblink{display:flex;flex-wrap:wrap;gap:10px}#lblink:empty{display:none}
 .cnd .btn{gap:9px;min-height:44px;padding:0 20px;font-size:16px;background:var(--fill);box-shadow:none}.cnd svg{width:20px;height:20px;flex:none}
 .fig{position:relative;display:block;width:max-content;max-width:100%;justify-self:center;text-decoration:none;color:inherit;border-radius:28px;overflow:hidden;box-shadow:0 24px 50px rgb(0 0 0/.18)}
@@ -189,7 +205,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:13px;display:
 .dots i{width:7px;height:7px;border-radius:50%;background:rgb(255 255 255/.5);box-shadow:0 0 0 1px rgb(0 0 0/.15)}.dots i.on{background:#fff}
 .multi{position:absolute;bottom:10px;right:10px;padding:5px 9px;border-radius:999px;background:rgb(0 0 0/.45);color:#fff;font-size:12px;font-weight:700}
 .adm{display:flex;gap:8px;flex-wrap:wrap}.adm[hidden]{display:none}.cb.del{color:var(--tint)}
-#ed{display:grid;gap:8px}#ed[hidden]{display:none}#ed label,#lgf label{font-size:14px;font-weight:600}
+.mocf{display:grid;gap:8px}.mocf[hidden]{display:none}#ed{display:grid;gap:8px}#ed[hidden]{display:none}#ed label,#lgf label{font-size:14px;font-weight:600}
 .ed2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}@media(max-width:600px){.ed2{grid-template-columns:minmax(0,1fr)}}
 #ed input,#ed textarea,#tok{font:16px/1.5 var(--f);color:var(--ink);background:var(--fill);border:0;border-radius:14px;padding:12px 14px;width:100%;resize:vertical}
 .edb{display:flex;gap:8px;flex-wrap:wrap}.sv{background:var(--tint)!important;color:#fff!important}
@@ -273,10 +289,10 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
    Niente scorrimento laterale, il dito in orizzontale sull'immagine cambia solo slide; immagine a tutta
    larghezza senza bande grigie; puntini su una capsula scura, quello attivo allungato: visibili anche su fondo bianco */
 #lb .sheet{overflow-x:hidden;overscroll-behavior:contain}
-#lb .sheet .thumb{min-width:0;align-items:stretch}
+#lb .sheet .thumb{min-width:0;min-height:0;align-items:stretch}
 #lb .sheet .thumb img{min-width:0;max-width:100%}
 /* Computer e iPad: la descrizione lunga scorre dentro la sua colonna (il foglio ha altezza fissa) */
-@media(min-width:601px){#lb .info{max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain}}
+@media(min-width:601px){#lb .sheet{max-height:calc(100dvh - 32px)}#lb .info{max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain}}
 #lbimg .trk{display:flex;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 #lbimg .trk::-webkit-scrollbar{display:none}
 #lbimg .sld{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
@@ -289,6 +305,31 @@ body::before{animation:drift 26s ease-in-out infinite alternate}
   #lb .sheet .thumb{max-height:none}
   #lb .sheet .thumb img,#lbimg .sld img{width:100%;height:auto;max-height:70vh}
 }
+/* Home: ogni riquadro ha il formato delle immagini della sua sezione, così le copertine si vedono intere (richiesta dell'utente, iPad).
+   3 colonne: Galleria, Ideas e Strumenti verticali 4:5, sotto MOC, Link e Chi sono 4:3. 2 colonne (iPad in verticale e telefono):
+   solo la prima riga è 4:5 e Strumenti usa l'immagine orizzontale. Le righe restano sempre pari. */
+.tile[href="#galleria"] .ph,.tile[href="#lego-ideas"] .ph,.tile[href="#strumenti"] .ph{aspect-ratio:4/5}
+@media(max-width:900px){.tile[href="#strumenti"] .ph{aspect-ratio:4/3}}
+.tile .ph picture{display:block;width:100%;height:100%}
+.tile .ph img.int{object-fit:contain}
+/* filtri di Galleria e MOC: pulsanti ovali, menu Tema e ricerca */
+.flt{display:grid;grid-template-columns:minmax(0,1fr) 180px 220px;gap:12px;align-items:center;margin-bottom:22px}
+.flt .pil2{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px;margin:-4px}.flt .pil2::-webkit-scrollbar{display:none}
+.fp{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid light-dark(rgb(0 0 0/.07),rgb(255 255 255/.09));background:light-dark(#fff,#1c1c1e);color:var(--ink);font:600 15px var(--f);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.fp i{font-style:normal;font-weight:600;color:var(--mute);margin-left:5px;font-variant-numeric:tabular-nums}
+.fp[aria-pressed=true]{background:light-dark(#1d1d1f,#f5f5f7);color:light-dark(#fff,#1d1d1f);border-color:transparent}.fp[aria-pressed=true] i{color:inherit;opacity:.7}
+.fp:disabled{opacity:.45;cursor:default}
+.fsel,.fcer{position:relative;display:block}
+.flt select,.flt input{width:100%;min-height:44px;border-radius:999px;border:1px solid light-dark(rgb(0 0 0/.07),rgb(255 255 255/.09));background:light-dark(#fff,#1c1c1e);color:var(--ink);font:600 16px var(--f);-webkit-appearance:none;appearance:none}
+.flt select{padding:0 38px 0 18px;cursor:pointer;text-overflow:ellipsis}.flt input{padding:0 44px;font-weight:500}.flt input::placeholder{color:var(--mute);opacity:1}.flt input:placeholder-shown{padding-right:12px}
+.flt input::-webkit-search-cancel-button{display:none}
+.flt .att select{background:light-dark(#1d1d1f,#f5f5f7);color:light-dark(#fff,#1d1d1f)}.flt .att svg{color:light-dark(#fff,#1d1d1f)}
+.flt label svg{position:absolute;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mute);pointer-events:none}.fsel svg{right:14px}.fcer svg{left:16px}
+.fcer button{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:var(--mute);font:600 15px var(--f);cursor:pointer;border-radius:50%}
+.fris{grid-column:1/-1;display:flex;align-items:center;gap:14px;font-size:15px;color:var(--mute);margin:0}.fris .flink{color:var(--tint);font-weight:600;font-size:15px}
+.empty .btn{margin-top:16px}
+@media(max-width:1100px){.flt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.flt .pil2{grid-column:1/-1}}
+@media(max-width:700px){.flt{gap:10px;margin-bottom:16px}.flt .pil2{margin:-4px calc(-1*max(5vw,16px));padding:4px max(5vw,16px)}}
 /* veste natalizia: cielo d'inverno, neve dietro alle schede, cappello sul logo */
 html.natale{--bg:light-dark(#dfe9f5,#050b16);--mute:light-dark(#5b6470,#98a2b0)}
 .natale body::before{background:radial-gradient(42% 36% at 10% 6%,light-dark(rgb(227 0 11/.20),rgb(227 0 11/.30)),transparent 70%),radial-gradient(40% 36% at 92% 14%,light-dark(rgb(0 133 60/.24),rgb(0 133 60/.36)),transparent 70%),radial-gradient(46% 40% at 72% 88%,light-dark(rgb(227 0 11/.13),rgb(227 0 11/.20)),transparent 70%),radial-gradient(38% 32% at 8% 78%,light-dark(rgb(0 133 60/.18),rgb(0 133 60/.26)),transparent 70%)}
@@ -327,6 +368,7 @@ html.natale{--bg:light-dark(#dfe9f5,#050b16);--mute:light-dark(#5b6470,#98a2b0)}
     <div class="wrap">
       <a class="back" href="#home" data-t="bk"></a>
       <div class="phead"><div><h2 data-t="gt"></h2><p class="lead" data-t="gl"></p></div><a class="btn p" href="https://www.instagram.com/itavix_bricks/" rel="noopener" data-t="gb"></a><button type="button" class="cb sv npb" data-tipo="Post" hidden data-t="npN"></button><button type="button" class="cb ordb" data-tipo="Post" hidden data-t="ordB"></button></div>
+      <div class="flt" data-flt="Post"></div>
       <div class="grid" data-tipo="Post"></div>
     </div>
   </section>
@@ -343,6 +385,7 @@ html.natale{--bg:light-dark(#dfe9f5,#050b16);--mute:light-dark(#5b6470,#98a2b0)}
     <div class="wrap">
       <a class="back" href="#home" data-t="bk"></a>
       <div class="phead"><div><h2 data-t="rt"></h2><p class="lead" data-t="rl"></p></div><a class="btn p" href="https://rebrickable.com/users/iTavix/mocs/" rel="noopener" data-t="rb"></a><button type="button" class="cb sv npb" data-tipo="MOC" hidden data-t="npN"></button><button type="button" class="cb ordb" data-tipo="MOC" hidden data-t="ordB"></button></div>
+      <div class="flt" data-flt="MOC"></div>
       <div class="grid" data-tipo="MOC"></div>
     </div>
   </section>
@@ -398,6 +441,9 @@ html.natale{--bg:light-dark(#dfe9f5,#050b16);--mute:light-dark(#5b6470,#98a2b0)}
       <div class="ed2"><div><label for="np_d_it">Testo · IT</label><textarea id="np_d_it" rows="5" maxlength="3000"></textarea></div><div><label for="np_d_en">Text · EN</label><textarea id="np_d_en" rows="5" maxlength="3000"></textarea></div></div>
       <div class="ed2"><div><label for="np_g_it">Tag · IT</label><input id="np_g_it" placeholder="News, Icons"></div><div><label for="np_g_en">Tags · EN</label><input id="np_g_en" placeholder="News, Icons"></div></div>
       <div class="ed2"><div><label for="np_data" data-t="fData"></label><input id="np_data" type="date"></div><div><label for="np_link">Link</label><input id="np_link" type="url" inputmode="url" placeholder="https://"></div></div>
+      <div id="np_moc" class="mocf" hidden><div class="ed2"><div><label for="np_pz" data-t="fPz"></label><input id="np_pz" inputmode="numeric" maxlength="7"></div><div><label for="np_nm" data-t="fNm"></label><input id="np_nm" maxlength="20" placeholder="MOC-123456"></div></div>
+        <div class="ed2"><div><label for="np_mi_it">Misure · IT</label><input id="np_mi_it" maxlength="120" placeholder="21 × 21 × 44,5 cm"></div><div><label for="np_mi_en">Size · EN</label><input id="np_mi_en" maxlength="120" placeholder="21 × 21 × 44.5 cm"></div></div>
+        <div class="ed2"><div><label for="np_mf_it">Minifigure · IT</label><input id="np_mf_it" maxlength="80" placeholder="5"></div><div><label for="np_mf_en">Minifigures · EN</label><input id="np_mf_en" maxlength="80" placeholder="5"></div></div><p class="nota" data-t="fMocN"></p></div>
       <div class="edb"><button type="submit" class="cb sv" id="npok" data-t="npB"></button><button type="button" class="cb" id="npx" data-t="fx"></button></div>
       <p class="msg" id="npm" role="status"></p>
     </form>
@@ -452,6 +498,7 @@ html.natale{--bg:light-dark(#dfe9f5,#050b16);--mute:light-dark(#5b6470,#98a2b0)}
       <span class="k" id="lbk"></span>
       <h3 id="lbt"></h3>
       <p id="lbd"></p>
+      <dl class="sch" id="lbsch" hidden></dl>
       <div class="tags" id="lbtags"></div>
       <div id="lblink"></div>
       <div class="cnd"><button type="button" class="btn" id="lbs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M8 7l4-3.8L16 7M7.5 11H6a1.5 1.5 0 0 0-1.5 1.5v6.5A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-6.5A1.5 1.5 0 0 0 18 11h-1.5"/></svg><span id="lbst" role="status"></span></button></div>
@@ -472,6 +519,9 @@ html.natale{--bg:light-dark(#dfe9f5,#050b16);--mute:light-dark(#5b6470,#98a2b0)}
         <div class="ed2"><div><label for="e_g_it">Tag · IT</label><input id="e_g_it" placeholder="News, Botanicals"></div><div><label for="e_g_en">Tags · EN</label><input id="e_g_en" placeholder="News, Botanicals"></div></div>
         <label for="e_link">Link</label><input id="e_link" type="url" inputmode="url" placeholder="https://">
         <div class="ed2"><div><label for="e_data" data-t="fData"></label><input id="e_data" type="date"></div><div><label for="e_premio" data-t="fPrem"></label><input id="e_premio" maxlength="40" placeholder="Grand Prize"></div></div>
+        <div id="e_moc" class="mocf" hidden><div class="ed2"><div><label for="e_pz" data-t="fPz"></label><input id="e_pz" inputmode="numeric" maxlength="7"></div><div><label for="e_nm" data-t="fNm"></label><input id="e_nm" maxlength="20" placeholder="MOC-123456"></div></div>
+        <div class="ed2"><div><label for="e_mi_it">Misure · IT</label><input id="e_mi_it" maxlength="120" placeholder="21 × 21 × 44,5 cm"></div><div><label for="e_mi_en">Size · EN</label><input id="e_mi_en" maxlength="120" placeholder="21 × 21 × 44.5 cm"></div></div>
+        <div class="ed2"><div><label for="e_mf_it">Minifigure · IT</label><input id="e_mf_it" maxlength="80" placeholder="5"></div><div><label for="e_mf_en">Minifigures · EN</label><input id="e_mf_en" maxlength="80" placeholder="5"></div></div><p class="nota" data-t="fMocN"></p></div>
         <div id="eimgw" hidden><label data-t="fImg"></label><div class="npth" id="eimgs"></div><input id="eadd" type="file" accept="image/*" multiple></div>
         <label for="evid" data-t="fVid"></label><input id="evid" type="file" accept="video/mp4,video/quicktime,video/webm,video/*">
         <div class="vstato" id="vstato" hidden><span data-t="fVidHas"></span><label><input type="checkbox" id="evrm"> <span data-t="fVidRm"></span></label></div>
@@ -498,7 +548,7 @@ const T = {
   it:{n7:'Link utili',tn7:'Link',lt:'Link utili',ll:'Progetti da votare, kit, istruzioni gratuite e i pezzi giusti su Pick a Brick: i link che consiglio di più.',lkN:'＋ Nuovo link',lkE:'Modifica link',lkG:'Gruppo',lkB:'Etichetta (facoltativa, es. Vota)',lkOk:'Link salvato. Online per tutti entro 1–2 minuti.',lkDel:'Link eliminato.',lkDelQ:'Eliminare il link «%s»?',ordB:'↕ Ordina',ordH:'Trascina le schede',ordS:'Salva ordine',ordD:'Per data',ordOk:'Ordine salvato. Online per tutti entro 1–2 minuti.',
     lgr:{vota:'Da votare',social:'Seguimi anche su',kit:'Kit e accessori',pab:'Pick a Brick',istruzioni:'Istruzioni gratuite',download:'Da scaricare'},
     n6:'Strumenti',tn4:'Ideas',tn5:'MOC',st:'Strumenti',sl:'Web app gratuite per collezionisti e fan LEGO, e il mio ebook sull’intelligenza artificiale.',gb:'Il mio Instagram ↗',n0:'Home',bk:'‹ Home',n1:'Galleria',n2:'Chi sono',n3:'Contatti',
-    tiles:[['galleria','Galleria','I post Instagram','post/harry-potter.jpg'],['lego-ideas','LEGO Ideas','Le mie proposte e i contest','img/ideas-batmobile.jpg'],['rebrickable','Rebrickable','Le mie MOC con istruzioni','img/moc-steam-train.jpg'],['strumenti','Strumenti','Web app per collezionisti','img/tool-brick-studio.jpg'],['link-utili','Link utili','Kit, istruzioni gratuite e Pick a Brick','img/link-utili.jpg'],['chi-sono','Chi sono','Chi c\'è dietro iTavix e contatti','logo.png',1]],n4:'LEGO Ideas',n5:'Rebrickable',
+    tiles:[['galleria','Galleria','I post Instagram','post/harry-potter.jpg'],['lego-ideas','LEGO Ideas','Le mie proposte e i contest','img/ideas-batmobile.jpg'],['strumenti','Strumenti','Web app per collezionisti','img/tool-brick-studio.jpg'],['rebrickable','Rebrickable','Le mie MOC con istruzioni','img/moc-steam-train.jpg'],['link-utili','Link utili','Kit, istruzioni gratuite e Pick a Brick','img/link-utili.jpg'],['chi-sono','Chi sono','Chi c\'è dietro iTavix e contatti','logo.png',1]],n4:'LEGO Ideas',n5:'Rebrickable',
     it1:'I miei progetti su LEGO Ideas',il:'Product idea e proposte per le challenge della community. Ogni voto aiuta un progetto ad avvicinarsi alla revisione di LEGO.',ib:'Il mio profilo LEGO Ideas ↗',
     rt:'Le mie MOC',rl:'Le mie creazioni originali con le istruzioni passo passo e l\'elenco dei pezzi, pronte da costruire.',rb:'Il mio profilo Rebrickable ↗',h1:'Costruisco idee, un mattoncino alla volta.',
     hp:'Sono iTavix: creo contenuti sul mondo LEGO, progetto MOC per LEGO Ideas e sviluppo strumenti per chi colleziona e rivende.',
@@ -508,7 +558,8 @@ const T = {
     lg:'LEGO® è un marchio del Gruppo LEGO, che non sponsorizza questo sito.',
     f:['Tutto','Instagram','LEGO Ideas','Strumenti'],tipi:{Post:'Post','LEGO Ideas':'LEGO Ideas',MOC:'MOC',Strumento:'Strumento'},
     pil:[['Contenuti Instagram','Caroselli, stories e reel su novità, build e collezionismo.'],['Progetti LEGO Ideas','MOC e concept originali proposti alle challenge della community.'],['Strumenti per la community','Web app ed estensioni per collezionisti e venditori, gratuite e leggere.']],
-    empty:'Nessun contenuto in questa categoria, per ora.',open:'Apri il progetto ↗',cnd:'Condividi',cndOk:'Link copiato',cndNo:'Copia il link:',of:'di',close:'Chiudi',filt:'Filtra contenuti',
+    empty:'Nessun contenuto in questa categoria, per ora.',fTema:'Tutti i temi',fTemaL:'Tema',fCerca:'Nome o numero',fCercaL:'Cerca per nome o numero del set',fVia:'Togli i filtri',fNo:'Nessun risultato con questi filtri.',fN:['risultato','risultati'],fPul:'Cancella la ricerca',
+    fCat:{Post:{tutti:'Tutti',novita:'Novità',minifigure:'Minifigure',moc:'MOC',omaggi:'Omaggi',guide:'Guide e classifiche'},MOC:{tutti:'Tutte',s:'Fino a 300 pezzi',m:'301–1.000',l:'Oltre 1.000'}},open:'Apri il progetto ↗',istr:'Istruzioni su %s ↗',sch:{pz:'Pezzi',mi:'Misure',mf:'Minifigure',nm:'Numero MOC'},fPz:'Pezzi (es. 1359)',fNm:'Numero MOC',fMocN:'Facoltativi: nella tabellina compare solo quello che c’è. Se li lasci vuoti, i pezzi si leggono dal testo italiano e il numero dal link.',badP:'I pezzi devono essere un numero, per esempio 1359.',cnd:'Condividi',cndOk:'Link copiato',cndNo:'Copia il link:',of:'di',close:'Chiudi',filt:'Filtra contenuti',
     adm:'Area riservata',admOn:'Modalità modifica',out:'Esci',lgP:'Accesso solo per il proprietario del sito. Incolla il token GitHub del repository: resta salvato solo su questo dispositivo.',lgL:'Token GitHub',lgB:'Accedi',lgW:'Verifica in corso…',lgE:'Token non valido o senza accesso al repository del sito.',
     fe:'Modifica',fdel:'Elimina',fs:'Salva',fx:'Annulla',saving:'Salvataggio…',saved:'Salvato. Online per tutti entro 1–2 minuti.',deleted:'Post eliminato. Sparisce per tutti entro 1–2 minuti.',err:'Non sono riuscita a salvare. Riprova.',conf:'Il file è stato cambiato altrove: ricarica la pagina e riprova.',noT:'Il titolo (IT ed EN) non può essere vuoto.',badL:'Il link deve iniziare con https://',delQ:'Eliminare il post «%s»? Non si può annullare.',
     npN:'＋ Nuovo post',npS:'Sezione',npI:'Immagini (la prima è la copertina; puoi aggiungerne altre)',npB:'Pubblica',npW:'Preparo le immagini…',npP:'Pubblico sul sito…',npOk:'Pubblicato! Online per tutti entro 1–2 minuti.',npE1:'Scegli almeno un\'immagine.',npRm:'Togli immagine',npCov:'Copertina',
@@ -517,7 +568,7 @@ const T = {
   en:{n7:'Useful links',tn7:'Links',lt:'Useful links',ll:'Projects to vote for, kits, free instructions and the right parts on Pick a Brick: the links I recommend most.',lkN:'＋ New link',lkE:'Edit link',lkG:'Group',lkB:'Label (optional, e.g. Vote)',lkOk:'Link saved. Live for everyone within 1–2 minutes.',lkDel:'Link deleted.',lkDelQ:'Delete the link “%s”?',ordB:'↕ Reorder',ordH:'Drag the cards',ordS:'Save order',ordD:'By date',ordOk:'Order saved. Live for everyone within 1–2 minutes.',
     lgr:{vota:'Vote for',social:'Also follow me on',kit:'Kits & accessories',pab:'Pick a Brick',istruzioni:'Free instructions',download:'Downloads'},
     n6:'Tools',tn4:'Ideas',tn5:'MOCs',st:'Tools',sl:'Free web apps for LEGO collectors and fans, and my ebook on artificial intelligence.',gb:'My Instagram ↗',n0:'Home',bk:'‹ Home',n1:'Gallery',n2:'About',n3:'Contact',
-    tiles:[['galleria','Gallery','Instagram posts','post/harry-potter.jpg'],['lego-ideas','LEGO Ideas','My ideas and contest entries','img/ideas-batmobile.jpg'],['rebrickable','Rebrickable','My MOCs with instructions','img/moc-steam-train.jpg'],['strumenti','Tools','Web apps for collectors','img/tool-brick-studio.jpg'],['link-utili','Useful links','Kits, free instructions and Pick a Brick','img/link-utili.jpg'],['chi-sono','About','Who is behind iTavix, and contact','logo.png',1]],n4:'LEGO Ideas',n5:'Rebrickable',
+    tiles:[['galleria','Gallery','Instagram posts','post/harry-potter.jpg'],['lego-ideas','LEGO Ideas','My ideas and contest entries','img/ideas-batmobile.jpg'],['strumenti','Tools','Web apps for collectors','img/tool-brick-studio.jpg'],['rebrickable','Rebrickable','My MOCs with instructions','img/moc-steam-train.jpg'],['link-utili','Useful links','Kits, free instructions and Pick a Brick','img/link-utili.jpg'],['chi-sono','About','Who is behind iTavix, and contact','logo.png',1]],n4:'LEGO Ideas',n5:'Rebrickable',
     it1:'My projects on LEGO Ideas',il:'Product ideas and entries for community challenges. Every vote brings a project closer to LEGO review.',ib:'My LEGO Ideas profile ↗',
     rt:'My MOCs',rl:'My original creations with step-by-step instructions and parts lists, ready to build.',rb:'My Rebrickable profile ↗',h1:'Building ideas, one brick at a time.',
     hp:'I\'m iTavix: I create content about the LEGO world, design MOCs for LEGO Ideas and build tools for collectors and resellers.',
@@ -527,7 +578,8 @@ const T = {
     lg:'LEGO® is a trademark of the LEGO Group, which does not sponsor this site.',
     f:['All','Instagram','LEGO Ideas','Tools'],tipi:{Post:'Post','LEGO Ideas':'LEGO Ideas',MOC:'MOC',Strumento:'Tool'},
     pil:[['Instagram content','Carousels, stories and reels on new releases, builds and collecting.'],['LEGO Ideas projects','Original MOCs and concepts submitted to community challenges.'],['Tools for the community','Free, lightweight web apps and extensions for collectors and sellers.']],
-    empty:'Nothing in this category yet.',open:'Open project ↗',cnd:'Share',cndOk:'Link copied',cndNo:'Copy the link:',of:'of',close:'Close',filt:'Filter content',
+    empty:'Nothing in this category yet.',fTema:'All themes',fTemaL:'Theme',fCerca:'Name or number',fCercaL:'Search by name or set number',fVia:'Clear filters',fNo:'No results with these filters.',fN:['result','results'],fPul:'Clear search',
+    fCat:{Post:{tutti:'All',novita:'News',minifigure:'Minifigures',moc:'MOCs',omaggi:'Gifts',guide:'Guides & rankings'},MOC:{tutti:'All',s:'Up to 300 pieces',m:'301–1,000',l:'Over 1,000'}},open:'Open project ↗',istr:'Instructions on %s ↗',sch:{pz:'Pieces',mi:'Size',mf:'Minifigures',nm:'MOC number'},fPz:'Pieces (e.g. 1359)',fNm:'MOC number',fMocN:'Optional: the table only shows what is filled in. If left empty, pieces are read from the Italian text and the number from the link.',badP:'Pieces must be a number, for example 1359.',cnd:'Share',cndOk:'Link copied',cndNo:'Copy the link:',of:'of',close:'Close',filt:'Filter content',
     adm:'Private area',admOn:'Edit mode',out:'Sign out',lgP:'Owner access only. Paste the GitHub token for the site repository: it stays on this device only.',lgL:'GitHub token',lgB:'Sign in',lgW:'Checking…',lgE:'Invalid token or no access to the site repository.',
     fe:'Edit',fdel:'Delete',fs:'Save',fx:'Cancel',saving:'Saving…',saved:'Saved. Live for everyone within 1–2 minutes.',deleted:'Post deleted. It disappears for everyone within 1–2 minutes.',err:'Couldn\'t save. Please try again.',conf:'The file changed elsewhere: reload the page and try again.',noT:'The title (IT and EN) can\'t be empty.',badL:'The link must start with https://',delQ:'Delete the post “%s”? This can\'t be undone.',
     npN:'＋ New post',npS:'Section',npI:'Images (the first is the cover; you can add more)',npB:'Publish',npW:'Preparing images…',npP:'Publishing…',npOk:'Published! Live for everyone within 1–2 minutes.',npE1:'Choose at least one image.',npRm:'Remove image',npCov:'Cover',
@@ -578,13 +630,95 @@ const diTipo = tp => {
 };
 const txt = c => c[L];
 
+/* ================= FILTRI (Galleria e MOC) =================
+   Categorie e temi si ricavano dai tag dei post: un post nuovo entra da solo nei filtri giusti, anche se arriva dall'app caroselli.
+   - categorie della Galleria: tag News, Minifigure, MOC, GWP, Guida/Classifica; fasce delle MOC: campo `pezzi` o, se manca, pezzi letti nel testo ("1.359 pezzi")
+   - temi: ogni altro tag, tranne quelli generici (GENERICI). SINONIMI unisce scritture e lingue diverse dello stesso tag.
+   - stato nell'indirizzo (?f=…&tema=…&q=…#galleria), così un filtro si può condividere o salvare nei preferiti. */
+const FILTRI = {Post: ['tutti', 'novita', 'minifigure', 'moc', 'omaggi', 'guide'], MOC: ['tutti', 's', 'm', 'l']};
+const piatto = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase();
+const SINONIMI = {
+  minifigure: ['Minifigure', 'Minifigures', ['minifigures', 'minifig', 'minifigs']],
+  guida: ['Guida', 'Guide', ['guide']], classifica: ['Classifica', 'Ranking', ['ranking']], istruzioni: ['Istruzioni', 'Instructions', ['instructions']],
+  natale: ['Natale', 'Christmas', ['christmas']], 'signore-degli-anelli': ['Il Signore degli Anelli', 'The Lord of the Rings', ['il signore degli anelli', 'the lord of the rings', 'lord of the rings']]
+};
+const CHIAVE = {}; for (const k in SINONIMI) { CHIAVE[k] = k; SINONIMI[k][2].forEach(a => { CHIAVE[a] = k; }); }
+const chiaveTag = g => { const p = piatto(g).trim(); return CHIAVE[p] || p.replace(/[^a-z0-9]+/g, '-'); };
+const nomeTag = g => { const s = SINONIMI[chiaveTag(g)]; return s ? s[L === 'it' ? 0 : 1] : g; };
+const tagDi = c => txt(c).tag.map(nomeTag);
+const chiaviDi = c => c.it.tag.map(chiaveTag);
+const GENERICI = new Set(['news', 'minifigure', 'moc', 'gwp', 'omaggi', 'insiders', 'guida', 'classifica', 'istruzioni', 'meme', 'free', 'gratis', 'set', 'sets', 'soccer', 'doom', 'gardaland', 'brickmind']);
+const temiDi = c => chiaviDi(c).filter(k => !GENERICI.has(k) && !/^\d+$/.test(k));
+const pezziDi = c => { if (c.pezzi) return +c.pezzi; const m = (c.it.d || '').match(/(\d{1,3}(?:\.\d{3})+|\d+)\s+pezzi/); return m ? +m[1].replace(/\./g, '') : 0; };
+const inCat = {
+  Post: (c, f) => { const k = chiaviDi(c), ha = (...x) => x.some(y => k.includes(y)); return f === 'novita' ? ha('news') : f === 'minifigure' ? ha('minifigure') : f === 'moc' ? ha('moc') : f === 'omaggi' ? ha('gwp', 'omaggi') : f === 'guide' ? ha('guida', 'classifica') : true; },
+  MOC: (c, f) => { const n = pezziDi(c); return f === 's' ? n > 0 && n <= 300 : f === 'm' ? n > 300 && n <= 1000 : f === 'l' ? n > 1000 : true; }
+};
+const stato = {Post: {f: 'tutti', tema: '', q: ''}, MOC: {f: 'tutti', tema: '', q: ''}};
+const attivi = tp => !!stato[tp] && (stato[tp].f !== 'tutti' || !!stato[tp].tema || !!stato[tp].q.trim());
+const cerca = (c, q) => { const dove = piatto([c.id, c.it.t, c.en.t, c.it.d, c.en.d, ...c.it.tag, ...c.en.tag].join(' ')); return piatto(q).split(/\s+/).filter(Boolean).every(p => dove.includes(p)); };
+/* filtra una lista; `senza` salta un criterio (serve per contare le voci degli altri) */
+const passa = (tp, c, senza) => { const s = stato[tp]; return (senza === 'f' || inCat[tp](c, s.f)) && (senza === 'tema' || !s.tema || temiDi(c).includes(s.tema)) && cerca(c, s.q); };
+const filtrati = tp => attivi(tp) ? diTipo(tp).filter(c => passa(tp, c)) : diTipo(tp);
+const azzera = tp => { stato[tp] = {f: 'tutti', tema: '', q: ''}; };
+
+const barraFiltri = tp => {
+  const el = document.querySelector(`.flt[data-flt="${tp}"]`), t = T[L], s = stato[tp], tutti = diTipo(tp); if (!el) return;
+  if (el.dataset.l !== L) {   /* si costruisce una volta per lingua: aggiornando solo i valori la ricerca non perde il cursore */
+    el.dataset.l = L;
+    el.innerHTML = `<div class="pil2" role="group" aria-label="${esc(t.filt)}">${FILTRI[tp].map(f => `<button type="button" class="fp" data-f="${f}">${esc(t.fCat[tp][f])}<i></i></button>`).join('')}</div>
+      <label class="fsel"><select aria-label="${esc(t.fTemaL)}"></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></label>
+      <div class="fcer"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${esc(t.fCerca)}" aria-label="${esc(t.fCercaL)}"></label><button type="button" data-pul aria-label="${esc(t.fPul)}">✕</button></div>
+      <p class="fris" role="status"><span></span><button type="button" class="flink" data-via>${esc(t.fVia)}</button></p>`;
+  }
+  const perF = tutti.filter(c => passa(tp, c, 'f')), perT = tutti.filter(c => passa(tp, c, 'tema'));
+  el.querySelectorAll('.fp').forEach(b => { const n = perF.filter(c => inCat[tp](c, b.dataset.f)).length, on = b.dataset.f === s.f; b.setAttribute('aria-pressed', on); b.disabled = !n && !on; b.lastElementChild.textContent = n; });
+  const conta = {}, nomi = {};
+  tutti.forEach(c => c.it.tag.forEach((g, i) => { const k = chiaveTag(g); if (!nomi[k]) nomi[k] = nomeTag(txt(c).tag[i] || g); }));
+  perT.forEach(c => new Set(temiDi(c)).forEach(k => { conta[k] = (conta[k] || 0) + 1; }));
+  if (s.tema && !conta[s.tema]) conta[s.tema] = 0;
+  const sel = el.querySelector('select');
+  sel.innerHTML = `<option value="">${esc(t.fTema)}</option>` + Object.keys(conta).sort((a, b) => (nomi[a] || a).localeCompare(nomi[b] || b, L)).map(k => `<option value="${esc(k)}">${esc(nomi[k] || k)} (${conta[k]})</option>`).join('');
+  sel.value = s.tema; sel.parentElement.classList.toggle('att', !!s.tema);
+  const inp = el.querySelector('input'); if (inp.value !== s.q) inp.value = s.q;
+  el.querySelector('[data-pul]').hidden = !s.q;
+  const n = filtrati(tp).length, ris = el.querySelector('.fris'); ris.hidden = !attivi(tp);
+  ris.firstElementChild.textContent = attivi(tp) ? `${n} ${t.fN[n === 1 ? 0 : 1]}` : '';
+  el.hidden = !tutti.length;
+};
+/* indirizzo: i filtri della sezione aperta, solo quelli attivi */
+const PAG_TIPO = {galleria: 'Post', rebrickable: 'MOC'};
+const barraIndirizzo = () => {
+  const u = new URL(location.href), s = stato[PAG_TIPO[location.hash.slice(1)]] || {f: 'tutti', tema: '', q: ''};
+  const metti = (k, v) => v ? u.searchParams.set(k, v) : u.searchParams.delete(k);
+  metti('f', s.f === 'tutti' ? '' : s.f); metti('tema', s.tema); metti('q', s.q.trim());
+  if (u.href !== location.href) try { history.replaceState(history.state, '', u); } catch (e) {}
+};
+const leggiIndirizzo = () => {
+  const tp = PAG_TIPO[location.hash.slice(1)], q = new URLSearchParams(location.search); if (!tp) return;
+  const f = q.get('f'); stato[tp] = {f: FILTRI[tp].includes(f) ? f : 'tutti', tema: q.get('tema') || '', q: q.get('q') || ''};
+};
+const filtra = tp => { disegna(tp, true); barraIndirizzo(); };
+const collegaFiltri = () => document.querySelectorAll('.flt').forEach(el => {
+  const tp = el.dataset.flt;
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.f) { stato[tp].f = b.dataset.f; filtra(tp); b.scrollIntoView({block: 'nearest', inline: 'nearest'}); }
+    else if ('pul' in b.dataset) { stato[tp].q = ''; filtra(tp); el.querySelector('input').focus(); }
+    else if ('via' in b.dataset) { azzera(tp); filtra(tp); }
+  });
+  el.addEventListener('change', e => { if (e.target.matches('select')) { stato[tp].tema = e.target.value; filtra(tp); } });
+  el.addEventListener('input', e => { if (e.target.matches('input')) { stato[tp].q = e.target.value; filtra(tp); } });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) e.target.blur(); });
+});
+
 let applyT = () => {
   const t = T[L];
   document.documentElement.lang = L;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
   $('lbx').setAttribute('aria-label', t.close);
-  $('tiles').innerHTML = t.tiles.map(x => `<a class="tile" href="#${x[0]}"><div class="ph"><img src="${x[3]}" alt="" loading="lazy"${x[4]?' class="contain"':''}></div><div class="tx"><h3>${x[1]}</h3><p>${x[2]}</p></div></a>`).join('');
+  $('tiles').innerHTML = t.tiles.map(x => `<a class="tile" href="#${x[0]}"><div class="ph">${x[0] === 'strumenti' ? `<picture><source media="(max-width:900px)" srcset="img/tool-brick-studio-largo.jpg"><img src="${x[3]}" alt="" loading="lazy"></picture>` : `<img src="${x[3]}" alt="" loading="lazy"${x[4]?' class="contain"':''}>`}</div><div class="tx"><h3>${x[1]}</h3><p>${x[2]}</p></div></a>`).join('');
   $('pillars').innerHTML = t.pil.map((p,i) => `<div class="pil"><img src="${PIL_IMG[i]}" alt="" loading="lazy"><div><h3>${p[0]}</h3><p>${p[1]}</p></div></div>`).join('');
 };
 
@@ -603,13 +737,19 @@ const renderLink = () => {
   const ad = admin();
   el.innerHTML = ordine.map(g => { const v = lista.filter(c => (c.gruppo || 'kit') === g); return v.length ? `<div class="lgrp"><h3>${esc(t.lgr[g])}</h3><div class="llist glass">${v.map(c => { const x = txt(c); return (ad ? '<div class="lrw">' : '') + `<a class="lrow" href="${esc(c.link)}" target="_blank" rel="noopener"><span class="ic">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[g] || ICO.kit}</svg>`}</span><span><b>${esc(x.t)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ''}</span><span class="fin">${c.badge ? `<span class="bd">${esc(c.badge)}</span>` : ''}<span aria-hidden="true">↗</span></span></a>` + (ad ? `<button type="button" class="cb led" data-lk="${esc(c.id)}" aria-label="${esc(t.lkE)}">✎</button></div>` : ''); }).join('')}</div></div>` : ''; }).join('');
 };
+/* griglia di una sezione; `filtro` = cambio di filtro: le schede compaiono subito, senza l'entrata a cascata */
+const disegna = (tp, filtro) => {
+  const g = document.querySelector(`.grid[data-tipo="${tp}"]`), t = T[L], lista = filtrati(tp);
+  g.innerHTML = lista.length ? lista.map(c => { const x = txt(c); return `<button class="card" data-id="${esc(c.id)}"><div class="thumb">${thumb(c)}${nastro(c)}${slides(c).length > 1 ? `<span class="multi">${c.video ? '▶ ' : ''}1/${slides(c).length}</span>` : ''}</div><div class="meta"><p class="ey">${esc([fmtData(dataDi(c)), ...tagDi(c).slice(0, 2)].filter(Boolean).join(' · '))}</p><h3>${esc(x.t)}</h3><p class="sub">${esc((x.d || '').split('\n')[0])}</p></div></button>`; }).join('') : `<div class="empty">${esc(attivi(tp) ? t.fNo : t.empty)}${attivi(tp) ? `<br><button type="button" class="btn" data-via>${esc(t.fVia)}</button>` : ''}</div>`;
+  if (filtro) g.querySelectorAll('.card').forEach(x => { x.dataset.rv = 1; });
+  if (stato[tp]) barraFiltri(tp);
+};
+/* post che il foglio sfoglia con ← →: quelli filtrati, se il post aperto è tra quelli; altrimenti tutta la sezione */
+let foglioFiltrato = false;
+const listaFoglio = tp => foglioFiltrato ? filtrati(tp) : diTipo(tp);
 let render = () => {
-  const t = T[L];
-  document.querySelectorAll('.grid[data-tipo]').forEach(g => {
-    const lista = diTipo(g.dataset.tipo);
-    g.innerHTML = lista.length ? lista.map(c => { const x = txt(c); return `<button class="card" data-id="${esc(c.id)}"><div class="thumb">${thumb(c)}${nastro(c)}${slides(c).length > 1 ? `<span class="multi">${c.video ? '▶ ' : ''}1/${slides(c).length}</span>` : ''}</div><div class="meta"><p class="ey">${esc([fmtData(dataDi(c)), ...x.tag.slice(0, 2)].filter(Boolean).join(' · '))}</p><h3>${esc(x.t)}</h3><p class="sub">${esc((x.d || '').split('\n')[0])}</p></div></button>`; }).join('') : `<p class="empty">${t.empty}</p>`;
-  });
-  visibili = diTipo(tipoAperto);
+  document.querySelectorAll('.grid[data-tipo]').forEach(g => disegna(g.dataset.tipo));
+  visibili = listaFoglio(tipoAperto);
   renderLink();
 };
 
@@ -649,9 +789,11 @@ const barra = id => {
   if (id) u.searchParams.set('p', id); else u.searchParams.delete('p');
   if (u.href !== location.href) try { history.replaceState(history.state, '', u); } catch (e) {}
 };
-/* Condividi: su telefono e tablet il menu di sistema, su computer copia il link */
+/* Condividi: su telefono e tablet il menu di sistema, su computer copia il link.
+   Il link è la pagina statica del post, p/<id>/ (in inglese p/<id>/en/): ha copertina, titolo e testo per l'anteprima di WhatsApp e Facebook
+   e porta subito al post. La genera la GitHub Action a ogni modifica dei post; finché non c'è, ci pensa 404.html. */
 let cndT = 0;
-const linkPost = c => location.origin + location.pathname + '?p=' + encodeURIComponent(c.id) + '#' + PAG_DI[c.tipo];
+const linkPost = c => location.origin + location.pathname.replace(/[^/]*$/, '') + 'p/' + encodeURIComponent(c.id) + '/' + (L === 'en' ? 'en/' : '');
 const copiaLink = async u => {
   try { await navigator.clipboard.writeText(u); return true; } catch (e) {}
   const a = document.createElement('textarea'); a.value = u; a.readOnly = true; a.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
@@ -669,26 +811,67 @@ const condividi = async () => {
   $('lbst').textContent = t.cndOk;
   clearTimeout(cndT); cndT = setTimeout(() => { $('lbst').textContent = T[L].cnd; }, 2200);
 };
+/* ================= SCHEDA DELLE MOC =================
+   Tabellina del foglio: pezzi, misure, minifigure e numero MOC, solo per i dati che ci sono davvero.
+   Campi facoltativi del post: `pezzi` (numero), `moc` ("MOC-123456"), `misure` e `minifig` ({it, en}).
+   Senza `pezzi` valgono quelli scritti nel testo italiano, senza `moc` il numero nel link di Rebrickable. */
+const numeroMoc = c => c.moc || ((c.link || '').match(/rebrickable\.com\/mocs\/(MOC-\d+)/i) || [])[1] || '';
+const migliaia = n => String(n).replace(/\B(?=(\d{3})+$)/g, L === 'it' ? '.' : ',');
+const schedaMoc = c => {
+  const el = $('lbsch'), t = T[L].sch, pz = c.tipo === 'MOC' ? pezziDi(c) : 0;
+  const righe = c.tipo !== 'MOC' ? [] : [['pz', pz ? migliaia(pz) : ''], ['nm', numeroMoc(c)], ['mf', c.minifig && c.minifig[L]], ['mi', c.misure && c.misure[L]]].filter(x => x[1]);
+  el.innerHTML = righe.map(([k, v]) => `<div${k === 'mi' || String(v).length > 16 ? ' class="lar"' : ''}><dt>${esc(t[k])}</dt><dd>${esc(v).replace(/ \u00b7 /g, "<br>")}</dd></div>`).join('');
+  el.hidden = !righe.length;
+};
+/* etichetta del pulsante: le MOC dicono dove stanno le istruzioni */
+const dove = u => /(^|\.)rebrickable\.com$/.test(u) ? 'Rebrickable' : /(^|\.)patreon\.com$/.test(u) ? 'Patreon' : '';
+const etiLink = c => { let d = ''; if (c.tipo === 'MOC') try { d = dove(new URL(c.link).hostname); } catch (e) {} return d ? T[L].istr.replace('%s', d) : T[L].open; };
+/* campi della scheda nei moduli Modifica (prefisso e) e Nuovo post (prefisso np) */
+const mocNelModulo = (p, tipo, c) => {
+  $(p + '_moc').hidden = tipo !== 'MOC'; if (!c) return;
+  $(p + '_pz').value = c.pezzi || ''; $(p + '_nm').value = c.moc || '';
+  $(p + '_pz').placeholder = pezziDi(Object.assign({}, c, {pezzi: 0})) || '1359'; $(p + '_nm').placeholder = numeroMoc(Object.assign({}, c, {moc: ''})) || 'MOC-123456';
+  for (const l of ['it', 'en']) { $(p + '_mi_' + l).value = (c.misure && c.misure[l]) || ''; $(p + '_mf_' + l).value = (c.minifig && c.minifig[l]) || ''; }
+};
+const mocDalModulo = (p, post) => {   /* torna un errore da mostrare, o niente */
+  ['pezzi', 'moc', 'misure', 'minifig'].forEach(k => delete post[k]); if (post.tipo !== 'MOC') return;
+  const v = id => $(p + id).value.trim(), pz = v('_pz').replace(/[.,\s]/g, '');
+  if (pz && !/^[1-9]\d*$/.test(pz)) return T[L].badP;
+  if (pz) post.pezzi = +pz;
+  if (v('_nm')) post.moc = v('_nm').toUpperCase().replace(/^(MOC)?[\s-]*(?=\d)/, 'MOC-');
+  /* se si compila una lingua sola vale per entrambe (le misure con la virgola o il punto giusti) */
+  const due = (k, conv) => { const i = v(k + '_it'), e = v(k + '_en'); return i || e ? {it: i || conv(e, '.', ','), en: e || conv(i, ',', '.')} : null; };
+  const mi = due('_mi', (s, a, b) => s.replace(/(\d)([.,])(?=\d)/g, (m, d, x) => d + (x === a ? b : x))), mf = due('_mf', s => s);
+  if (mi) post.misure = mi; if (mf) post.minifig = mf;
+};
+const titoloPagina = document.title;
+/* titolo e indirizzo ufficiale della pagina con un post aperto (motori di ricerca, preferiti) */
+const canonico = id => {
+  let l = document.querySelector('link[rel=canonical]');
+  if (!id) { document.title = titoloPagina; if (l) l.remove(); return; }
+  if (!l) { l = document.createElement('link'); l.rel = 'canonical'; document.head.appendChild(l); }
+  l.href = 'https://tavix.it/?p=' + encodeURIComponent(id); document.title = txt(visibili[idx]).t + ' · iTavix';
+};
 const show = () => {
   const c = visibili[idx], x = txt(c), t = T[L];
   costruisciSlide();
   $('lbk').innerHTML = esc(t.tipi[c.tipo]) + (dataDi(c) ? ` <time datetime="${esc(dataDi(c))}">· ${esc(fmtData(dataDi(c), 1))}</time>` : '');
   $('lbt').textContent = x.t;
   dispatchEvent(new CustomEvent('itavix-post', {detail: {id: c.id, t: (c.it && c.it.t) || x.t}}));
-  $('lbd').textContent = x.d;
-  $('lbtags').innerHTML = x.tag.map(g => `<span>${esc(g)}</span>`).join('');
+  $('lbd').textContent = x.d; schedaMoc(c);
+  $('lbtags').innerHTML = tagDi(c).map(g => `<span>${esc(g)}</span>`).join('');
   // pulsanti: etichetta propria facoltativa (btn / btn2 = {it, en}) e secondo link facoltativo (link2)
-  $('lblink').innerHTML = (c.link ? `<a class="btn p" href="${esc(c.link)}" rel="noopener">${esc((c.btn && c.btn[L]) || t.open)}</a>` : '') +
+  $('lblink').innerHTML = (c.link ? `<a class="btn p" href="${esc(c.link)}" rel="noopener">${esc((c.btn && c.btn[L]) || etiLink(c))}</a>` : '') +
     (c.link2 ? `<a class="btn" href="${esc(c.link2)}" rel="noopener">${esc((c.btn2 && c.btn2[L]) || t.open)}</a>` : '');
   $('lbc').textContent = `${idx+1} ${t.of} ${visibili.length}`;
   $('lbm').textContent = '';
   clearTimeout(cndT); $('lbst').textContent = t.cnd;
-  barra(c.id);
+  barra(c.id); canonico(c.id);
   chiudiEd();
   caricaCommenti(c.id);
 };
-const open = (tp, id) => { tipoAperto = tp; visibili = diTipo(tp); idx = Math.max(0, visibili.findIndex(c => c.id === id)); lastFocus = document.activeElement; show(); lb.classList.add('on'); document.body.style.overflow = 'hidden'; $('lbx').focus(); };
-const close = () => { lb.classList.remove('on'); barra(); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
+const open = (tp, id) => { tipoAperto = tp; foglioFiltrato = filtrati(tp).some(c => c.id === id); visibili = listaFoglio(tp); idx = Math.max(0, visibili.findIndex(c => c.id === id)); lastFocus = document.activeElement; show(); lb.classList.add('on'); document.body.style.overflow = 'hidden'; $('lbx').focus(); };
+const close = () => { lb.classList.remove('on'); barra(); canonico(); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
 const step = d => { idx = (idx + d + visibili.length) % visibili.length; show(); };
 
 document.querySelector('.seg').addEventListener('click', e => {
@@ -697,7 +880,7 @@ document.querySelector('.seg').addEventListener('click', e => {
   try { localStorage.setItem('itavix-lang', L); } catch (err) {}
   applyT(); render(); aggiornaFooter(); if (lb.classList.contains('on')) show();
 });
-document.querySelectorAll('.grid[data-tipo]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('.card'); if (!b) return; open(g.dataset.tipo, b.dataset.id); }));
+document.querySelectorAll('.grid[data-tipo]').forEach(g => g.addEventListener('click', e => { if (e.target.closest('[data-via]')) { azzera(g.dataset.tipo); filtra(g.dataset.tipo); return; } const b = e.target.closest('.card'); if (!b) return; open(g.dataset.tipo, b.dataset.id); }));
 $('lbs').addEventListener('click', condividi);
 $('lbx').addEventListener('click', close);
 $('lbp').addEventListener('click', () => step(-1));
@@ -750,7 +933,7 @@ const scrivi = async (nuovi, messaggio) => {
 
 /* immagine non più usata da nessuna parte del sito → la toglie dal repository (best effort) */
 const togliImmagine = async img => {
-  const usate = new Set([...PIL_IMG, ...T.it.tiles.map(x => x[3]), ...CONTENUTI.flatMap(c => [c.img, ...(c.imgs || []), c.video].filter(Boolean))]);
+  const usate = new Set([...PIL_IMG, 'img/tool-brick-studio-largo.jpg', ...T.it.tiles.map(x => x[3]), ...CONTENUTI.flatMap(c => [c.img, ...(c.imgs || []), c.video].filter(Boolean))]);
   if (!img || usate.has(img) || !/^(post|img|galleria)\//.test(img)) return;
   try {
     const r = await gh('/contents/' + img + '?ref=main'); if (!r.ok) return;
@@ -821,7 +1004,7 @@ $('eimgs').addEventListener('click', e => {
   else edVia.add(i);
   $('edm').textContent = ''; edThumbs();
 });
-const chiudiEd = () => { $('ed').hidden = true; ['lbt','lbd','lbtags','lblink','cm'].forEach(id => $(id).hidden = false); $('lbadm').hidden = !admin(); };
+const chiudiEd = () => { $('ed').hidden = true; ['lbt','lbd','lbtags','lblink','cm'].forEach(id => $(id).hidden = false); if (visibili[idx]) schedaMoc(visibili[idx]); $('lbadm').hidden = !admin(); };
 $('lbe').addEventListener('click', () => {
   const c = visibili[idx];
   $('e_t_it').value = c.it.t; $('e_d_it').value = c.it.d; $('e_g_it').value = c.it.tag.join(', ');
@@ -829,7 +1012,7 @@ $('lbe').addEventListener('click', () => {
   $('e_link').value = c.link || ''; $('edm').textContent = '';
   $('e_premio').value = c.premio || ''; $('e_data').value = dataDi(c); $('evid').value = ''; $('evrm').checked = false; $('vstato').hidden = !c.video;
   edImgs = c.imgs && c.imgs.length ? c.imgs.slice() : [c.img]; edVia = new Set(); edNuoveUrl.forEach(u => URL.revokeObjectURL(u)); edNuove = []; edNuoveUrl = []; $('eimgw').hidden = false; edThumbs();
-  ['lbt','lbd','lbtags','lblink','lbadm','cm'].forEach(id => $(id).hidden = true);
+  ['lbt','lbd','lbsch','lbtags','lblink','lbadm','cm'].forEach(id => $(id).hidden = true); mocNelModulo('e', c.tipo, c);
   $('ed').hidden = false; $('e_t_it').focus();
 });
 $('edx').addEventListener('click', chiudiEd);
@@ -845,6 +1028,7 @@ $('ed').addEventListener('submit', async e => {
   const premio = v('e_premio'); if (premio) nuovo.premio = premio; else delete nuovo.premio;
   const dt = v('e_data'); if (dt && !/^\d{4}-\d{2}-\d{2}$/.test(dt)) { $('edm').textContent = t.badD; return; }
   if (dt) nuovo.data = dt; else delete nuovo.data;
+  const errM = mocDalModulo('e', nuovo); if (errM) { $('edm').textContent = errM; return; }
   const vf = $('evid').files[0], vecchioVideo = c.video;
   if (vf && vf.size > 95 * 1024 * 1024) { $('edm').textContent = t.vidBig; return; }
   if ($('evrm').checked && !vf) delete nuovo.video;
@@ -896,7 +1080,8 @@ $('ed').addEventListener('submit', async e => {
     }
     if (vecchioVideo && vecchioVideo !== nuovo.video) await togliImmagine(vecchioVideo);
     for (const im of tolte) await togliImmagine(im);
-    render(); idx = Math.max(0, visibili.findIndex(x => x.id === c.id));
+    render(); if (!visibili.some(x => x.id === c.id)) { foglioFiltrato = false; visibili = diTipo(tipoAperto); }
+    idx = Math.max(0, visibili.findIndex(x => x.id === c.id));
     show(); $('lbm').textContent = t.saved;
   } catch (err) { $('edm').textContent = err.message === 'conflitto' ? t.conf : t.err; }
 });
@@ -918,9 +1103,10 @@ $('lbdel').addEventListener('click', async () => {
 let ordTipo = null, ordGrid = null, trasc = null, scorri = 0, ultimoY = 0;
 const fineOrdine = () => { if (!ordGrid) return; ordGrid.classList.remove('ordina'); ordGrid = ordTipo = null; $('ordbar').hidden = true; };
 document.querySelectorAll('.ordb').forEach(b => b.addEventListener('click', () => {
-  fineOrdine(); render();
+  fineOrdine(); if (stato[b.dataset.tipo]) { azzera(b.dataset.tipo); barraIndirizzo(); } render();
   ordTipo = b.dataset.tipo; ordGrid = document.querySelector(`.grid[data-tipo="${ordTipo}"]`);
   ordGrid.classList.add('ordina'); $('ordbar').hidden = false;
+  const fl = document.querySelector(`.flt[data-flt="${ordTipo}"]`); if (fl) fl.hidden = true;
 }));
 document.querySelectorAll('.grid[data-tipo]').forEach(g => g.addEventListener('click', e => { if (g.classList.contains('ordina')) e.stopImmediatePropagation(); }, true));
 const autoScroll = () => { if (!trasc) return; const m = 90, v = innerHeight; const d = ultimoY < m ? -(m - ultimoY) / 5 : ultimoY > v - m ? (ultimoY - (v - m)) / 5 : 0; if (d) scrollBy(0, d); scorri = requestAnimationFrame(autoScroll); };
@@ -1012,11 +1198,12 @@ const npThumbs = () => {
 const apriNuovo = tipo => {
   $('npf').reset(); npFiles = []; npThumbs(); $('npm').textContent = '';
   $('np_tipo').innerHTML = Object.keys(PAG_DI).map(k => `<option value="${k}">${esc(T[L].npSez[k])}</option>`).join('');
-  $('np_tipo').value = tipo || 'Post'; $('npok').disabled = false;
+  $('np_tipo').value = tipo || 'Post'; mocNelModulo('np', $('np_tipo').value); $('npok').disabled = false;
   $('np_data').value = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   np.classList.add('on'); $('np_files').focus();
 };
 document.querySelectorAll('.npb').forEach(b => b.addEventListener('click', () => apriNuovo(b.dataset.tipo)));
+$('np_tipo').addEventListener('change', () => mocNelModulo('np', $('np_tipo').value));
 $('npx').addEventListener('click', () => np.classList.remove('on'));
 np.addEventListener('click', e => { if (e.target === np) np.classList.remove('on'); });
 $('np_files').addEventListener('change', e => { npFiles = npFiles.concat([...e.target.files].filter(f => /^image\//.test(f.type))); e.target.value = ''; npThumbs(); });
@@ -1028,6 +1215,7 @@ $('npf').addEventListener('submit', async e => {
   if (!npFiles.length) { m.textContent = t.npE1; return; }
   if (!v('np_t_it') || !v('np_t_en')) { m.textContent = t.noT; return; }
   if (link && !/^https:\/\/\S+$/.test(link)) { m.textContent = t.badL; return; }
+  const errM = mocDalModulo('np', {tipo}); if (errM) { m.textContent = errM; return; }
   $('npok').disabled = true;
   try {
     m.textContent = t.npW;
@@ -1040,6 +1228,7 @@ $('npf').addEventListener('submit', async e => {
       it: {t: v('np_t_it'), d: v('np_d_it'), tag: tags('np_g_it')}, en: {t: v('np_t_en'), d: v('np_d_en'), tag: tags('np_g_en')}};
     if (Math.abs(files[0].w / files[0].h - .8) > .05) post.fit = 'contain';
     if (link) post.link = link;
+    mocDalModulo('np', post);
     let fatto = null;
     for (let tentativo = 0; tentativo < 2 && !fatto; tentativo++) {
       const ref = await ghJ('/git/ref/heads/main');
@@ -1145,11 +1334,34 @@ render = () => { render0(); anima(); eroe(); };
    nascosta. Se arrivano schede nuove (aggiornamento automatico) riparte dal nuovo ultimo.
    - Galleria (Post): l'ultimo = data più recente; a pari data il primo nel file, dove l'app mette i post nuovi.
    - Rebrickable (MOC): le MOC non hanno data → l'ultima = la prima della sezione (ordine `ord` di diTipo). */
+/* Riquadro Rebrickable: le immagini delle MOC hanno proporzioni diverse (quadrate, 5:4, 3:2). Si mostrano SEMPRE intere e lo spazio
+   che resta ai lati, o sopra e sotto, continua i colori del bordo dell'immagine: niente tagli e niente fasce bianche. */
+const intera = im => {
+  const b = im.closest('.ph'); im.classList.remove('int'); im.style.background = '';
+  if (!b || !im.naturalWidth) return;
+  const W = im.naturalWidth, H = im.naturalHeight, r = W / H, q = 4 / 3;
+  if (Math.abs(r - q) < .02) return;
+  try {
+    const n = 12, lati = r < q, cv = document.createElement('canvas'); cv.width = lati ? 40 : n; cv.height = lati ? n : 40;
+    const g = cv.getContext('2d', {willReadFrequently: true}); g.drawImage(im, 0, 0, cv.width, cv.height);
+    const col = (x, y) => [...g.getImageData(x, y, 1, 1).data].slice(0, 3);
+    const bordo = fine => {
+      const c = Array.from({length: n}, (_, i) => lati ? col(fine ? 39 : 0, i) : col(i, fine ? 39 : 0));
+      if (lati) return c;
+      /* sopra e sotto: se il bordo è quasi tutto di un colore, un pezzo che lo tocca non deve lasciare un'ombra nella fascia */
+      const m = [0, 1, 2].map(k => c.map(x => x[k]).sort((p, q) => p - q)[n >> 1]), lontano = x => Math.max(...x.map((v, k) => Math.abs(v - m[k]))) > 40;
+      return c.filter(lontano).length <= n / 2 ? c.map(x => lontano(x) ? m : x) : c;
+    };
+    const sfuma = fine => `linear-gradient(${lati ? 'to bottom' : 'to right'},${bordo(fine).map((x, i) => `rgb(${x}) ${((i + .5) / n * 100).toFixed(1)}%`).join(',')})`;
+    im.style.background = lati ? `${sfuma(0)} left/50.5% 100% no-repeat,${sfuma(1)} right/50.5% 100% no-repeat` : `${sfuma(0)} top/100% 50.5% no-repeat,${sfuma(1)} bottom/100% 50.5% no-repeat`;
+    im.classList.add('int');
+  } catch (e) {}  // immagine presa da un altro sito (ripiego): resta a riempire il riquadro
+};
 const giraTile = (pagina, primo, lista) => {
   let coda = [], pos = 0, firmaG = '';
   const mescola = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const box = () => document.querySelector(`#tiles a[href="#${pagina}"] .ph`);
-  const metti = (im, u) => { im.setAttribute('onerror', 'ripiega(this)'); delete im.dataset.rf; im.classList.remove('contain'); im.src = u; };
+  const metti = (im, u) => { im.setAttribute('onerror', 'ripiega(this)'); delete im.dataset.rf; im.classList.remove('contain'); if (pagina === 'rebrickable') im.onload = () => intera(im); im.src = u; };
   const prepara = () => {
     const ps = lista(), b = box(); if (!b) return;
     const im = b.querySelector('img');
@@ -1171,7 +1383,7 @@ const giraTile = (pagina, primo, lista) => {
     const nuova = new Image(); nuova.alt = ''; nuova.className = 'gx';
     nuova.onload = () => {
       if (!b.isConnected) return;
-      b.appendChild(nuova);
+      b.appendChild(nuova); if (pagina === 'rebrickable') intera(nuova);
       requestAnimationFrame(() => requestAnimationFrame(() => nuova.classList.add('on')));
       setTimeout(() => { [...b.querySelectorAll('img')].filter(x => x !== nuova).forEach(x => x.remove()); nuova.classList.remove('gx', 'on'); }, 1700);
       if (coda[pos + 1]) new Image().src = coda[pos + 1];
@@ -1249,7 +1461,19 @@ let pDaAprire = new URLSearchParams(location.search).get('p');
 const apriDaIndirizzo = () => {
   if (!pDaAprire) return;
   const c = CONTENUTI.find(x => x.id === pDaAprire && x.tipo !== 'Link');
-  if (c) { pDaAprire = null; open(c.tipo, c.id); }
+  if (!c) return;
+  pDaAprire = null;
+  if (location.hash.slice(1) !== PAG_DI[c.tipo]) { history.replaceState(null, '', '#' + PAG_DI[c.tipo]); leggiIndirizzo(); render(); vai(); }
+  open(c.tipo, c.id);
+};
+/* post appena pubblicato: per 1–2 minuti Pages serve ancora l'elenco vecchio, quello aggiornato si legge da GitHub */
+const cercaNuovo = async () => {
+  if (!pDaAprire) return;
+  try {
+    const r = await fetch(API + '/contents/' + FILE + '?ref=main', {cache: 'no-store', headers: {Accept: 'application/vnd.github.raw+json'}});
+    if (r.ok) { const l = await r.json(); if (l.some(x => x.id === pDaAprire)) { CONTENUTI = l; render(); apriDaIndirizzo(); } }
+  } catch (e) {}
+  if (pDaAprire) { pDaAprire = null; barra(); }   /* post eliminato o link sbagliato: resta la sezione */
 };
 
 /* ================= PAGINE =================
@@ -1262,6 +1486,7 @@ const vai = () => {
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.dataset.page === h));
   document.querySelectorAll('nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + h ? 'page' : 'false'));
   if (lb.classList.contains('on')) close();
+  barraIndirizzo();
   window.scrollTo(0, 0);
   dispatchEvent(new Event('scroll'));
 };
@@ -1272,12 +1497,14 @@ document.addEventListener('click', e => {
   if (h === location.hash || (h === '#home' && !location.hash)) { e.preventDefault(); vai(); }
 });
 
+leggiIndirizzo();
+collegaFiltri();
 applyT();
 aggiornaFooter();
 render();
 vai();
 apriDaIndirizzo();
-carica().then(() => { render(); aggiornaFooter(); apriDaIndirizzo(); });
+carica().then(() => { render(); aggiornaFooter(); apriDaIndirizzo(); cercaNuovo(); });
 
 /* ================= AGGIORNAMENTO AUTOMATICO =================
    Senza ⌘R: ogni minuto (e quando si torna sulla pagina o sull'app dalla schermata Home)
@@ -1406,7 +1633,9 @@ const avvia = () => {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag('js', new Date());
-  gtag('config', GA, { send_page_view: false, anonymize_ip: true });
+  const conf = { send_page_view: false, anonymize_ip: true };
+  try { const da = sessionStorage.getItem('itavix-ref'); if (da) { conf.page_referrer = da; sessionStorage.removeItem('itavix-ref'); } } catch (e) {}
+  gtag('config', GA, conf);
   const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; document.head.appendChild(s);
   pagina();
 };
