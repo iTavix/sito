@@ -640,7 +640,7 @@ const piatto = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').r
 const SINONIMI = {
   minifigure: ['Minifigure', 'Minifigures', ['minifigures', 'minifig', 'minifigs']],
   guida: ['Guida', 'Guide', ['guide']], classifica: ['Classifica', 'Ranking', ['ranking']], istruzioni: ['Istruzioni', 'Instructions', ['instructions']],
-  natale: ['Natale', 'Christmas', ['christmas']], 'signore-degli-anelli': ['Il Signore degli Anelli', 'The Lord of the Rings', ['il signore degli anelli', 'the lord of the rings', 'lord of the rings']]
+  natale: ['Natale', 'Christmas', ['christmas']], pasqua: ['Pasqua', 'Easter', ['easter']], 'signore-degli-anelli': ['Il Signore degli Anelli', 'The Lord of the Rings', ['il signore degli anelli', 'the lord of the rings', 'lord of the rings']]
 };
 const CHIAVE = {}; for (const k in SINONIMI) { CHIAVE[k] = k; SINONIMI[k][2].forEach(a => { CHIAVE[a] = k; }); }
 const chiaveTag = g => { const p = piatto(g).trim(); return CHIAVE[p] || p.replace(/[^a-z0-9]+/g, '-'); };
